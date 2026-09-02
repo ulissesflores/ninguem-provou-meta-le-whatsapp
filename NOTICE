@@ -1,0 +1,26 @@
+Fontes reproduzidas em docs/fontes-oficiais/
+===========================================
+
+Os arquivos sob docs/fontes-oficiais/ NAO sao obra do autor deste repositorio e NAO estao
+cobertos pela licenca dele. Sao registros publicos e documentos oficiais reproduzidos aqui
+com uma unica finalidade: permitir que qualquer pessoa confira, contra a fonte, cada citacao
+literal publicada na reportagem.
+
+Cada arquivo permanece sob os termos proprios de quem o produziu:
+
+- Autos e decisoes judiciais (Dawson v. Meta Platforms, Inc., N.D. Cal. 3:26-cv-00751-RFL;
+  peticao no processo indiano; votos e decisoes do Supremo Tribunal Federal) - registro
+  publico de tribunal.
+- Atos normativos e documentos de reguladores (Lei 15.211/2025 e decretos, autos da ANPD,
+  despacho do CADE, decisao e comunicado da Comissao Europeia, documentos do Conselho da UE,
+  Regulamento (UE) 2026/1881) - atos oficiais.
+- Manuais tecnicos publicados pela propria empresa objeto da reportagem (WhatsApp Encryption
+  Overview, todas as versoes recuperadas; whitepaper de Private Processing da Meta) -
+  copyright dos respectivos titulares, reproduzidos para verificacao e critica.
+
+Paginas web corporativas, materia de imprensa, artigo academico e post de rede social NAO sao
+reproduzidos aqui: entram no manifest apenas por sha256 e, quando existe, pela captura no
+Internet Archive.
+
+Titular que entenda haver excesso na reproducao de um arquivo especifico pode pedir a
+remocao: o manifest continua verificavel pelo hash e pela captura, sem o arquivo.

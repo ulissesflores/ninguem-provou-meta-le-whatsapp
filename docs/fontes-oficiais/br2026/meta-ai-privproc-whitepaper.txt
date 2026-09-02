@@ -1,0 +1,2669 @@
+      Private
+Processing for
+   WhatsApp
+    Overview
+Technical White Paper and Security Guide
+                 V2 updated on March 16, 2026
+                 V1 published on June 10, 2025
+Contents
+
+
+Introducing Private Processing for WhatsApp        01
+  What is a Trusted Execution Environment (TEE)?   01
+
+Core security & privacy principles                 03
+  User-controlled & transparent                    03
+  Private03
+  Secure03
+
+How Private Processing works                       04
+
+High-level security technologies                   06
+
+Confidential Computing hardware                    07
+  AMD Confidential Computing                       07
+  NVIDIA Confidential Computing                    08
+
+Attested, encrypted communications                 10
+  Attestation and the boot process                 10
+       Package loader                              11
+  Remote attestation and connection                12
+       Generating attestation                      12
+       Establishing an attested connection         13
+       Verifying attestation                       13
+       Client trust anchors                        14
+       Policy framework                            14
+  Stateless and forward secure                     15
+       Stateless                                   15
+       CVM lifecycle                               15
+
+Artifact transparency                              16
+  Artifact types                                   16
+  Release process                                  16
+  Artifact expiration and revocation               17
+  Artifact validation                              17
+
+Secure software                                    18
+  Virtual machine hardening                        18
+  Application containerization                     19
+  Application hardening                            20
+Contents cont.
+
+
+Anonymous routing                                  21
+  Anonymous Credentials Service (ACS)              21
+  Oblivious HTTP (OHTTP)                           21
+       Key configurations                          22
+
+Additional security operations                     23
+  Vulnerability management                         23
+  Host monitoring                                  23
+
+Debuggability & operations                         24
+  Logging                                          24
+       Unstructured logs                           25
+       Structured logs                             27
+  Remote diagnostics                               28
+  Metrics29
+       Export for service counters (FB303)         29
+       Export for operating system (OS) counters   30
+       Export for GPU metrics                      30
+
+Threat model                                       31
+  Assets31
+  Threat actors                                    31
+       Threat categories and mitigations           31
+       Platform threats                            32
+       System software threats                     33
+       Privileged access threats                   34
+       System-level threats                        35
+
+In-app transparency reports                        36
+  Key fields                                       37
+
+Enabling web search in Private Processing          38
+  Generating a search query                        38
+
+  Data security safeguards applied                 38
+
+Conclusion                                         39
+
+Glossary of terms                                  40
+Introducing Private
+Processing for WhatsApp
+
+
+AI has revolutionized the way people interact with            Private Processing is built on many layers of hardware
+technology and information, making it possible for people     and software technologies with a careful understanding
+to automate complex tasks and gain valuable insights          of product goals, adherence to security and privacy
+from vast amounts of data. However, the current state         principles, threat modelling, and substantial technical
+of AI processing – which relies on large language models      work to protect against these threats. This paper outlines
+(LLMs) often running on servers, rather than mobile           these areas in detail.
+hardware – requires that users’ requests are visible to
+                                                              We welcome feedback from the security and research
+the provider. Although that works for many use cases,
+                                                              community, and we are committed to addressing bug
+it presents challenges in enabling people to use AI to
+                                                              reports and continuing to harden Private Processing.
+process private messages while preserving the level of
+privacy afforded by end-to-end encryption.
+                                                              What is a Trusted Execution
+We set out to enable AI capabilities with the privacy that
+people have come to expect from WhatsApp, so that AI can      Environment (TEE)?
+deliver helpful capabilities, such as summarizing messages,
+                                                              The Confidential Computing Consortium (CCC) describes
+without Meta or WhatsApp having access to them.
+                                                              a TEE as an environment that assures these properties:
+This white paper provides a technical overview of Meta’s
+                                                               • Data confidentiality: Unauthorized entities (e.g.,
+Private Processing system as used in WhatsApp.
+                                                                  Meta or WhatsApp) cannot view data while they
+Private Processing is our name for a server-based                 are in use in the TEE. Unauthorized entities could
+processing system built on Trusted Execution                      include applications on the host, the host operating
+Environments (TEEs) with the goal to ensure that sharing          system and hypervisor, system administrators, the
+messages with Private Processing does not make them               infrastructure owner, or anyone else with physical
+available to Meta, WhatsApp, or anyone else. This system          access to the hardware
+is meant to preserve the same level of privacy afforded        • Data integrity: Unauthorized entities cannot add,
+by end-to-end encryption and on-device processing.                remove, or alter data while it is in use in the TEE.
+However, it is backed by different technology which               Attestation allows others to verify the identity and
+requires different security guarantees. The goal of Private       integrity of a TEE instance. When combined with other
+Processing is to raise the bar for privacy and security for       mechanisms and processes discussed later in this
+use cases where end-to-end encryption is not possible             white paper, it enables Meta to provide transparency
+and on-device processing capabilities are insufficient.           and verifiability of operations performed.
+The Private Processing system enables users to leverage        • Code integrity: Unauthorized entities cannot add,
+AI models like LLMs which require GPUs or other                   remove, or alter code executing in the TEE. Code
+acceleration hardware in a privacy-preserving way. We             integrity is an important characteristic of TEEs,
+have designed this initially with WhatsApp use cases              which enables us to enforce purpose limitation
+in mind, like summarizing unread messages or getting              guarantees by ensuring the valid and correct code
+writing suggestions, however, the platform can be                 is being run in the TEE. Guarantees on the use of a
+beneficial to future products beyond these use cases.             TEE and on the code it runs are provided through
+                                                                  attestation (cf. Section 3.1 of the CCC’s whitepaper).
+
+
+
+
+                                                                  Private Processing for WhatsApp Overview                 1
+This is a general definition and the specific guarantees
+vary based on the threat models of both hardware
+vendors and the holistic system’s threat model. This
+paper details our specific system, so that readers can
+understand in detail the threats and mitigations specific
+to Private Processing.
+
+
+
+
+                                                            Private Processing for WhatsApp Overview   2
+Core security &
+privacy principles
+
+
+We have designed Private Processing using core                Private
+principles that surpass traditional cloud-based AI security
+models. The system is built to ensure that: “Sharing          Encryption: Data must always be encrypted end-to-
+messages with Private Processing does not make them           end between the client and the Private Processing
+available to Meta, WhatsApp, or anyone else.”                 application, so that only a single Private Processing
+                                                              endpoint, and no one in between – including Meta,
+We build this guarantee on the following principles:
+                                                              WhatsApp, or any third-party relay – can decrypt
+                                                              the data.
+User-controlled & transparent
+                                                              Confidential processing: Private Processing must be
+Optionality: Using Meta AI through WhatsApp, including        built in such a way that prevents any other system from
+features that use Private Processing, must be optional.       accessing the user’s data while it is being processed.
+
+Transparency: We must provide transparency when               Enforceable guarantees: Attempts to modify that
+our features use Private Processing. When Private             confidential processing guarantee must cause the system
+Processing is used to process a request, it’s clearly         to fail in such a way that either no data is shared to it
+displayed to inform users.                                    (i.e., fail closed) or the attempt to modify the guarantee
+                                                              becomes publicly discoverable via verifiable transparency.
+User control: Meta is unable to trigger sharing of any
+data to Private Processing without the user’s action.         Verifiable transparency: Users and security researchers
+Additionally, they must be able to prevent messages           must be able to audit the behavior of Private Processing
+from being used for AI features like mentioning Meta AI       to independently verify our privacy and security
+in chats, with the help of WhatsApp’s Advanced Chat           guarantees.
+Privacy feature.
+                                                              Secure
+
+                                                              Non-targetability: An attacker should not be able
+                                                              to target a particular user for compromise without
+                                                              attempting to compromise the entire Private Processing
+                                                              system.
+
+                                                              Stateless and forward secure: Private Processing must
+                                                              not retain access to messages once the session is
+                                                              complete, ensuring that an attacker cannot gain access to
+                                                              historical requests or responses.
+
+
+
+
+                                                                  Private Processing for WhatsApp Overview                 3
+How Private
+Processing works
+
+                                                                                               TLS Connection to third-party
+                                                                                               TLS Connection to Meta
+Private Processing creates a secure cloud environment
+                                                                                               Meta Internal TLS Connection using private PKI
+where AI models can analyze and process messages –                                             Meta Connection to WhatsApp
+at user request – without exposing them to anyone or                                           WhatsApp Chat Connection
+anything else.                                                                                 RATLS End-to-End Secure Connection
+                                                                                               Message-key Encryption
+
+
+
+
+                                                                      WhatsApp Server
+                                                                                                                                    Model 1
+
+                                                                Anonymous Credential Service
+
+
+                              Third-party Key Config                                                         Private
+                                     Provider                                                              Processing
+                                                                                                            Frontend                Model 2
+      Client                                                                                              Orchestrator
+                                                                                                             Service
+                             Third-party Anonymous                      Meta Load                                                      ...
+                                Routing Provider                       Balancing and
+                                                                          Routing
+
+       Local                                                                                                                        Model N
+    Verification
+    of Artifact
+                               Third-party Artifact                                                 Private Processing
+   Transparency
+                                Transparency Log
+                                                           Meta Infrastructure
+
+
+
+
+The above diagram illustrates how different components                  Application session establishment: Private Processing
+of our Private Processing system fit together as of this                establishes a Remote Attestation + Transport Layer
+publication. This is how it works:                                      Security (RA-TLS) session between the user’s device
+                                                                        and a TEE chosen by a load balancer while it has no
+Authentication: First, Private Processing obtains
+                                                                        knowledge of the user. The attestation verification
+anonymous credentials to verify that the future requests
+                                                                        step cross-checks the measurements against a third-
+are coming from authentic WhatsApp clients.
+                                                                        party log (currently Cloudflare) to ensure that the client
+Third-party routing and load balancing: In addition to                  only connects to code which satisfies our verifiable
+these credentials, Private Processing fetches HPKE                      transparency guarantee.
+(hybrid public key encryption) public keys from a third-
+                                                                        Request to Private Processing: After the above session
+party CDN (currently Fastly) in order to support Oblivious
+                                                                        is established, the device makes a request to Private
+HTTP (OHTTP).
+                                                                        Processing (e.g., message summarization request), that
+Wire session establishment: Private Processing                          is encrypted between the device and Private Processing
+establishes an OHTTP connection from the user’s device                  with an ephemeral key that Meta and WhatsApp cannot
+to a Meta gateway via a third-party relay which hides                   access. In other words, no one except the user’s device or
+requester IP from Meta and WhatsApp.                                    the selected TEE can decrypt the request.
+
+
+
+
+                                                                                 Private Processing for WhatsApp Overview                       4
+Multiple models: We have designed Private Processing
+in such a way that multiple models can collaborate to
+produce requested outputs. The Private Processing
+Orchestrator service brings together the results of the
+operation of the various models to provide an output
+back to the client. Connections between these services
+are encrypted with RA-TLS.
+
+Non-observability: Some models may classify their
+inputs. To uphold the principle of confidential processing,
+we have designed Private Processing in a way that Meta
+or WhatsApp cannot observe information, such as size
+of the traffic between the Orchestrator service and any
+classification models, that could enable inference about
+the output of any classification models used.
+
+Response from Private Processing: The processed results
+are encrypted with a key that only the users’ device(s)
+and the pre-selected Private Processing server ever have
+access to, and returned to the user’s device either via the
+OHTTP channel directly or via WhatsApp’s chat servers.
+Private Processing does not retain access to messages
+after the session is completed.
+
+
+
+
+                                                              Private Processing for WhatsApp Overview   5
+High-level security
+technologies
+
+
+
+Meta’s Private Processing infrastructure
+includes these security technologies:
+
+ • Confidential compute hardware - Enables Meta to       • Anonymous routing - The system utilizes Anonymous
+   run software workloads in such a way that nothing        Credentials and Oblivious HTTP (OHTTP) routing
+   other than a specific VM or container can access the     through a third-party OHTTP relay proxy in order
+   information that is being processed.                     to ensure user de-identification and prevent Meta
+                                                            from routing a specific user’s request to a specific
+ • Attested, encrypted communications - Ensures
+                                                            machine. This ensures that an attacker is unable to
+   that data is encrypted and sent only to a valid
+                                                            target a particular user for compromise, without
+   Private Processing endpoint. Attestation provides
+                                                            attempting to compromise the entire Private
+   assurances on what is done with that data and the
+                                                            Processing system.
+   security of the workload.
+                                                          • Ephemeral data processing in the TEE - The TEE
+ • Artifact transparency - Used for binaries, model
+                                                            does not manage any storage, and is unable to store
+   weights, and more, this prevents Meta (or any other
+                                                            data in a way which gives it durable access to user
+   party) from deploying compromised software meant
+                                                            messages.
+   to bypass our guarantees without external discovery.
+   This can be verified using attestation.
+
+ • Secure software - Meta hardens the software stack
+   running on the Private Processing systems in order
+   to limit the viability of compromise via software
+   vulnerabilities.
+
+
+
+
+                                                            Private Processing for WhatsApp Overview               6
+Confidential
+Computing hardware
+
+
+The hardware foundations of Meta Private Processing              The AMD EPYC™ with its ASP combined with SEV-SNP
+ensure user data confidentiality and integrity. In our initial   protect the system code and data from a malicious host
+iteration of this system, we rely on AMD and NVIDIA              by enforcing these security controls:
+hardware to power Private Processing.
+                                                                  • Trusted Computing Base (TCB) versioning and CPU
+CPUs from AMD and their Confidential Computing                       authenticity. Each SP has a unique secret fused in
+technology (AMD SEV-SNP) along with GPUs from                        a secure location that is combined with the version
+NVIDIA Confidential Computing provide protection at                  information of all TCB components to create the
+the hardware layer with the H100 Tensor Core GPU as                  Versioned Chip Endorsement Key (VCEK). The SP
+well as attestation capabilities to provide confidentiality          uses the VCEK to, among other things, sign the
+and integrity for data in use. Both rely on hardware-                attestation report. This process cryptographically
+enforced access restrictions and encryption when data                proves the current version of all TCB components
+leaves the hardware package. This protects data within a             (patch level), prevents TCB rollbacks, and that it is an
+guest Virtual Machine (VM) – also known as a confidential            authentic AMD platform.
+virtual machine (CVM) – including on any associated GPU.          • VM attestation. The CPU measures the content of
+                                                                     the memory pages where the VM image is located, as
+AMD Confidential Computing                                           well as page metadata to generate the launch digest.
+                                                                     This digest is included as part of the attestation
+AMD has enabled Confidential Computing through                       report, which is signed by the SP with the VCEK. The
+its Infinity Guard suite of technologies, which includes             attestation report and its signature together provide
+AMD Secure Encrypted Virtualization - Secure Nested                  both integrity guarantees for the VM image, and proof
+Paging (SEV-SNP). Built on top of earlier AMD versions               that it is running on a genuine AMD SEV-SNP CPU.
+(AMD SEV and AMD SEV-ES), SEV-SNP provides strong                 • Page table protections. In SEV-SNP, AMD added
+confidentiality and integrity guarantees for code and                additional page table protections to further secure
+data residing inside an AMD SEV-SNP guest Virtual                    a guest VM from a malicious hypervisor by adding a
+Machine (VM).                                                        Reverse Map Table and performing additional checks
+For a VM running under SEV-SNP, the AMD EPYC™                        during page table walks. These additional controls
+CPU with its embedded AMD Secure Processor (ASP)                     prevent a malicious hypervisor from replaying
+enforces Trusted Computing Base (TCB) attestation                    pages, corrupting page content, aliasing pages,
+and versioning, VM attestation, memory encryption, and               and re-mapping pages. This moves the hypervisor
+page table protections to protect the guest VM from the              fully outside of the trust boundary of the guest, and
+host, including the hypervisor. The TCB captures all the             the main remaining attack vector from a malicious
+upgradable firmware components including ASP API                     hypervisor is guest Denial of Service. These provide
+versions, CPU microcode, and more.                                   integrity and confidentiality protection.
+
+
+
+
+                                                                     Private Processing for WhatsApp Overview                7
+ • Memory encryption.1 Main memory is encrypted with
+    AES in a mode that includes the physical address to                                    Host
+    prevent blocks from unauthorized relocation. The                  AMD EPYC™                           NVIDIA Hopper™
+                                                                    CPU with SEV-SNP                      Tensor Core GPU
+    SP generates and manages the different AES keys,
+                                                                       technology
+    which are unique per both VM and host. These keys
+    are communicated between SP and on-die memory                       Guest VM
+
+    controllers over a secure channel, never exposing them
+                                                                                            SPDM
+    to the host or hypervisor in clear text. The memory                  NVIDIA
+                                                                         Driver
+    encryption ensures confidentiality for the system
+    memory where the VM code and data resides.
+
+Other Considerations:
+
+ • AMD considers certain vulnerability classes out of
+    scope for SEV-SNP2, with the most prominent being        Any information passed between the guest VM and the
+    side-channel attacks such as Prime and Probe3. These     GPU is sent through this secure tunnel.
+    classes of issues can be addressed via compensating
+                                                             The security controls and guarantees of the NVIDIA
+    controls and, in some cases, software designs and
+                                                             Confidential Computing include:
+    implementations immune to these classes of attacks.
+                                                                 • Authenticated and measured boot. All firmware
+                                                                   and microcode on the GPU is signed by NVIDIA, and
+Nvidia Confidential Computing                                      verified by an on-die wafer (part of the Root of Trust)
+                                                                   before it is executed as part of the boot flow. This
+NVIDIA has built Confidential Computing capabilities4 to
+                                                                   ensures that only software approved by NVIDIA can
+ensure confidentiality and integrity for data and models
+                                                                   be executed on the GPU, preventing altered software
+residing on the NVIDIA Hopper™ Tensor Core GPU. This
+                                                                   from accessing data or models. In addition, the
+is accomplished by authenticating the GPU boot flow,
+                                                                   state of the GPU and the software components are
+attesting the GPU, GPU memory protections, and lockout
+                                                                   measured as part of the boot flow, allowing for later
+of debug functionality. The GPU driver within the guest
+                                                                   attestation of said state.
+VM also creates a secure channel with the GPU to protect
+data in transit. These features help safeguard any models
+and user data residing, even ephemerally, on the GPU for
+inference purposes.
+
+To ensure data can be securely moved between the
+guest VM and the GPU, a secure tunnel (SPDM) is
+established by the NVIDIA driver running in the guest.
+
+
+
+
+                                                             1 https://www.amd.com/content/dam/amd/en/documents/epyc-
+                                                                business-docs/white-papers/memory-encryption-white-paper.
+                                                                pdf and https://www.amd.com/content/dam/amd/en/documents/
+                                                                epyc-business-docs/white-papers/SEV-SNP-strengthening-vm-
+                                                                isolation-with-integrity-protection-and-more.pdf
+                                                             2
+                                                                 https://www.amd.com/content/dam/amd/en/documents/
+                                                                  epyc-business-docs/white-papers/SEV-SNP-strengthening-vm-
+                                                                  isolation-with-integrity-protection-and-more.pdf
+                                                             3
+                                                                https://ieeexplore.ieee.org/document/7363305
+                                                             4
+                                                                  https://www.dmtf.org/sites/default/files/standards/documents/
+                                                                   DSP0274_1.3.0.pdf
+
+
+
+
+                                                                   Private Processing for WhatsApp Overview                   8
+• GPU attestation. Before the guest VM can trust the      Other Considerations:
+  GPU and extend the trust boundary to include it,
+                                                               • Unencrypted NVRAM: The HBM of the NVIDIA
+  it must verify the attestation of the GPU, software
+                                                                  GPU is not encrypted, opening it up for potential
+  components, and configuration. This process involves
+                                                                  interposing and cold boot attacks. This is mitigated
+  multiple steps.
+                                                                  by the SoC packaging, the high bandwidth of the
+    a. In advance, we fetch “golden measurements”                memory interface, and the fact that the GPU locks
+       for the deployed firmware and drivers from                 memory access during certain events such as card
+       NVIDIA’s endpoint, through the “Reference                  resets.
+       Integrity Manifest Service API”.
+                                                               • Unencrypted NVLink: For certain use cases that
+    b. As part of the boot process, the host shares the          require multiple GPUs for inference, NVLink will not
+       golden measurements with the guest.                        be encrypted on NVIDIA Hopper’s platform. This
+                                                                  may provide an avenue for interception and decoding
+    c. The CVM then retrieves the signed attestation
+                                                                  of user data or its derivatives. This is mitigated in
+       report from the GPU, and validates and
+                                                                  part by the high speed of NVLink and the current
+       compares the GPU Attestation report against
+                                                                  lack of commercially available sniffing hardware. We
+       the golden measurements. We limit the
+                                                                  continue to evaluate solutions as hardware which
+       possible VBIOS and NVSwitch versions to the
+                                                                  supports NVLink encryption such as the Blackwell
+       versions Meta deploys in the datacenters by
+                                                                  platform becomes available.
+       hardcoding these versions within the validation
+       process. If all checks are successful, boot
+       continues. Otherwise, the VM shuts down. This
+       ensures that the NVIDIA GPU is genuine, its
+       cryptographic material can still be trusted, and
+       its software versions and configuration are as
+       expected.
+
+• Protected GPU memory. The GPU takes additional
+  steps to protect memory during certain events
+  (Function Level Reset for example) to mitigate cold
+  boot attacks. This helps keep data and models secure
+  while being handled by the GPU.
+
+• External interface lockout. Once the GPU is in
+  Confidential Compute (CC) mode, certain external
+  interfaces that could allow a malicious host to
+  access data or leak information about it are locked to
+  prevent access. This includes interfaces such as JTAG
+  or GPU performance counters.
+
+• Secured CPU / GPU communication. Once the SEV-
+  SNP guest VM is running, and the NVIDIA driver in
+  the VM has verified the attestation that the NVIDIA
+  GPU is running in CC mode, it creates a secure
+  communication path between the guest VM and
+  the GPU (over PCIe). This communication channel
+  is based on the Security Protocol and Data Model
+  (SPDM)5 specification, which relies on AES in GCM
+  mode to provide confidentiality and integrity.
+                                                           5
+                                                               https://www.dmtf.org/sites/default/files/standards/documents/
+                                                                DSP0274_1.3.0.pdf
+
+
+
+
+                                                                  Private Processing for WhatsApp Overview                      9
+Attested, encrypted
+communications
+
+
+An attestation consists of a cryptographic signature                    To provide attested, encrypted communications from
+over a measurement, by which the hardware provides a                    client to server or server to server, it is important first to
+cryptographic guarantee that a certain piece of measured                understand the measurement and attestation that starts
+software is running over a certain input. For Private                   in the boot process of a particular service, then how that
+Processing, the measurement captures various aspects                    attestation is translated into securing the connection.
+of the instance, such as the system microcode, system
+firmware versions, what optional CPU features are
+enabled, all the way to the code powering the service                   Attestation and the boot
+application(s).                                                         process
+Measurement and associated attestations are performed
+throughout the technology stack of Private Processing.                  In order to provide strong assurances in attestation,
+When clients connect to Private Processing, or when any                 we rely on a chained attestation process where one layer
+one Private Processing node connects to any other node                  is verified as trusted, which in turn verifies subsequent
+to process user data, such as a frontend orchestrator                   layers. This starts in the hardware root of trust provided
+service to a backend predictor service, we use an                       by the CPU manufacturer.
+attested, encrypted communication channel, which
+ensures only the CVM or the client sending or receiving
+the data can decrypt the data.
+
+
+
+
+                                                                                                                                      Container
+                                                                                 Application
+                                                                                                                                     Application
+                                                                               Container Image
+     Application                                                                                                                      Instance
+   Container Image
+                        Container Measurement
+                        Manifest                          Package
+                                                                                 Container
+                                                        Loader Inside
+                        Container Image – M1                                    config/policy
+                                                         Base CVM                                                       RA-TLS
+                        Container Config – M2                                                            Attestation     Cert +
+     Container
+                                                                                                           Agent       Attestation
+    Configuration
+                                                                                                                         Bundle
+      Policies
+                                                                              Container Manifest
+                                 Container Package
+
+                                                                                                   CVM
+
+
+
+                                          Binary
+                                      Transparency      Transparency
+                                       Service and         Proofs
+                                      Artifact Store
+
+
+
+
+                                                                            Private Processing for WhatsApp Overview                               10
+During boot, for our system based on                         Package loader
+AMD SEV-SNP, we go through multiple                          In addition to the attestation through the boot process,
+layers of these verifications.                               the rootfs includes an additional service we call the
+                                                             “Package Loader” which allows loading additional
+ 1. Launch Digest: The AMD Security Processor               artifacts.
+    (SP) calculates the launch digest for attestation,
+                                                             The package loader does the following:
+    which includes initrd, kernel, firmware, kernel
+    command line.                                             a. Load package manifest from rootfs: If dynamically
+                                                                  loading packages, the package family manifest file
+ 2. initrd: Verified against the hash included as part of
+                                                                  lists packages and their expected measurements
+    the launch digest.
+                                                                  for loading and extraction at CVM initialization.
+ 3. rootfs: initrd checks the rootfs hash digest against         The manifest file includes:
+    the sha256 hash included in initrd, and includes a
+                                                                   i.     Package names and versions
+    “package loader” and “attestation agent”.
+                                                                   ii. Expected measurements (i.e. hash digests)
+ 4. GPU (if applicable): CVM attests the GPU, and
+                                                                          of each package
+    cross checks the version, and measurement against
+    golden reference measurements from NVidia’s               b. Verify Manifest Digest: Before CVM startup,
+    “Reference Integrity Manifest Service API”.                   the host provides the package, its manifest, and
+                                                                  the transparency proof in the shared folder. At
+ 5. Container: The attestation agent, loaded as
+                                                                  initialization, the package loader verifies the
+    part of rootfs, verifies the measurements and
+                                                                  package’s measurement against the manifest and
+    transparency proofs of all containerized artifacts,
+                                                                  transparency proofs. This step ensures that the
+    and includes those attestation. And because these
+                                                                  loaded packages match the expected measurements
+    are dynamically loaded, the agent includes the
+                                                                  and can be included in the attestation report.
+    transparency proofs as part of any attestations.
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview               11
+Remote attestation
+and connection
+Remote attestation over TLS (RA-TLS) is a protocol that                            The Attestation Agent, upon receiving a request from a
+enables a device to securely verify the authenticity and                           TLS client:
+integrity of that device’s connection to a TEE. It allows
+                                                                                    1. Generates a public-private keypair (Prime256v1
+a verifier to ensure that a CVM is genuine, properly
+                                                                                        at time of writing) to be used later to selfsign a
+configured, and running the expected software stack.
+                                                                                        certificate.
+
+                                                                                    2. Generates a Preliminary Attestation Bundle to
+Generating attestation                                                                  capture the current CVM state, consisting of:
+
+As part of the rootfs layer, to enable secure                                           a. A client provided-nonce extracted from the
+communication with other systems (whether other                                               client HELLO message
+nodes, or clients), the CVM includes an Attestation                                     b. TEE certificate chain (VCEK, ASK)
+Agent that generates an RA-TLS certificate for each
+                                                                                        c. Transparency proofs for TEE measurements and
+received request.
+                                                                                              any additional artifacts (e.g., prompts) capturing
+                                                                                              the complete state of the CVM
+
+
+
+
+                                       PSP
+
+
+
+
+                                                                        TEE
+
+
+                                  /dev/sev-guest
+
+
+                                                                                                       Containerized
+                                                                                                        TEE Service
+                                                       request/response stream in plaintext
+                Client Nonce
+
+                                  Attestation
+    Client       TLS. 1.3
+                                  agent/proxy
+                                                            Self Signed X.509
+                                                            RA-TLS Cert
+                                                            (in memory)                                                            Other TEE
+                                                            - cert fields <....>
+                                                                                                                                    Services
+                                                                                                               TEE-TEE comm
+                                RA-TLS Private Key
+                                                             SEV-SNP Report +                                   Over RA-TLS
+                                                             Public Key + Nonce
+                                                             + Attestation Bundle
+                                                             Digest
+
+                                                             VCEK
+
+                                                             ASK
+
+                                                             Container Manifest
+
+                                                             BT Proofs
+
+
+
+
+                                                                                       Private Processing for WhatsApp Overview                12
+ 3. Generates and signs an SEV-SNP attestation report.       The Private Processing target node is selected from a list of
+                                                             available TEE nodes based on region, cluster, and load. Once
+      a. The attestation agent communicates with the
+                                                             a Private Processing node is selected, the RA-TLS request is
+          Platform Security Processor (PSP) to create
+                                                             forwarded to the attestation agent inside the target service
+          a Guest SEV-SNP Attestation Report using
+                                                             to establish a TLS connection between the client and the
+          the Versioned Chip Endorsement Key (VCEK)
+                                                             target service (i.e. TEE Orchestrator service running inside a
+          specific to the chip. This report includes:
+                                                             TEE), which responds with an RA-TLS certificate.
+           i.   Report data consisting of the digests of:
+
+                1. The public key to prove the key
+                                                             Verifying attestation
+                    was generated in the CVM, so
+                    communications using it will only be     Before clients or other TEEs create any connection to
+                    available to the CVM.                    a TEE, they first need to verify the RA-TLS certificate
+                2. The Preliminary Attestation Bundle        they received using a service-specific policy and extract
+                                                             the data from the corresponding Object Identifier (OID)
+           ii. Hardware security versions and platform
+                                                             1.3.6.1.4.1.40981.2.2.20 that uniquely identifies the
+                configuration (e.g.. TCB values)
+                                                             extension in the certificate extensions.
+           iii. Measurements of software components,
+                                                             Service-specific policies are defined based on the
+                such as kernel, initrd, and firmware
+                                                             topology of the request flow and allows identifying
+           iv. PSP-generated signature over the             each TEE based on the transparency namespace they
+                measurements and report data                 belong to. For instance, the clients only trust the Private
+ 4. Finalizes the Attestation Bundle by incorporating       Processing frontend’s namespace policy for the CVM
+     the Guest SEV-SNP Attestation Report into the           measurement proofs and reject any connections that
+     Preliminary Attestation Bundle.                         provide a transparency proof on a different namespace.
+                                                             Furthermore, each policy defines the transparent
+ 5. Generates a Self-Signed X.509 Certificate.
+                                                             artifacts and associated namespace that must be
+      a. Create Self-Signed Certificate: The agent           included in the RA-TLS certificate.
+          creates a self-signed X.509 certificate, signed
+                                                             For any RA-TLS connections, following assertions must
+          with the private key. The certificate includes:
+                                                             be verified:
+           i.   The public key.
+                                                              1. The TLS certificate is self-signed, valid and properly
+           ii. Subject field set to CVM’s identity.               constructed, includes an attestation report,
+           iii. Extensions containing the Finalized              expected transparency proofs for that service, has
+                Attestation Bundle.                               a public key PK, and the signature verifies with the
+                                                                  public key PK.
+ 6. Returns the newly generated RA-TLS certificate to
+     the client.                                              2. The cryptographic hash of PK is embedded in the
+                                                                  AMD SEV-SNP attestation report as additional data,
+                                                                  along with the attestation bundle that contains the
+Establishing an attested connection                               measurements of the CVM and its artifacts.
+
+At a high level, clients use the HTTP POST method to          3. The request’s nonce matches the one included in the
+request to establish a connection with the target Private         attestation report.
+Processing service. This request goes through multiple        4. All expected transparency proofs are correctly verified
+layers of load balancers and proxy servers to provide             using the service-specific policy and not revoked.
+scalability, reliability, and target node selection of the
+                                                                   a. As part of the RA-TLS cert, there is also a
+connection.
+                                                                       revocation list that is transparent and belongs
+                                                                       to a specific namespace.
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview                13
+ 5. Attestation report is valid and signed by VCEK          • Transparency Policy: Defines which keys are
+     – a chip-specific private key for AMD SEV-SNP,             trusted for transparency proofs as well as their
+     and the Guest and the Platform satisfied trusted           freshness requirements. Freshness requirements are
+     configurations as enforced in the policy.                  based on the artifact type. Each artifact has their
+                                                                own namespace to distinguish the requirements
+ 6. VCEK certificate chain is valid with a path to the
+                                                                between them. Similarly, namespaces are also
+     root: AMD SEV Signing Key (ASK) and AMD Root
+                                                                used to separate services (e.g., Orchestrator has a
+     Key (ARK). The attestation bundle includes the
+                                                                namespace as well as the Predictor). This separation
+     VCEK and ASK, and ASK is not revoked.
+                                                                allows Meta to define policies that define which TEEs
+ 7. Verification of Attestation Report                          are allowed to connect to other TEE services.
+      a. Verify Report Signature: The client checks the     • Revocation Policy: Relies on the Transparency Policy
+          SEV-SNP report’s signature using the AMD              to verify a provided Revocation List and check for
+          certificate chain (VCEK, ASK, ARK), ensuring          artifact revocation.
+          the report was generated by the PSP.
+                                                             • Trusted Time: Since TEEs do not have a trusted time
+      b. Match Public Key: The client ensures the public       source, policies can include a current time field that
+          key in the report matches the RA-TLS public           can be used by any connecting devices to ensure the
+          key, binding the report to the session.               freshness checks discussed above are accurate.
+
+
+Client trust anchors                                        Policy flow and use of “most restrictive policy”
+
+                                                            In each request, the client includes a policy containing:
+Clients hardcode:
+                                                             • The timestamp.
+ • ARK (AMD Root Key) – for verifying attestations
+    and ensuring the TEE is genuine AMD.                     • TCB values for AMD SEV-SNP instances.
+                                                             • Trusted artifact transparency provider’s public
+ • Certificate Revocation Lists (CRLs) for the ASK
+                                                                signing-key(s).
+    certificates.
+                                                            Upon receiving the request, the Private Processing
+ • Minimum TCB (Trusted Compute Base) version
+                                                            service combines these values with its local policy to
+    numbers.
+                                                            ensure that:
+ • Trusted configurations including Guest and Platform
+                                                             1. It has a trusted time source for time checks such as
+    Policy.
+                                                                 transparency proof expiration.
+ • Artifact transparency provider’s public signing-key –
+                                                             2. Its internal TCB policy is up to date.
+    for ensuring the TEEs are published transparently.
+                                                             3. All trusted signing-keys for artifact transparency are
+                                                                 also trusted by the requestor.
+Policy framework
+                                                            This combination is based on “most restrictive policy”
+During attestation verification, the connecting client      where the Private Processing service chooses the max
+performs additional, hardcoded checks as part of a          timestamp and TCB values of the two that was sent by
+verification policy, including:                             the client and that was sourced on the TEE itself.
+ • Attestation policy for AMD SEV-SNP: Defines the
+                                                            The final policy is then used to verify the RA-TLS
+    requirements for AMD SEV-SNP TEEs including:
+                                                            certs and attestation bundles for the TEEs that the
+    guest policy, which security features of the CPU must
+                                                            Orchestrator communicates with.
+    be enabled/disabled, and minimum TCB version.
+
+
+
+
+                                                                Private Processing for WhatsApp Overview                 14
+Stateless and forward secure
+
+Stateless                                                       CVM lifecycle
+
+Orchestrator binaries are stateless by design with no           In Meta Private Processing deployments, AMD
+database access. Orchestrator does not write request            SEV-SNP CVMs play an important role in ensuring
+payload to any storage and only uses it to fulfill the          the confidentiality and integrity of sensitive data.
+current request. As such, each request made to the              Components inside the CVMs are designed to be
+orchestrator is treated completely independently from           stateless and do not store any persistent data. This
+prior requests. To enable multi-turn conversational             statelessness is also reflected in the containerized
+experience, conversational history is sent to the               services running within the CVM. Dynamically loaded
+orchestrator from the client with every request.                artifacts like models, cache, prompts, service containers,
+                                                                platform certs are loaded and instantiated only after
+Predictor for running LLM inference is configured as a
+                                                                verifying against their transparency proofs. This
+stateless HTTP service. Specifically, it turns off persistent
+                                                                verification process ensures that the artifacts have not
+KV Cache in LLM inference so that all computation
+                                                                been tampered with and can be proven genuine and valid.
+and cache state for a request has the same lifecycle
+as the request. Therefore, each request in Predictor is         After successful verification of the artifacts, their
+completely independent of another request.                      measurements and transparency proofs are incorporated
+                                                                into a comprehensive attestation bundle. The attestation
+                                                                report, public-private keypair, and the self-signed
+                                                                X.509 certificate is generated upon client request for
+                                                                RA-TLS session freshness. By re-establishing the
+                                                                CVM’s trustworthiness with each session, this process
+                                                                ensures remote clients can maintain trust on the
+                                                                CVMs at all times.
+
+                                                                To further enhance trust on the CVMs, revocation lists
+                                                                for all artifacts are refreshed daily, and the attestation
+                                                                agent service running inside the CVM ensures that it
+                                                                always uses the latest revocation list in the generated
+                                                                attestation bundle.
+
+                                                                Meta’s infrastructure for updating services arranges
+                                                                for smooth transfers between older and newer versions
+                                                                of the software by launching new CVMs with the new
+                                                                software, redirecting new traffic to the new CVMs, and
+                                                                then shutting down the old CVMs. We regularly reboot all
+                                                                CVMs in Private Processing to ensure freshness.
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview                 15
+Artifact transparency
+
+
+Meta has worked with a third-party transparency log             Each artifact is published to its own namespace.
+provider – Cloudflare – to build the infrastructure to          This allows independent component releases, so
+ensure that security-critical artifacts are recorded on         researchers can focus on what has changed if they
+a third-party, append-only log . We are committed to
+                               6
+                                                                so choose. As of this publication, these are the
+releasing binaries corresponding to entries on these            namespaces (subject to change):
+append-only logs. This will be done on an ongoing basis.
+                                                                    • prod.pc.orchestrator.cvm → base CVM image of
+The third-party provider ensures that artifacts submitted               orchestrator
+are unique, timestamped, and use incremental epochs. In             • prod.pc.orchestrator.container → orchestrator
+addition, the provider creates a signature over the digest              container
+to prove to any interested party that they logged this              • prod.pc.revocation_list → revocation list
+binary. Interested parties can connect to Cloudflare’s Key          • prod.pc.orchestrator.prompt → prompts
+Transparency Auditor APIs directly to fetch the latest
+                                                                    • prod.pc.vcek_cert → VCEK certificate transparency
+epochs and their submission times.
+                                                                    • prod.pc.predictor.cvm → base CVM image for predictor
+                                                                    • prod.pc.predictor.container → predictor container
+Artifact types                                                      • prod.pc.predictor.llm → LLM model
+                                                                    • prod.pc.predictor.cache → LLM runtime kernel cache
+Meta utilizes both Auditable and Private artifacts.
+Auditable artifacts will be released to eligible researchers.       • prod.pc.orchestrator.integrity_rules → thresholds for
+
+Researchers will be able to access artifacts, inspect                   integrity checks
+
+them, and reproduce their role in close-to-production               • prod.pc.orchestrator.soma_blobs → integrity
+environments.                                                           database
+                                                                    • prod.pc.orchestrator.trending_topics → list of
+A minimal set of remaining artifacts are kept private and
+                                                                        trending topics
+are maintained internally. However, this does not include
+any code, binaries, or executables.
+                                                                Release process
+Five types of artifacts are used:
+
+ 1. Binaries (auditable)                                        When pushing a new artifact to production, Meta’s
+ 2. Revocation Lists (auditable)                                release process includes these steps:
+
+ 3. Models (private)                                                1. Archive the artifact for researchers.
+ 4. System Prompts (private)                                        2. Submit the artifact digest to a third-party
+ 5. Authorized host identities (auditable)                               transparency log provider for addition to the
+                                                                         relevant transparency log.
+Meta will make auditable artifacts accessible as part
+of our release process when updating the Private                    3. Receive a signature indicating the log provider has
+Processing service. In some cases (like third-party                      added the given digest to the transparency log.
+security fixes bundled within these artifacts and pre-
+                                                                    4. Store that digest alongside the artifact.
+disclosed to us under NDA and coordinated disclosure
+agreements), Meta will make artifacts available in a                5. Release the artifact to researchers, after it is
+coordinated disclosure with relevant vendors, typically                  no longer subject to any coordinated disclosure
+within a 90 day timeframe.                                               requirements. See the Vulnerability management
+                                                                         section for more information.
+
+                                                                6
+                                                                    Note: this is not a Merkle-tree based transparency ledger but
+                                                                     a simple log maintained by a third-party.                       16
+Artifact expiration and revocation                              Artifact validation
+
+To ensure the system does not keep old artifacts in             In conclusion, an artifact is considered valid if all of the
+memory, an expiration policy is in place for each artifact      following criteria are met:
+type. The expiration is checked at the time of attestation
+                                                                 1. It belongs to a trusted namespace.
+bundle verification against the signature timestamp.
+                                                                 2. Its timestamp shows it is not expired, as defined
+Meta has implemented policies for different namespaces               for the namespace in question, compared against a
+that are tied to the expected release cadence for that               trusted time source.
+artifact. For example, the machine learning models will
+                                                                 3. It has a valid transparency proof, meaning it
+likely be updated on an ad-hoc cadence, so expiration
+                                                                     is signed with a trusted key as defined in the
+is on the order of months. For the CVM base image,
+                                                                     Transparency Policy, and the signature is valid.
+releases are on a weekly cadence to pick up the latest
+kernel updates, so expiration is on the order of weeks.          4. The verifier has access to a valid revocation list as
+                                                                     verified using the Revocation Policy.
+There is also a revocation mechanism, in case of an
+accidental release. A single revocation list is maintained       5. The artifact has not been revoked.
+for all artifacts. The revocation list is also submitted to
+the provider for signature periodically. The revocation list
+and its signature is included as part of the attestation
+bundle, where the clients verify the exclusion of the
+artifacts from the list. The list is published every 3 hours,
+and each signature expires every 24 hours.
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview                   17
+Secure software
+
+
+Securing software is an important part of providing           The kernel is compiled with best-practice security flags,
+meaningful privacy guarantees in Private Processing.          such as -fstack-protector, enabled to further improve
+This section focuses on how we have hardened the              kernel security and resilience.
+software running within the TEE in order to ensure
+                                                              The guest OS is based on Linux (CentOS 10 as of writing),
+security of Private Processing. In a Trusted Execution
+                                                              where the base OS and the application code have been
+Environment (TEE), the hardware security controls act
+                                                              separated into two distinct parts, with the application
+as a key security barrier in combination with limited
+                                                              code running within a container. While both parts are
+software running on the CVM, and we incorporated
+                                                              measured, it allows for separated updates between the
+additional security practices to minimize the impact of or
+                                                              base OS and the application code. In the base OS image,
+reduce the likelihood of compromise of the CVM itself.
+                                                              all non-essential services have been removed, including
+Software layers can be hardened by addressing known           network interfaces. Instead, network traffic enters and
+vulnerabilities, reducing the number of attack surfaces,      leaves the guest VM through a small number of controlled
+using secure coding practices, and implementing access        input and output paths via a VSOCK interface.
+controls. We have done work from the CVM boot process
+                                                              This results in a minimal image with only the Linux kernel,
+through to the Application(s) powering the service
+                                                              the attestation agent, VSOCK bridge, and select metric
+themselves to provide these additional defenses.
+                                                              collection (see the Debuggability and operations section
+                                                              for more details).
+Virtual machine hardening
+                                                              Upon boot, the Guest Virtual Machine establishes two
+
+The Guest Virtual Machine consists of three major             communication channels with hypervisor to receive a
+
+components: the boot flow, the guest kernel, and the          minimally required set of files:
+
+guest OS, all of which support the workload application           • Boot stage only channel: Used to transfer files that
+itself. Each component has gone through its own unique              do not require update throughout the lifetime of
+steps to limit their attack surface and harden their                the Virtual Machine and closed before any client’s
+implementation. Hardening of the workload application               request is received (e.g. transparency proofs for
+will be covered in a later section.                                 Virtual Machine itself and included BT artifacts).
+
+On the virtual machine boot process, our system today             • TEE Secure Analysis (TSA): This channel stays
+leverages a minimized stage0 from Google Oak with                   open during the life of the Virtual Machine and used
+minor modifications to allow kernel, initrd, cmdline launch         to transfer any files that require a “refresh” (e.g.
+digest ingestion from qemu, and to add checks against               revocation list with transparency proof). See Remote
+ACPI table corruption.                                              diagnostics section.
+
+The guest kernel is an enlightened (patched to support        Each file is validated by either consumer of the file (e.g.
+SEV-SNP which has been part of the mainline since kernel      Binary Transparency artifact verification service would
+version 5.19 ) standard Linux OS version 6.12+ kernel
+            7                                           8     verify and copy corresponding transparency proofs), or the
+from the stable tree, which is updated on an ongoing          TSA, before being copied into the Virtual Machine memory.
+basis. The kernel configuration has been modified in
+accordance with the recommendations from the Linux
+Kernel Self-Protection Project9, and additional loaded        7
+                                                                https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.19
+kernel modules are minimized to only the GPU drivers.         8
+                                                                https://www.kernel.org/
+                                                              9
+                                                                https://kspp.github.io/Recommended_Settings.html
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview                  18
+Application containerization
+
+The services running on Private Processing are built               Containerizing the TEE application services provides
+as small container units and provisioned separately                tighter restrictions and control over potential data
+inside the base CVM image in a LXC-based isolated                  exfiltration paths and minimizes the impact of security
+environment.                                                       events caused by exploiting application vulnerabilities,
+                                                                   helping prevent access to sensitive data in the CVM.
+LXC is a framework in Linux operating systems that
+leverages the process isolation capabilities of the Linux          It is important that the TEE applications and the base
+kernel to establish and execute application containers.            CVM image can be built, tested, published and audited
+These containers function as independent, isolated and             independently and still be bound in a single AMD SEV-
+minimal Linux OS environments, all managed by a single             SNP attestation report. This means that transparency
+kernel. LXC utilizes Linux kernel security features such as        proofs can be verified in a single flow to gain trust on the
+namespaces, apparmor, and cgroups to achieve isolation.            entire stack.
+
+
+
+
+          Base CVM Components                Test
+
+
+
+
+           Base CVM Image                              Publish
+
+
+
+
+                                                                                                                App Service
+
+                                                                      CVM
+                                                       Binary                             CI/CD                  Container
+  Application Data ex.
+                                   Publish          Transparency
+   Model/Prompts
+                                                       Service      Container                                   Attest. Agent
+
+                                                                   Application
+                                                                                                               Package Loader
+                                                                     Data
+
+
+                                                                   Image Store                                     CVM
+                     Application
+                                                       Publish
+                   Container Image
+                                                                                                             AMD SEV-SNP Host
+
+
+
+
+                    Minimal fs, app,         Test
+                     libs, configs
+
+
+
+
+                                                                        Private Processing for WhatsApp Overview                19
+The independent build and deployment flow is very            Application hardening
+similar to the CVM image and both the CVM image and
+application container image are appropriately tagged,        Due to the application execution within a container, any
+measured, and their digest published in an external binary   unknown application security issues will be limited in
+transparency log for artifact inclusion and attestation      impact by the limitations on communication beyond the
+purposes.                                                    VM. To provide defense in depth, we have taken additional
+                                                             steps to harden the application itself to further minimize
+Tagged images are then picked up by CI/CD systems and
+                                                             the impact of any application-level security issue.
+deployed as generic base CVMs on AMD SEV-SNP Hosts.
+The containers are injected at runtime via shared folders    For inference, the application relies on vLLM10 together
+for the CVM’s trusted package loader to copy, measure,       with the safetensor format, which avoids code execution
+verify and instantiate the containers containing the         risks when loading models and weights, e.g. by avoiding
+services.                                                    insecure Python pickles. Additional work has been done
+                                                             to remove unnecessary dependencies from vLLM to keep
+While different versions of a container image may run on
+                                                             the attack surface minimal. As a last step, it has been
+the same CVM image version, we do not allow changes
+                                                             compiled with best-practice security flags enabled to
+during the CVM’s lifetime. During runtime, the app
+                                                             further improve binary security and resilience. The Private
+container image is loaded and instantiated just once,
+                                                             Processing front-end application relies on similar security
+at boot. To load a different version of the app container
+                                                             hardening as vLLM, but is implemented using Llama-
+image, a CVM reset would be necessary. This non-
+                                                             Stack11.
+configurability avoids time-of-check-to-time-of-use
+concerns in the workload’s attestation measurement.
+
+
+
+
+                                                             10
+                                                                  https://github.com/vllm-project/vllm
+                                                             11
+                                                                  https://github.com/meta-llama/llama-stack/tree/main
+
+
+
+
+                                                                     Private Processing for WhatsApp Overview           20
+Anonymous routing
+
+
+In order to achieve the non-targetability principle,
+                                                            Oblivious HTTP (OHTTP)
+we implemented anonymous routing, where flexible
+routing and load balancing decisions are made without
+                                                            The request is proxied through an Oblivious HTTP
+user identifiable information such that any attempt to
+                                                            provider to Meta’s OHTTP Gateway. We use the draft,
+compromise a single user’s data requires a scalable and
+                                                            chunked Oblivious HTTP protocol RFC to help decrease
+repeatable attack to compromise the entire system.
+                                                            the number of round trips needed to establish a
+We accomplish this by leveraging the Anonymous              connection, send a request, and receive a response. We
+Credentials protocol in order to authenticate the user      have worked with Fastly to provide this infrastructure.
+request while de-identifying the end user. Additionally,
+                                                            We establish an RA-TLS connection over the OHTTP
+user requests are routed through a third-party Oblivious
+                                                            chunked messages, which is securely terminated only
+HTTP relay proxy to hide the user’s IP Address from Meta
+                                                            inside the CVM. As part of the inner HTTP request, we
+infrastructure.
+                                                            pass an ACS token to validate and authenticate the client.
+
+                                                            The connection process has five steps:
+Anonymous Credentials
+                                                             1. The client creates a TLS session wrapped in an
+Service (ACS)                                                    HTTP request (Inner HTTP) with an ACS token in
+                                                                 the headers to connect to Meta infrastructure. In
+In order to authenticate a user without identifying them,        the host header field, we set it to indicate this is a
+while ensuring that they are authorized to access this           request to Private Processing.
+system and rate limit access to our infrastructure, we
+                                                             2. The client encrypts the InnerHTTP using OHTTP
+leverage Anonymous Credentials.
+                                                                 HPKE and creates an Oblivious HTTP request
+Meta relies on the open source Anonymous Credential              (OuterHTTP) and sends the request to a third-party
+Service (ACS) for the user to obtain a credential (ACS           OHTTP relay. We use HTTP/2.
+token) that allows them to communicate with the CVM
+                                                             3. The third-party OHTTP relay strips out IP
+service without being identified. This ensures that we
+                                                                 information and then relays the request to Meta’s
+route the user request without knowing who the user is,
+                                                                 endpoint, the OHTTP gateway.
+helping achieve non-targetability. Using credentials also
+ensures that the Private Processing service only accepts     4. Meta’s OHTTP gateway decrypts the HPKE
+traffic from authorized users.                                   requests, validates the ACS token, and selects a
+                                                                 CVM node to which it relays the body of the request.
+
+                                                             5. The CVM accepts the TLS message and continues
+                                                                 with the handshake.
+
+                                                            With the chunked protocol, this process continues in
+                                                            such a way that the client and CVM both send and receive
+                                                            body chunks, where each chunk is a message from client
+                                                            or CVM.
+
+
+
+
+                                                                Private Processing for WhatsApp Overview                  21
+Key configurations
+
+ACS relies on a key configuration which allows
+authentication and verification of anonymous credentials.
+Similarly, OHTTP relies on a key configuration to enable
+the client and server to encapsulate or decapsulate the
+inner HTTP request. We rely on a third-party (currently
+Fastly) to distribute these configurations to prevent Meta
+from being able to target specific users in such a way that
+would allow de-anonymization of the requests.
+
+We deploy an ACS and OHTTP Key Config to a third-party
+CDN service (currently Fastly). Clients connect regularly
+to the relay proxy in order to fetch the latest config. This
+allows ACS and OHTTP to rotate private keys without
+disrupting the client requests. This key config is signed
+with a Meta-owned key, and that signing key is hardcoded
+on the client to verify that the key config was distributed
+by Meta.
+
+Specifically for ACS, after fetching the key config, the
+client connects to Meta endpoints to fetch a new ACS
+credential which can be used a finite number of times.
+
+
+
+
+                                                               Private Processing for WhatsApp Overview   22
+Additional security
+operations
+
+
+
+Vulnerability management                                          Host monitoring
+
+We implement a robust vulnerability management                    We monitor hosts for indications of potential compromise
+strategy for all software running within our confidential         through the collection and monitoring of system metrics
+virtual machines (VMs). Our approach ensures that all             and information. It allows us to maintain continual
+software within the VMs maintains the highest security            awareness of potential attempts to tamper with CVMs,
+standards, safeguarding sensitive data and operations             without the need to collect additional telemetry from
+from potential threats.                                           them. It minimizes the risk that CVMs accidentally
+                                                                  export any sensitive information. Monitoring generates
+This involves continuously detecting, monitoring and
+                                                                  telemetry including:
+assessing third-party software dependencies against
+multiple feeds to identify and allow us to quickly patch           • Process Activity: Execution of new processes
+critical vulnerabilities. For vulnerabilities without available    • Kernel Activity: Module Loads and Unloads
+patches, we conduct detailed evaluations to understand             • Hardware Modification: PCI device activity
+their impact on our privacy and security guarantees. If            • Network Activity: Connection open, DNS requests
+they weaken our guarantees, and fixes are either not
+                                                                   • SSH: SSH Logins/Logouts
+possible or not imminently available (e.g., by third party
+hardware vendors), we will evaluate disabling Private
+Processing and associated features it supports.
+
+In addition to our automated vulnerability management
+tooling, our relationships with our hardware and
+software vendors ensure that we are informed about
+newly detected vulnerabilities so we can quickly address
+them. If Meta, as part of a coordinated disclosure
+process, receives security fixes under an embargo, we
+will apply the fixes as soon as possible and will follow
+the responsible disclosure terms under the embargo for
+releasing the fixes in source or binary form, as part of our
+verifiable transparency efforts. Commonly across our
+industry, these terms are typically up to 90 days (but can
+extend longer).
+
+
+
+
+                                                                      Private Processing for WhatsApp Overview             23
+Debuggability
+& operations
+
+
+Debuggability and operations are crucial for running
+                                                         Logging
+reliable services at scale. Given its nature, Private
+Processing requires a unique approach, since we have
+                                                         All logging solutions adhere to the following principles:
+removed standard system administration capabilities
+to maximize privacy and security.                         • Logs must only exit the CVM through explicit,
+                                                             controlled channels.
+In Private Processing environments, general-purpose
+access to systems is restricted. Interactive access,      • Logs must not contain private data. Only logs that
+such as SSH and console access to Confidential Virtual       have been evaluated and approved within the context
+Machines (CVMs), is disabled in production systems.          of Private Processing are permitted to be exported
+This necessitates alternative methods for observing          from the CVM.
+application and service behaviors, diagnosing issues,     • Any log filtering must be attested as part of the CVM
+and collecting performance and reliability metrics.          image.
+
+                                                          • Changes to filtering rules require code modifications
+                                                             and an associated review process.
+
+                                                          • No operating system logs are allowed to be
+                                                             exported from the CVM. Necessary OS-level debug
+                                                             information is provided through remote diagnostics
+                                                             tooling.
+
+                                                         We facilitate the export of three types of logs, each
+                                                         requiring distinct solutions:
+
+                                                          • Unstructured Logs
+                                                          • Structured Logs
+                                                          • Numerical Metrics
+
+
+
+
+                                                             Private Processing for WhatsApp Overview                24
+Unstructured logs
+
+Unstructured logs are text-based logs generated by                                    This section illustrates the process of handling
+applications and various operating system components                                  unstructured logs within the Trusted Execution
+without a predefined structure. A common example                                      Environment (TEE) and their export to an external Meta
+includes application logs directed to stdout/stderr or log                            Logging backend.
+statements written to a file.
+
+
+
+
+                                                                      Base Services
+                          Application                                 attestation agent                              Operating System
+
+                                                                     BT artifacts verify
+                 stdout                    stderr
+                                                                             ...
+
+
+
+
+                                                                           rsyslog
+                                             type = “omfile”                                      type = “omprog”
+
+
+                                        unfiltered
+
+
+                                        /var/log/meta/<name>.log                                  rsyslog-exporter
+
+                                                                                     Otel SDK         Base Filters   Service Filters
+
+
+                                                                                           filtered
+
+                                                                                                                                       Confidential VM
+                                                                   TCP vsock proxy tunnel
+
+                                         x509 certificate
+                                                                                                                                                   Task
+
+
+                                                                   OpenTelemetry Gateway
+
+
+
+
+                                                                   Meta Logging Backend
+
+
+
+
+Setup phase:                                                                          Service management and loggin configuration:
+
+The log design incorporates a mechanism for filtering                                 Each service or application within a Confidential Virtual
+logs during normal CVM operation to maintain the TEE’s                                Machine (CVM) is managed by systemd and configured
+privacy properties. However, during the “setup phase” –                               to log using rsyslog. A unique SyslogIdentifier is
+from CVM launch until the TLS keypair is generated and                                specified in the service configuration to ensure distinct
+linked to the attestation report – logs can be exported                               identification.
+without restriction. This phase is critical to prevent key
+material leakage, and once completed, the CVM cannot
+revert to this phase.
+
+
+
+
+                                                                                           Private Processing for WhatsApp Overview                       25
+Log processing and filtering:                                 Log exportation:
+
+For each SyslogIdentifier, an rsyslog configuration            • The rsyslog-exporter utilizes the OpenTelemetry
+file defines the log processing and filtering rules. Two         SDK to export processed log statements to an
+actions are configured:                                          OpenTelemetry gateway via a TCP↔VSOCK channel.
+
+ • omfile: This standard module logs to a file without        • Exported logs are mapped to a service instance
+    applying any filters. The log files remain within the        (Task) and Meta Logging backend category, with this
+    TEE and are not accessible externally.                       information included in the OpenTelemetry payload
+                                                                 sent to the gateway.
+ • omprog: This module allows the execution of an
+    arbitrary binary (rsyslog-exporter) during logging.        • The OpenTelemetry gateway integrates with the
+    It serves as the integration point for processing log        Meta telemetry backend, translating log statements
+    statements, applying filtering rules, and exporting          into the appropriate format for the backend system.
+    them to an external system.
+
+
+Filtering rules:
+ • Base filters: Applied to services provided by TEE
+    Infrastructure, these rules are consistent across all
+    TEE use cases and managed centrally.
+
+ • Service filters: TEE application owners must analyze
+    their service logs to compile a list of allowed message
+    patterns that do not contain user data and are useful
+    for troubleshooting.
+
+ • Owners are responsible for reviewing these rules
+    regularly.
+
+ • Filters operate on an “allowlist” basis, meaning only
+    explicitly allowed messages are exported. Filtering
+    rules are embedded into the CVM image during build
+    time and are part of the attestation process.
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview          26
+Structured logs
+
+Structured logs are logs that adhere to a predefined                           • OpenTelemetry logger requires information about the
+schema, tailored to meet specific application                                       destination table (set via “fb.scuba.table” resource
+requirements. At Meta, structured logs are typically                                attribute). Attributes that convey information about
+associated with Scuba and are implemented using an                                  Task are optional, but help to isolate the instance of
+internal logging framework. Since this framework is not                             the service and can be useful during troubleshooting.
+open-sourced, an alternative approach is employed for
+                                                                               • The communication channel between OpenTelemetry
+Trusted Execution Environments (TEEs).
+                                                                                    SDK and OpenTelemetry gateway is identical to the
+This diagram provides a high-level overview of how                                  one used for unstructured logs.
+structured logs are exported from the CVM to the Meta                          • The filtering is applied within the application
+logging backend using the OpenTelemetry framework.                                  code on a per log attribute (or field) basis before
+The specific log structure and filtering rules are                                  OpenTelemetry payload is constructed. Since Meta
+determined on a per-application basis.                                              has full control over logging schema and the logging
+ • The application code uses OpenTelemetry SDK to                                  process, the main goal of the filtering is to correctly
+    configure Scuba logging via OpenTelemetry gateway.                              redact error traces to ensure no sensitive data is
+                                                                                    revealed.
+ • The schema is defined based on the application
+    needs and owners have full control over it. The log
+    attributes are transformed into a Scuba column
+    during injection.
+
+
+
+
+                         Application
+
+
+                            Schema:
+                            - request ID
+                            - operation                                                        Filter Rules
+                                                                     logger
+                            - error class                                                  Redaction Functions
+                            - error stack trace (redacted)
+                            - ...
+
+
+
+
+                                                                   Otel SDK
+
+
+                                                                         filtered
+
+                                                                                                        Confidential VM
+                                                             TCP vsock proxy tunnel
+
+                                          x509 certificate
+                                                                                                                    Task
+
+
+                                                             OpenTelemetry Gateway
+
+
+
+
+                                                             Meta Logging Backend
+
+
+
+
+                                                                                    Private Processing for WhatsApp Overview               27
+Remote diagnostics
+Remote diagnostics enable operators to gather detailed                       Remote diagnostics are facilitated by our “TEE Secure
+information from the Confidential Virtual Machine (CVM)                      Analysis” (TSA) service, which provides minimal, safe, and
+without requiring interactive access, such as SSH or                         deterministic debugging capabilities.
+console access.
+                                                                             The TSA service operates within the CVM, and its binary
+                                                                             is attested as part of the CVM image. This attestation
+Core design principles
+                                                                             ensures public transparency and holds Meta accountable
+The remote diagnostics tooling is developed with these                       for any commands executed within the TEE environment.
+principles:
+                                                                             The TSA client is deployed outside the TEE and
+ • Verifiable interface: Provides a deterministic                           communicates with the TSA service over a VSOCK
+    interface with access limited to a small, restricted                     channel.
+    set of operational metrics and data. This access can
+                                                                             The TSA interface is not restricted to local access within
+    be transparently verified by researchers to ensure
+                                                                             the Task boundaries. Instead, broader access is controlled
+    integrity and security.
+                                                                             by the Task Manager, which manages access control
+ • Rate limiting: Implements rate limiting on certain                       lists (ACLs) to expose the diagnostic interface to remote
+    operations to minimize the risk of user data exposure                    operators.
+    and potential side-channel attacks.
+
+ • Privacy-preserving crash reporting: Ensures that
+    crash reporting is conducted with privacy-preserving
+    principles. For example, unresolvable stack frames
+    are excluded from reports to prevent exposure of user
+    data, such as stack pointers from buffer overruns.
+
+ • Transparency: Designed without dependencies on
+    Meta infrastructure to enhance transparency and
+    accountability.
+
+
+
+
+                                                                                                          ACL Checker
+
+
+
+
+                                                                                  Command
+                          Application             Data Collection                                        Task Manager
+                                                                                  Execution
+
+
+
+
+                                                                       TSA                                 TSA Client
+
+                                                                    Rate Limits
+
+                        Base Services
+
+                       attestation agent
+
+                       BT artifacts verify
+
+                       Operating System
+                                                                                   Confidential VM
+                                                                                                                        Task
+
+
+
+
+                                                                                  Private Processing for WhatsApp Overview            28
+Metrics
+“Metrics” refer to information provided in the form of                       The application provides FB303-compatible
+counters emitted by applications or collectors. FB303                        getCounters() interface, which is periodically polled by
+counters are a typical example of metrics. The CVM                           Task Manager running outside of TEE via the TCP-VSOCK
+exports metrics to the Meta backend, where they can be                       proxy tunnel. Received application counters are extended
+used for further analysis.                                                   as Task Manager counters, prefixed by /cvm, and further
+                                                                             polled by the Monitoring agent running on the host.
+                                                                             Afterwards, the service owner can create a monitoring
+Export for service counters (FB303)
+                                                                             config to configure which of the counters should be
+                                                                             exported to the Meta backend.
+Service-specific counters are explicitly defined by the
+application owner and contain only numeric values. We                        For services that communicate directly with the
+consider it safe to export all available FB303 counters                      “external” clients (e.g. mobile devices), the counters are
+without further filtering inside TEE as they don’t contain                   exposed on the interface different from the dataplane.
+user data.                                                                   Otherwise, using the same port is acceptable.
+
+This diagram represents how application FB303 counters                       The service owners go through a rigorous review of
+are exported to the Meta monitoring backend:                                 all exported counters to ensure these uphold Private
+                                                                             Processing’s privacy commitments.
+
+
+
+
+                                                             Application
+
+                                   getCounters()                                            getStatus()
+
+
+
+
+                                                               TCP vsock                                  Confidential VM
+                                                              proxy tunnel
+
+
+
+
+                                                             Task Manager
+
+
+
+                                                               Thrift Port
+
+
+                                                          Task Manager FB303
+
+                                                   Application FB303 (“/cvm” prefixed)
+
+
+
+                                                                                                                      Task
+
+
+
+                                                           Monitoring Agent                                      mon config
+
+
+
+
+                                                        Meta Monitoring Backend
+
+
+
+
+                                                                                 Private Processing for WhatsApp Overview             29
+Export for operating system (OS) counters                    Export for GPU metrics
+Information about system resource utilization is critical    For effective GPU status monitoring and failure
+for understanding service hardware requirements. To          detection, it is important to collect health and status
+minimize the security risks associated with exporting        metrics from GPUs.
+such information, only a limited set of system metrics are
+                                                             We collect a limited set of these non-privacy-sensitive
+available outside of TEE and with timescale resolution
+                                                             GPU health metrics from GPUs in Private Processing
+that is deemed to be safe.
+                                                             environments, initially focusing on device information
+The mechanism to export TEE system counters to Meta          like firmware version. These metrics are published on an
+backend is similar to FB303 counters, but instead of         out-of-band monitoring interface. In confidential GPU
+application they are emitted by a custom collector.          or Protected PCIe (PPCIe) mode, that interface only
+                                                             exposes non-sensitive metrics. We expect to collect more
+These operating system metrics are supported:
+                                                             out-of-band GPU health metrics over time.
+ • System CPU utilization (no per-process granularity)
+
+ • System memory utilization (no per-process
+    granularity)
+
+ • Filesystem utilization (disk space used)
+
+ • Limited GPU metrics (such as current utilization,
+    memory usage, temperature, and power draw)
+
+More detailed system metrics could be possible to obtain
+via Remote diagnostics when required, but with rate
+limiting applied to ensure privacy preserving properties
+of the TEE.
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview              30
+Threat model
+
+
+In order to assess the design of Private Processing
+                                                             Threat actors
+against the principles and guarantees we set out to
+uphold, we have developed a threat model to identify
+                                                             We have identified three threat actor types that could
+the potential attack vectors and vulnerabilities which
+                                                             potentially attack our system to attempt to recover
+could compromise the promises we make to users. We
+                                                             assets.
+have analyzed the key assets, actors, and threats which
+are critical to those guarantees. Across each of these        1. Malicious or compromised insiders with access to
+areas, we have mitigations in place to limit the viability        our infrastructure.
+of an attack, and welcome feedback on ways to improve
+                                                              2. A third party or supply chain vendor with access to
+mitigations.
+                                                                  components of the infrastructure.
+As we shared in our Security Engineering blog, our            3. Malicious end users targeting other users on the
+threat model for Private Processing includes three key            platform.
+components:
+                                                             Because of our dependency on third-party vendors, we
+ • Assets: The sensitive data and systems that we need
+                                                             consider threat actors (1) and (2) individually. Defeating
+    to protect.
+                                                             this attestation method would require collusion with our
+ • Threat actors: The individuals or groups that may        hardware vendors and is therefore out of scope.
+    attempt to compromise our assets.
+
+ • Threat scenarios: The ways in which our assets could     Threat categories and mitigations
+    be compromised, including the tactics, techniques,
+    and procedures (TTPs) that threat actors might use.      There are a number of threat categories by which threat
+                                                             actors may attempt to compromise the system, each
+                                                             with a number of scenarios we have identified. The tables
+Assets                                                       below, one for each category, outline the scenarios we
+                                                             have considered and associated mitigation strategies we
+Private Processing is meant to protect a primary asset       have developed in Private Processing. These scenarios
+or assets which may vary by feature. In the context of       are not exhaustive and we will continue to evolve our
+WhatsApp’s Writing Help or Summarization features,           defenses in response to emerging threats.
+it is meant to protect messages, whether they’ve been
+received by the user, or are still in draft form.
+
+In addition to the primary assets, e.g. messages, we
+also protect secondary assets that support the goals of
+Private Processing and may interact with the primary
+assets. These include:
+
+ • The Trusted Computing Base (TCB) of the
+    Confidential Virtual Machine (CVM)
+
+ • The underlying host and its hardware
+
+ • The cryptographic keys used to protect data in
+    transit, provide transparency and attest the platform
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview                 31
+Platform Threats
+
+Platform threats encompass attack scenarios that target any exposed surface where the system processes untrusted data.
+
+
+
+ Threat scenario         Threat details                                     Mitigations
+
+                                                                            Meta designed Private Processing to
+                                                                            reduce such an attack surface by limiting
+                         External users or malicious insiders could         the exposed entry points to a small set of
+                         attempt to target network-reachable                thoroughly reviewed components, which
+                         vulnerabilities in the CVM service. Given each     are subject to regular assurance testing.
+                         CVM serves multiple users, a compromise of         The service binaries are hardened and run
+ Service exploitation
+                         any service running within a CVM risks access      in a containerized environment to mitigate
+                         to other users’ messages. Furthermore,             the risks of code execution, and limit a
+                         malicious insiders could more directly target      compromised binary’s ability to exfiltrate
+                         downstream CVM nodes.                              data from within the CVM to an external
+                                                                            party. See the Secure software section for
+                                                                            more details.
+
+                         External users could attempt prompt
+                         injection attacks against specific users if the    Features built on Private Processing do not
+                         users’s context window contains untrusted          share any data to anyone else, so Prompt
+ Prompt injection
+                         data. While dependent on use case, prompt          Injection does not expose any data to outside
+                         injection could allow the attacker to exfiltrate   parties.
+                         a user’s messages.
+
+
+
+
+                                                                       Private Processing for WhatsApp Overview           32
+System software threats
+
+Threats to the system software encompass internal and external actors targeting software run by the CVM to attempt to
+exfiltrate messages or disrupt the platform through denial of service (DoS).
+
+
+
+ Threat scenario          Threat details                                       Mitigations
+
+                          The CVM or services running in it could
+                          directly log primary assets or expose side           Private Processing implements a log-filtering
+ Logging data             channels to reconstruct them.                        system to limit export of only explicitly allow-
+ disclosure               Direct logging or side-channels could be             listed log lines, outlined in more detail in the
+                          incorporated by accidental inclusion in by           Debugability and operations section.
+                          malicious changes to the service.
+
+                          A malicious insider could attempt to
+                                                                               Meta’s builds the CVM and associated
+                          compromise Meta’s source control or build
+ Source control and                                                            services in restricted environments that
+                          system to place a backdoor or vulnerability
+ build system attacks                                                          maintain provenance and require multi-party
+                          enabling external persistence into the CVM
+                                                                               review.
+                          environment.
+
+                                                                               Meta actively monitors known package
+                                                                               compromises and has restricted the CVM
+                          The CVM contains third party dependencies
+ Software                                                                      runtime through containerization and
+                          in both the operating system and application
+ supply-chain                                                                  network controls to limit a compromised
+                          service that an attacker could attempt to
+ compromise                                                                    binary’s ability to exfiltrate data externally.
+                          compromise upstream.
+                                                                               See the Vulnerability management section for
+                                                                               more details.
+
+
+
+
+                                                                        Private Processing for WhatsApp Overview                  33
+Privileged access threats
+
+Privileged Access threats arise from the potential for misuse, compromise, or unauthorized access to the host machines
+supporting the platform or to the hardware itself.
+
+
+
+ Threat scenario          Threat details                                      Mitigations
+
+                          Since the host controls the time sources for
+ Malicious time           the CVM today, any timestamps relied on by          A client-source timestamp is used in cases
+ sourcing                 the CVM can not be trusted for freshness or         where time needs to be securely sourced.
+                          expiration checks.
+
+                          Any interface between the hypervisor                To address these unknown risks, we built
+                          and CVM could potentially provide input             Private Processing on the principle of
+                          mechanisms for an attacker to influence the         defense-in-depth by:
+ Host-level attacks
+                          CVM behavior, e.g. a TOCTOU vulnerability
+                                                                               • Actively tracking novel vulnerabilities in
+                          could modify artifacts being loaded from the
+                                                                                  this space.
+                          host.
+                                                                               • Minimizing and sanitizing untrusted
+                          This is a growing area of security research,            inputs to the TEE,
+                          and vulnerability researchers have
+ TEE software                                                                  • Minimizing attack surface through CVM
+                          demonstrated the ability to bypass TEE
+ exploitation                                                                     hardening and enabling abuse detection
+                          guarantees under certain circumstances
+                                                                                  through enhanced host monitoring.
+                          directly from a host.
+                                                                              Because we know that defending against
+                          Physical host attacks may attempt to                physical access introduces significant
+ Physical host            defeat TEE guarantees or present prior-             complexity and attack surface even with
+ attacks                  compromised hosts as legitimate to an end           industry-leading controls, we continuously
+                          user.                                               pursue further attack surface hardening:
+
+                                                                               • Ensuring all memory used by the CVM
+                                                                                  is encrypted such that DRAM cannot be
+                                                                                  inspected.
+
+                          A vendor compromise may result in                    • Deploying industry standard physical
+                          Meta receiving compromised hardware                     security controls to protect our
+
+ Hardware supply-         components that subvert TEE guarantees.                 datacenters from bad actors.
+
+ chain compromise         Malicious insiders at vendors could also             • Further diffusing targeted attacks by
+                          attempt to compromise PKI to allow them to              operating traffic to Private Processing
+                          hotpatch malicious updates.                             hosts through a third-party OHTTP relay
+                                                                                  proxy.
+
+                                                                               • Leveraging Anonymous Credentials to
+                                                                                  provide non-targetability.
+
+
+
+
+                                                                         Private Processing for WhatsApp Overview              34
+System-level threats
+
+System-level threats encompass malicious activities targeting the core security properties of the system.
+
+
+
+ Threat scenario          Threat details                                        Mitigations
+
+                                                                                All security-critical, externally loaded
+                                                                                artifacts are measured and have their own
+                          An attacker could attempt to make the                 transparency log entry.
+ Attestation
+                          CVMload additional code or malicious                  No code is ever loaded privately, all models
+ measurement
+                          configurations in such a way that they remain         are loaded in a weights only format,
+ attacks
+                          unmeasured and non-transparent.                       preventing deserialization attacks. See the
+                                                                                Artifact transparency and Attestation and the
+                                                                                boot process sections for more details.
+
+                          An attacker may attempt to compromise                 All connections initiated from the client
+ Attestation              a CVM to exfiltrate an RA-TLS certificate             leverage a freshness nonce to prevent replaying
+ certificate extraction   private keys to trick clients to connect to non-      prior attestations. See the Remote attestation
+                          TEE hardware.                                         and connection section for more details
+
+                                                                                An inclusion proof of the attestation
+                          An attacker may attempt to run a CVM
+                                                                                measurement is validated by the client before
+                          without verifiable transparency by running the
+ Transparency attacks                                                           sending any data over the connections. See
+                          service without publishing a corresponding
+                                                                                the Attested, encrypted communications
+                          entry in the transparency log.
+                                                                                section for more details.
+
+                                                                                An explicit revocation list is passed by the
+                                                                                server for any image determined to be
+                          An attacker could attempt to run a previous
+ Image roll back                                                                externally exploitable. All artifacts also
+                          CVM version which now has known
+ attacks                                                                        contain expiration dates to limit their validity.
+                          vulnerabilities.
+                                                                                See the Artifact expiration and revocation
+                                                                                section for more details.
+
+                                                                                The use of Anonymous Credentials and
+                          The third party relay proxy may attempt               OHTTP prevents this, and also requires
+ Targeted routing         to redirect all traffic from a particular user        compromising Meta’s private key used by
+ attacks                  to another cluster of malicious TEEs that             client’s encapsulation of the request with
+                          validate to the client.                               HPKE. See the Anonymous routing section
+                                                                                for more details.
+
+ User de-                 Meta insiders may attempt to de-anonymize
+                                                                                Client-side logging is limited to not reveal
+ anonymization side-      requests based on side-channels from the
+                                                                                identifying information prior to selection.
+ channel attacks          client to identify individual users.
+
+ ACS De-                  Meta insiders may attempt to provide                  The client validates ACS tokens using keys
+ anonymization            especially crafted ACS tokens to users to             distributed by a third-party to ensure they are
+ attacks                  identify them.                                        not uniquely identifiable.
+
+
+
+
+                                                                           Private Processing for WhatsApp Overview                 35
+In-app transparency
+reports
+
+
+To ease auditability for end-users and external security    Private Processing reports are off by default. Once a
+researchers, WhatsApp offers users the ability to record    user turns on Private Processing reports, reports are
+and export their interactions with the Private Processing   generated on-device at the user’s request, at which point
+system. These reports include security and transparency     the user can decide where to save that information locally
+information in addition to the data that was processed      on the device. The security and transparency information
+by the system, with some caveats (e.g. to account for       includes all TEEs that processed the data.
+deleted data). A high-level overview of the data included
+                                                            The goal of these reports is twofold:
+in the reports are:
+                                                             1. Demonstrate what data has been shared to Private
+ 1. Type of requests processed by the Private
+                                                                 Processing to verify only intended data is sent from
+     Processing system (e.g. summarize, writing
+                                                                 the client to Private Processing.
+     suggestions), timestamps, and additional request
+     details.                                                2. Log details of the encrypted, attested connection to
+                                                                 allow verification.
+ 2. Information processed by the Private Processing
+     system and the result of the request and the           For details on how to set up and use this feature, see this
+     response.                                              WhatsApp Help Center article.
+
+ 3. Attestation information for TEEs that processed
+     the data along with transparency information of the
+     CVM that runs atop.
+
+
+
+
+                                                                Private Processing for WhatsApp Overview             36
+Key fields
+
+ Field                           Purpose
+
+ Type of request                 Summarize, writing suggestions.
+
+ Request UUID                    Request identifier.
+
+ Request timestamp               Time and date of the request.
+
+ App version                     App version.
+
+ Locale                          Language and region setting of the client.
+
+ Client surface                  Identifies the WhatsApp client surface initiating the request.
+
+ Timezone offset                 Client timezone offset from UTC, in hours.
+
+ Phone number country code       Country code associated with the user’s phone number.
+
+                                 Messages sent to the Private Processing system. The report reflects the latest
+ Message content                 available content. Messages that are no longer available are redacted. Chat locked
+                                 messages are not included.
+
+ Conversation type               Type of conversation being processed by Private Processing.
+
+ Conversation name               Name of the conversation being processed.
+
+ Web search consent state        User’s consent state for web search functionality in Private Processing.
+
+ Private Processing response     Response for the request.
+
+                                 Digests of non-user-specific artifacts loaded into the CVM, such as integrity
+ Attestation artifact digests    models and trending topics. Allows verification of what common data was available
+                                 in the processing environment.
+
+ Attestation report              Attestation of the code running on the Private Processing system.
+
+ Attestation certificate chain   Used to verify the origin of the TEE hardware from AMD.
+
+ Signature                       Cloudflare signature on the verified data (measurement hash and image Id).
+
+ Version                         Indicates the ciphersuite used.
+
+                                 Field to verify the software packages included in the Confidential Virtual Machines
+ Transparency namespace
+                                 (CVM) where TEE is being run.
+
+ Signature timestamp             Time for the Cloudflare signature on the transparency proof.
+
+ Epoch                           Ever-increasing value incremented by 1 for each Cloudflare signature.
+
+
+
+
+                                                                   Private Processing for WhatsApp Overview            37
+Enabling web search
+in Private Processing
+
+
+Because the knowledge of Large Language Models                Data security safeguards applied:
+(LLMs) is time-bound to the information available up to a
+specific point in time when they were trained, LLMs may        • Unlinked searches: Search queries are not associated
+need to perform web searches to be useful in response to         with the user making a prompt.
+particular contemporary user requests. That is why some        • Search transparency: For each response that uses 		
+Private Processing features may require information that         web search, search terms can be viewed in the UI 		
+is not available locally in the TEE.                             and our in-app transparency report to ensure users 		
+For example, when chatting with AI, users may ask for            can understand what data formed a search sent to
+information beyond its local knowledge, like the latest          Meta and web search engines.
+news or a real-time sports score. When this happens, the       • Data minimization: The model in the TEE and
+AI may initiate a web search request. This is an optional        prompts are built to minimize what is used to form a
+capability and users can disable web search at any time.         search so that only the minimum necessary data
+                                                                 leaves the Private Processing system.
+If the model determines a user’s prompt requires real-
+time information, it generates a search query based on         • Limiting query length: Search query length is limited
+the user’s prompt and sends it to Meta infrastructure            to 100 characters to further minimize data used to
+outside of the TEE which directs it to selected web              form a search query.
+search engine providers.
+                                                               • Limiting number of queries: Only up to 5 search
+The web search results are returned to Private Processing        queries per User Prompt are allowed in order to
+to form an AI response. To provide auditability and              reduce risk of prompt injection attacks or unexpected
+transparency, the user can see the exact web search              behaviors of the search planning model. Results from
+query directed to the web search engine and the sources          the web search are returned to the TEE, where they
+that the AI used in generating its response in the UI and        are integrated into the AI response.
+in-app transparency report.
+
+Users can control whether to use web search and turn
+it off or on through an in-app setting. When web search
+is turned off, the AI can only use its local knowledge to
+respond. Here is how it works:
+
+
+Generating a search query:
+ • A model in the TEE forms a search query from the
+    user’s prompt and relevant conversation context.
+
+ • The query is sent from the TEE to Meta 			
+    Infrastructure, which then directs the request to an 		
+    external web search provider.
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview             38
+Conclusion
+
+
+
+Throughout this paper, we have outlined
+the work we are doing today to bring
+Private Processing to the market in
+a safe and secure manner.
+
+We expect the Private Processing hardware and software
+requirements to continue to evolve in response to new
+threats and the evolving product capabilities, which will
+necessitate future hardening and updates to this system.
+As these requirements evolve so will our threat model
+and mitigations, and we’ll continue updating this paper
+to share our learnings and architecture.
+
+We welcome feedback from our users, researchers, and
+the broader security community through our security
+research program:
+
+ • More details: https://bugbounty.meta.com
+ • Contact us: bugbounty@meta.com
+
+
+
+
+                                                            Private Processing for WhatsApp Overview   39
+Glossary of terms
+
+
+
+Term / Acronym                 Definition
+
+                               A standard Interface Description Language (IDL) that defines data structure for
+Abstract Syntax Notation       serialization and deserialization. Widely used in telecommunications, computer
+One (ASN.1)                    networking, and cryptography to ensure data can be exchanged and interpreted
+                               consistently across different platforms and systems.
+
+Advanced Micro Devices         A multinational semiconductor company known for designing and developing
+(AMD)                          computer processors (CPUs) and graphics technologies (GPUs).
+
+Advanced Encryption            A widely used symmetric encryption algorithm established by the National Institute of
+Standard (AES)                 Standards and Technology (NIST) in 2001 for protecting sensitive data.
+
+                               The cryptographic key used within the AES algorithm. The same key is used for both
+AES Key
+                               encrypting and decrypting data (symmetric).
+
+AMD Secure Encrypted           Enhances virtual machine security by encrypting memory and implementing memory
+Virtualization Secure Nested   integrity protections, creating an isolated and secure execution environment for virtual
+Paging (AMD SEV-SNP)           machines.
+
+                               A digital modulation technique used to transmit data by varying the amplitude of a
+Amplitude Shifting Key
+                               carrier wave. This form of amplitude modulation represents binary data (0 and 1) by
+(ASK)
+                               different voltage levels.
+
+                               A system that enables users to authenticate and prove possession of certain attributes
+Anonymous Credential           without revealing their personal information. This crucial tool for privacy-focused
+Service (ACS)                  authentication allows users to interact with services without compromising their
+                               identity.
+
+                               A credential based on the Anonymous Credentials protocol and issued by the
+Anonymous Credentials
+                               Anonymous Credential Service. This is used to authenticate users without de-
+Service (ACS) token
+                               identifying them.
+
+                               A persistent URL identifier used to support long-term access to digital resources,
+Archival Resource Key (ARK)    helping ensure that information can be found and accessed reliably over time, even if
+                               the location of the resource changes.
+
+                               A byproduct of software development that helps describe the architecture, design, and
+                               function of software. Artifact types can be tangible or intangible, including documents,
+Artifact
+                               code files, diagrams, executable programs, or any other output that contributes to the
+                               creation, understanding, or maintenance of a software system.
+
+
+
+
+                                                                   Private Processing for WhatsApp Overview             40
+Term / Acronym                Definition
+
+                              A process of verifying the integrity, authenticity, and compliance of a system, identity,
+Attestation                   or workload, often through cryptographic means, to establish trust in otherwise
+                              opaque or automated entities.
+
+                              A component that provides proof or evidence of a system’s integrity, authenticity, and
+Attestation Agent (AA)        compliance; a key player in Confidential Computing and secure software development,
+                              helping to establish trust in digital environments.
+
+                              A collection of multiple related attestations packaged together in a single file; they
+Attestation bundle            typically provide verifiable information about software artifacts or events, such as
+                              build provenance, code review results, or vulnerability scan reports.
+
+                              Defines the requirements for AMD SEV-SNP TEEs including guest policy, which
+Attestation policy for AMD
+                              security features are expected to be enabled/disabled, and minimum TCB policies that
+SEV-SNP
+                              are recommended by the hardware manufacturer.
+
+                              A formal document, typically used in conjunction with financial statements, often
+Attestation report            prepared by a third-party expert, that verifies and validates the security posture or
+                              compliance of an organization.
+
+                              The process of confirming the authenticity, integrity, and compliance of a system,
+                              device, or software; a formal way of proving that something is as it claims to be using
+Attestation verification
+                              cryptographic methods, this process helps build trust in digital environments by
+                              ensuring data is not tampered with and systems are running as intended.
+
+                              A foundational or default set of criteria used to initially narrow down a dataset or
+Base filters                  research result. Usually defined at the system or view level and available for everyone
+                              to use.
+
+                              A set o f guidelines that define a specific way to encode information, especially within
+Basic Encoding Rules (BER)    the context of ASN.1. It uses Type-Length-Value (TLV) structure, where each data
+                              element is encoded with its type, length , and actual value.
+
+                              A document maintained by a Certificate Authority (CA) that lists digital certificates
+Certificate Revocation List   that have been revoked before their expiration date. Informs users and systems
+(CRL)                         when a specific certificate is no longer valid and should not be trusted for secure
+                              communications or authentication.
+
+Common Vulnerabilities and    A publicly listed catalog of known security vulnerabilities and exposures maintained by
+Exposures (CVE)               the MITRE Corporation, a non-profit organization.
+
+                              A community focused on advancing Confidential Computing capabilities and adoption
+                              through open collaboration, particularly on projects securing data in use. The CCC
+Confidential Computing
+                              brings together hardware vendors, cloud providers, and software developers to
+Consortium (CCC)
+                              accelerate the adoption of Trusted Execution Environment (TEE) technologies and
+                              standards.
+
+
+
+
+                                                                   Private Processing for WhatsApp Overview               41
+Term / Acronym                Definition
+
+Container Vulnerability       A security practice focused on identifying, assessing, and mitigating vulnerabilities
+Management (CVM)              within container images and containerized applications.
+
+                              A one-way function that transforms data of any size into a fixed-size output, known as
+Cryptographic hash            a hash value or digest. You can’t get the original input from the hash function and are
+                              crucial for verifying data integrity, authentication, and secure storage of passwords.
+
+                              All data, devices, equipment and software containing or used for cryptographic
+                              information, including things like encryption keys, HSMs, cryptographic algorithms,
+Cryptographic materials
+                              and software libraries that implement these algorithms. Cryptographic material aims
+                              to secure and protect information and communications.
+
+                              A specialized tool or component designed to gather and process data in a way that
+                              standard collectors cannot;; used when data collection needs to be tailored to specific
+Custom collector
+                              requirements, such as collecting data from a particular device, application, or system,
+                              or transforming the data in a unique way.
+
+                              A set of specifications that provide a unique and canonical way to encode data
+Distinguished Encoding        according to Abstract Syntax Notation One (ASN.1). As a subset of the Basic Encoding
+Rules (DER)                   Rules (BER), it restricts the ways data can be encoded, ensuring a consistent and
+                              unambiguous representation for each ASN.1 value.
+
+Distributed Denial-of-        A cyberattack where multiple systems flood a target server or network with traffic,
+Service (DDoS)                aiming to overwhelm it and make it unavailable to legitimate users.
+
+Elliptic Curve Digital        A widely used cryptographic algorithm for generating and verifying digital signatures;
+Signature Algorithm           an efficient and secure method for authenticating messages or data and resistant to
+(ECSDA)                       various cryptographic attacks.
+
+                              A digital signature algorithm (DSA) which uses keys (a private key and a public key)
+ECDSA Key                     derived from elliptic curve cryptography (ECC), enabling secure authentication and
+                              date integrity.
+
+                              A public-key cryptosystem based on elliptic curves over finite fields providing strong
+Elliptic Curve Cryptography
+                              security guarantees with smaller keys used for multiple cryptographic operations
+(ECC)
+                              including key agreement, digital signatures and (indirectly) encryption.
+
+                              The handling of data that is temporary, short-lived, and designed to be discarded after
+Ephemeral data processing     a specific purpose or period, often used in applications like ephemeral messaging,
+                              ephemeral storage, or ephemeral environments.
+
+                              A temporary, isolated and on-demand deployment of an application system, created
+Ephemeral environments        for specific purposes like testing, previewing features, or collaboration, and destroyed
+                              when no longer needed.
+
+                              Messaging applications or features that automatically delete messages after a set
+Ephemeral messaging
+                              period or upon viewing, leaving no permanent record of the communication.
+
+
+
+
+                                                                  Private Processing for WhatsApp Overview               42
+Term / Acronym                 Definition
+
+                               The data and time relevant to which a computer’s clock and timestamp values are
+Epoch
+                               determined.
+
+Extended Berkeley Packet       A Linux kernel technology enabling engineers to build programs that run securely in
+Filter (eBPF) program          kernel space.
+
+                               A core set of thrift functions that provide a common mechanism for querying stats and
+FB303 Counters
+                               other information from a service.
+
+                               A targeted reset operation that specifically affects a single function or virtual function
+Function Level Reset (FLR)     (VF) within a PCIe device, rather than the entire device, useful in Single Root I/O
+                               Virtualization (SR-IOV) scenarios.
+
+                               A mode of operation that provides data confidentiality (encryption) and authenticity
+Galois/Counter Mode (GCM)
+                               (integrity), as defined in the NIST Special Publication 800-38D.
+
+                               The process of securing a computer system or server by reducing its vulnerabilities and
+Host Hardening
+                               potential attack surfaces.
+
+                               The process of tracking the performance, availability, and overall health of individual
+                               servers (physical or virtual) within an IT infrastructure. It involves collecting and
+Host Monitoring
+                               analyzing data from the host to detect issues, ensure optimal performance, and
+                               facilitate proactive maintenance.
+
+                               A cryptographic protocol (defined in RFC 9180) that combines public key encryption
+                               with symmetric encryption, which allows a sender to:
+
+Hybrid Public Key Encryption    •   encrypt a symmetric key using a recipient’s public key
+
+(HPKE)                          •   encrypt/authenticate a message with that symmetric key
+                                • Send the two ciphertexts to the recipient
+
+                               This ensures that ciphertext is not tampered with after its creation.
+
+Hypervisor (Virtual Machine    Software that allows multiple VNS to run on a single physical machine by abstracting
+Monitor [VMM])                 the hardware resources and allocating them to each VM.
+
+Interface Description          A language used to describe the interfaces of software components, allowing for
+Language (IDL)                 communication and interaction between different programming languages or systems.
+
+                               A standardized hardware interface, based on the IEEE 1149.1 standard, primarily used
+Joint Test Action Group
+                               for debugging, testing, and programming electronic devices, especially complex chips
+(JTAG)
+                               and boards.
+
+                               A virtualization technology that allows you to run multiple isolated Linux environments
+Linux Containers (LXC)
+                               (containers) on a single host system.
+
+
+
+
+                                                                     Private Processing for WhatsApp Overview               43
+Term / Acronym                 Definition
+
+                               A snapshot or template used to create and deploy LXCs, which contain the necessary
+LXC Image                      files and configurations for a container to run, providing a lightweight and isolated
+                               environment for applications.
+
+                               The design and implementation of systems and structures within the Linux kernel
+Linux Kernel Self-Protection   to protect against security flaws in the kernel itself, which focuses on enhancing the
+Project (KSPP)                 kernel’s resilience against attacks by addressing vulnerabilities within the kernel, rather
+                               than the userspace from exploitation.
+
+                               A grouping of related names, often used to avoid naming conflicts and organize
+Namespace                      resources; essentially like a container that holds unique identifiers (names) for things
+                               like variables, functions, classes, tables, or even entire web domains.
+
+                               A branch of artificial intelligence (AI) that focuses on enabling computers to
+Natural Language
+                               understand, interpret, and generate human language, allowing for more natural and
+Processing (NLP)
+                               effective human-computer interaction.
+
+                               A storage access and transport protocol that allows flash and solid-state drives (SSDs)
+Non-Volatile Memory
+                               to communicate directly with a computer via a high-speed PCIe bus, enabling faster
+Express (NVMe)
+                               data transfer and lower latency compared to older standards.
+
+                               A hardware-base solution for securely processing data and code that is in use,
+NVIDIA’s Hopper                preventing unauthorized access and modification. Hopper GPUs are ideal for
+Confidential Computing         demanding tasks, such as AI inference, deep learning training, scientific simulations,
+Platform                       data analytics, and generative AI, accelerating these workloads for faster and more
+                               efficient results.
+
+NVIDIA Remote Attestation      A robust security mechanism designed to enable the verification and validation of the
+Service (NRAS)                 integrity and authenticity of NVIDIA devices and platforms.
+
+                               A high-speed point-to-point interconnect technology developed by NVIDIA, primarily
+                               used for enabling fast data transfer and communication between GPUs (and between
+NVLink
+                               GPUs and CPUs), offering a significantly higher bandwidth and lower latency than
+                               traditional PCIe interconnects.
+
+                               A unique, persistent, and unambiguous name used to identify objects, concepts, or
+                               things, typically represented as a sequence of numbers separated by periods. They are
+Object Identifier (OID)
+                               used in various protocols and applications to uniquely identify data elements, objects
+                               in databases, and even network devices.
+
+                               A protocol that helps make online requests more private by separating who is making a
+Oblivious HTTP (OHTTP)
+                               request from the content of the request itself.
+
+                               A protocol that aims to provide secure, low-latency HTTP exchanges between clients
+Oblivious HTTP Application     and servers while protecting the identities of both parties. It allows for HTTP requests
+Intermediation (OHAI) Proxy    and responses to be handled in a way that prevents the intermediary proxy from
+                               learning about the content of the requests or responses.
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview              44
+Term / Acronym                Definition
+
+                              Components or functionalities integrated directly onto the silicon die. A die is a small
+                              silicon square containing an integrated circuit, while a wafer is a thin circular slice of
+On-Die                        semiconductor material from which multiple dies are fabricated. On-die examples
+                              include transistors, diodes, resistors, and other components that form the integrated
+                              circuit.
+
+                              A Software Development Kit that provides a working implementation of the Open
+Open Telemetry (OTel) SDK     Telemetry API, enabling developers to instrument their applications, collect telemetry
+                              data (metrics, logs, and traces), and export it to various backends for analysis.
+
+                              A tool or system that manages and coordinates complex workflows, tasks, and
+                              processes across various IT systems and environments by automating the coordination
+Orchestrator
+                              of multiple tasks, ensuring they work together effectively to achieve a specific
+                              outcome.
+
+                              A file (often XML or YAMML) that provides metadata about a software package or
+Package manifest              application. It describes the package contents, dependencies, and other relevant
+                              information needed for installation, deployment, and management.
+
+                              An entry in a page table, which is a data structure used by operating systems to map
+Page Table Entry (PTE)
+                              virtual memory addresses to physical memory addresses.
+
+                              A company that facilitates electronic payment transactions between parties, such as
+Payment Service Provider      customers, businesses, and financial institutions. They provide the infrastructure and
+(PSP)                         services for businesses to accept a wide range of payment methods (credit cards, debit
+                              cards, digital wallets, and bank transfers).
+
+                              A digital signature created by a Payment Service Provider (PSP) to authenticate and
+PSP-generated signature       secure payment transactions; used to ensure the integrity and authenticity of payment
+                              data, guaranteeing the transaction’s validity and protecting against fraud.
+
+                              A high-speed serial interface standard used for connecting various computer
+Peripheral Component
+                              components, including graphics cards, storage devices, and other peripherals, offering
+Interconnect Express (PCIe)
+                              significantly faster data transfer rates than its predecessor, PCI.
+
+                              A type of side-channel attack that exploits shared cache memory to leak secrets from
+                              cryptographic computations or other processes; An attacker “primes” the cache by
+Prime and probe               filling it with data they can control, then “probes” the cache by accessing specific
+                              memory locations to see if the victim’s activity has evicted the primed data, revealing
+                              information about the victim’s memory access patterns.
+
+                              An open-source systems monitoring toolkit that collects and stores metrics data as a
+Prometheus
+                              time series; designed to monitor cloud-native applications and infrastructure.
+
+                              A type of code injection attack that leverages adversarial prompt engineering to
+Prompt (command) injection
+                              manipulate AI models.
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview               45
+Term / Acronym               Definition
+
+                             A C++ HTTP library developed by Meta that provides tools for building high
+Proxygen
+                             performance HTTP servers, proxies, and clients.
+
+                             A widely used, free, open-source software that serves as a machine emulator and
+                             virtualizer that allows users to run operating system and applications designed for one
+Quick Emulator (QEMU)        hardware platform (like ARM) on a different platform (like an x86 PC) by emulating the
+                             target architecture. QEMU can also function as a hypervisor, enabling the creating of
+                             VMs with near-native performance.
+
+                             A commercial open-source Linux distribution designed for enterprise use, known for
+Red Hat Enterprise Linux
+                             its stability, reliability, and security, offering certified software, hardware, and support
+(RHEL)
+                             (including long-term support), along with tools for managing large-scale deployments.
+
+                             A TLS certificate that incorporates Intel Software Guard Extensions (SGX) remote
+Remote Attestation TLS       attestation information, ensuring the integrity and confidentiality of the TLS
+(RA-TLS) Certificate         connection by verifying the enclave’s trustworthiness. Defines lifetime of the
+                             certificate.
+
+                             Software and hardware used to diagnose and troubleshoot issues with devices,
+Remote diagnostics tooling   systems, or networks from a remote location, enabling IT professionals to access,
+                             monitor, and rectify problems on devices without being physically present.
+
+                             (Reverse mapping) A data structure or process that maps backwards from a
+                             destination (like a physical memory page) to its source (like a virtual address or a list
+Reverse map table
+                             of PTEs). Used for tasks like memory management and security, where knowing which
+                             virtual addresses or PTEs point to a specific memory location is crucial.
+
+                             A process that invalidates a digital certificate or key before its official expiration date;
+Revocation mechanism         crucial for security because it allows organizations to quickly disable compromised or
+                             untrusted credentials, preventing unauthorized access or data breaches.
+
+Revocation policy            Similar to Transparency Policy, specifically for revocation of different types of artifacts.
+
+                             An open-source software utility for high-performance log processing on UNIX and
+rsyslog                      Unix-like systems. It collects, transforms, filters, and routes log messages within an IP
+                             network.
+
+                             A tool that makes rsyslog’s internal metrics (log processing speed and memory usage)
+                             available for monitoring and alerting by exporting them to a Prometheus-compatible
+rsyslog exporter
+                             endpoint, allowing system admins to track the health and performance of their rsyslog
+                             servers and detect potential issues.
+
+
+
+
+                                                                    Private Processing for WhatsApp Overview                46
+Term / Acronym                   Definition
+
+                                 A security foundation upon which all secure operations of a computing system depend,
+Root of Trust (RoT)              ensuring the integrity and authenticity of critical functions like secure boot and
+                                 authentication, often implemented in hardware.
+
+                                 A program developed by the Cybersecurity and Infrastructure Security Agency
+Secure Cloud Business
+                                 (CISA) aiming to enhance security configurations for cloud environments and helping
+Applications (SCuBA)
+                                 agencies adopt necessary security and resilience practices.
+
+                                 A standard developed by the Distributed Management Task Force (DMTF) that defines
+Security Protocol and Data
+                                 messages, data objects, and sequences for secure communication and authentication
+Model (SPDM)
+                                 between hardware components, like PCIe cards and NVMe.
+
+                                 A digital certificate that is created and signed by the entity using it, rather than by a
+                                 trusted Certified Authority (CA); typically used for internal purposes (development,
+Self-signed X.509 certificate
+                                 testing or private networks) where strict validation against a CA hierarchy is not
+                                 required.
+
+                                 Mechanisms that control and potentially modify traffic related to specific services (like
+                                 web, email, or network protocols). They act as gateways to analyze, filter, or transform
+Service filters                  data exchanged between clients and services, which can occur before, during, or after,
+                                 service processing, and can involve tasks like authentication, authorization, security
+                                 enforcement, and content inspection.
+
+                                 A hardware technology enabling a single PCIe device to appear as multiple virtual
+Single Root I/O Virtualization
+                                 devices, allowing multiple VMs to access it directly, improving I/O performance and
+(SR-IOV)
+                                 resource utilization.
+
+                                 A cybersecurity strategy that involves strengthening applications and systems by
+                                 reducing their vulnerability to attacks through measures like updating software,
+Software hardening (aka
+                                 patching vulnerabilities, and implementing security measures. This process includes
+application hardening)
+                                 removing any unnecessary software, disabling unused services, applying security
+                                 patches and configuring settings to enhance protection.
+
+                                 A field within a Syslog message that identifies the source or the application that
+Syslog identifier (facility
+                                 generated the message, helping categorize and prioritize logs in order to filter and
+code)
+                                 analyze them easier.
+
+                                 An integrated circuit that combines multiple components, such as CPUs and GPUs,
+System-On-Chip (SoC)             memory, and I/O interfaces, onto a single chip, enabling smaller, more efficient, and
+                                 faster devices.
+
+                                 The physical enclosure and interconnects that protect and connect a SoC chip to other
+SoC packaging
+                                 components in a system, enabling smaller, more efficient, and cost-effective devices.
+
+                                 A utility program that helps users monitor and manage processes and applications
+Task manager
+                                 running on a computer (often included in an OS, such as Windows).
+
+
+
+
+                                                                      Private Processing for WhatsApp Overview               47
+Term / Acronym             Definition
+
+                           Specific performance metrics, like CPU usage or memory consumption, that are
+Task manager counters      displayed within a Task Manager utility, providing real-time data on how the system is
+                           utilizing its resources.
+
+Trusted Computing Base     The upgradable firmware components relevant to AMD SEV-SNP. Includes SP API
+(TCB)                      versions, CPU microcode, and more.
+
+                           Any individual, group, or entity that intentionally poses a risk to digital systems,
+                           infrastructure, or data, ranging from cybercriminals motivated by financial gain or
+Threat actors
+                           hacktivists driven by political agendas, and even insiders within an organization who
+                           may be negligent or malicious.
+
+                           A specific, detailed description of a potential cybersecurity incident or attack, outlining
+                           the threat actor, the vulnerability, the potential impact, and possible mitigation
+Threat scenarios
+                           strategies. These scenarios help organizations understand the nature of threats and
+                           prioritize risk mitigation efforts.
+
+                           An open-source framework that facilitates interoperable and scalable services across
+Thrift
+                           different programming languages.
+
+                           Define the API of a service, allowing different programming languages to communicate
+Thrift functions
+                           and interact with each other.
+
+                           Defines which keys are trusted for transparency proofs as well as their freshness
+                           requirements. Freshness requirements are based on the artifact type and each artifact
+                           has their own namespace to distinguish the requirements between them. Similarly,
+Transparency policy
+                           namespaces are also used to separate services (e.g., Orchestrator has a namespace
+                           as well as the Predictor). This separation allows defining policies on which TEEs are
+                           allowed to connect which other TEE services.
+
+                           A measurement that provides verifiable evidence about the state of a TEE at a specific
+                           point in time; this mechanism shows (often with cryptographic proofs) that the TEE
+Transparency proof         was in a known secure state before it performed sensitive operations, and that it
+                           remained in a known secure state afterwards, which builds confidence in the TEE’s
+                           integrity and security.
+
+                           A regularly released document that discloses key information about how a company
+Transparency report        handles data, enforces policies, and responds to legal requests. These reports aim to
+                           build user trust and demonstrate commitment to protecting user rights and privacy.
+
+Transport Layer Security   A cryptographic protocol that provides secure communication over a computer network,
+(TLS)                      particularly for web browsing. It’s the successor to Secure Sockets Layer (SSL).
+
+
+
+
+                                                                 Private Processing for WhatsApp Overview            48
+Term / Acronym               Definition
+
+                             The process by which a client and a server establish a secure, encrypted connection
+                             using the TLS 1.3 protocol, which involves exchanging information, including
+TLS 1.3 Handshake            cryptographic parameters and certificates, agreement on encryption methods, and
+                             authentication of each other. This creates a secure channel for data transmission,
+                             preventing eavesdropping and ensuring data integrity.
+
+                             The latest version of the Transport Layer Security (TLS) protocol that ensures secure
+                             communication between clients and servers over a network. Building predecessor
+TLS 1.3 Protocol
+                             protocols (like Secure Sockets Layer [SSL]), it focuses on stronger security, faster
+                             performance, and simplified implementation.
+
+                             A secure, isolated, hardware-base boundary within a processor that protects sensitive
+Trusted Execution
+                             data and code from unauthorized access, ensuring the data and code integrity and
+Environment (TEE)
+                             confidentiality.
+
+                             A service that provides minimal, safe and deterministic debug capabilities through the
+                             analysis and assessment of the TEE to ensure its security and integrity. TSA services
+TEE Secure Analysis (TSA)
+                             help organizations identify potential vulnerabilities, assess compliance, and ensure the
+                             TEE is functioning as intended.
+
+                             Since TEEs do not have a trusted time source, policies can include a current time field
+Trusted time
+                             that can be used to ensure the freshness checks discussed above are accurate.
+
+Unified Extensible           Defines a software interface between an operating system and platform firmware
+Firmware Interface (UEFI)    (a modern replacement for the legacy BIOS), offering enhanced features like faster
+Specification                booting, improved security, and support for larger storage devices.
+
+                             Log files that lack a predefined format or schema, typically containing a mix of text,
+Unstructured logs            numbers, and potentially other data types, which makes them challenging to parse and
+                             analyze automatically.
+
+                             The unauthorized transfer of data from a computer or network to an external location,
+                             often involving malicious intent. This type of data theft occurs when someone copies,
+User data exfiltration       retrieves, or transmits data from a secure system without proper authorization (either
+                             manually or through malware), posing a significant risk to organizations and potentially
+                             leading to financial losses, reputational damage, and legal consequences.
+
+                             (From the context of CC and AMD SEV-SNP) A private ECDSA key derived from a chip-
+Versioned Chip Endorsement
+                             unique secret and specific TCB version, used to sign attestation reports and verify the
+Key (VCEK)
+                             integrity of the system’s firmware.
+
+                             A digital certificate associated with a specific version of a TPM chip, containing
+                             information about the chip’s unique EK and its manufacturer’s verification; a key
+VCEK certificate
+                             component in establishing trust and security when using TPMs for various applications
+                             like secure boot, encryption, and data protection.
+
+
+
+
+                                                                   Private Processing for WhatsApp Overview             49
+Term / Acronym           Definition
+
+Virtual Large Language   An active open-source library that supports LLMs in inference and model serving
+Model (vLLM)             efficiently.
+
+                         A communication channel that allows VMs to communicate with their host system or
+Virtual Machine Socket
+                         other VMs using a socket-based protocol, offering a streamlined, zero-configuration
+(VSOCK) interface
+                         approach.
+
+
+
+
+                                                            Private Processing for WhatsApp Overview           50
+

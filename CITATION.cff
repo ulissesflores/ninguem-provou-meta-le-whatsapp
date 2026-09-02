@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Se voce usar este dossie, cite-o como abaixo."
+title: "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao"
+version: 0.1.0
+type: dataset
+abstract: >-
+  Dossie de verificacao da reportagem "Nao, ninguem provou que a Meta le o seu WhatsApp.
+  O que eu encontrei e pior": manifest criptografico das fontes (sha256 + URL + captura no
+  Internet Archive) e o arquivo de citacoes, em que cada citacao literal publicada e uma
+  assercao de teste verificada por codigo contra a fonte, na lingua original.
+authors:
+  - family-names: Flores
+    given-names: Carlos Ulisses
+    orcid: "https://orcid.org/0000-0002-6034-7765"
+license: CC-BY-4.0

@@ -1,0 +1,2185 @@
+Case 3:26-cv-00751-RFL
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+
+Counsel for Defendants Meta Platforms, Inc. and WhatsApp, LLC
+UNITED STATES DISTRICT COURT
+NORTHERN DISTRICT OF CALIFORNIA
+EMMA DAWSON, et al.,
+Plaintiffs,
+
+19
+20
+21
+22
+23
+
+Page 1 of 20
+
+Rebecca Furman (SBN 294082)
+Marjon Y. Momand (SBN 327877)
+rfurman@lewisllewellyn.com
+mmomand@lewisllewellyn.com
+Lewis & Llewellyn LLP
+601 Montgomery Street, Suite 2000
+San Francisco, CA 94111
+Telephone: (415) 800-0590
+
+16
+
+18
+
+Filed 08/25/26
+
+Dane H. Butswinkas (pro hac vice)
+C. Bryan Wilson (pro hac vice)
+David M. Krinsky (pro hac vice)
+William B. Snyderwine (pro hac vice)
+dbutswinkas@wc.com
+cwilson@wc.com
+dkrinsky@wc.com
+wsnyderwine@wc.com
+Williams & Connolly LLP
+680 Maine Avenue, S.W.
+Washington, D.C. 20024
+Telephone: (202) 434-5000
+
+15
+
+17
+
+Document 73
+
+v.
+META PLATFORMS, INC., et al.,
+Defendants.
+
+Case No. 3:26-cv-00751-RFL
+NOTICE OF MOTION AND
+MEMORANDUM IN SUPPORT OF
+DEFENDANTS’ MOTION TO DISMISS
+FIRST AMENDED COMPLAINT
+Date:
+Time:
+Room:
+Judge:
+
+October 20, 2026
+10:00 A.M. Pacific Time
+Courtroom 4 – 17th Floor
+Hon. Rita F. Lin
+
+24
+25
+26
+27
+28
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 2 of 20
+
+1
+
+TABLE OF CONTENTS
+
+2
+
+TABLE OF AUTHORITIES ............................................................................................................ ii
+
+3
+
+NOTICE OF MOTION AND MOTION TO DISMISS ................................................................. 1
+
+4
+
+MEMORANDUM OF POINTS AND AUTHORITIES ................................................................. 2
+
+5
+
+STATEMENT OF ISSUES TO BE DECIDED ............................................................................... 2
+
+6
+
+INTRODUCTION .............................................................................................................................. 2
+
+7
+
+BACKGROUND ................................................................................................................................ 3
+
+8
+
+PLEADING STANDARDS ............................................................................................................... 5
+
+9
+
+ARGUMENT ...................................................................................................................................... 5
+
+10
+
+I.
+
+Plaintiffs’ Allegations Do Not Plausibly Establish Access or Use. ..................................... 6
+
+11
+
+II.
+
+Plaintiffs Still Do Not Allege That Defendants Accessed WhatsApp Messages for
+Any Purpose Beyond What Defendants Publicly Disclose. ................................................ 9
+
+III.
+
+Plaintiffs’ Benefit-and-Loss Allegations Are Inadequate. ................................................ 10
+
+IV.
+
+Plaintiffs’ Fraud-Based Allegations Fail Under Rule 9(b). .............................................. 12
+
+12
+13
+14
+
+CONCLUSION................................................................................................................................. 15
+
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+i
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 3 of 20
+
+1
+
+TABLE OF AUTHORITIES
+
+2
+
+CASES
+
+3
+
+Arcell v. Google LLC, 744 F. Supp. 3d 924 (N.D. Cal. 2024) ........................................................... 11
+
+4
+
+Ashcroft v. Iqbal, 556 U.S. 662 (2009) .............................................................................................. 10
+
+5
+
+Bass v. Facebook, Inc., 394 F. Supp. 3d 1024 (N.D. Cal. 2019) ................................................. 10, 11
+
+6
+
+Bell Atl. Corp. v. Twombly, 550 U.S. 544 (2007) ................................................................................ 5
+
+7
+
+Bly-Magee v. California, 236 F.3d 1014 (9th Cir. 2001)............................................................... 5, 12
+
+8
+
+Cline v. Reetz-Laiolo, 329 F. Supp. 3d 1000 (N.D. Cal 2018) .......................................................... 10
+
+9
+
+Doe v. Meta Platforms, Inc., 690 F. Supp. 3d 1064 (N.D. Cal. 2023) ......................................... 10, 11
+
+10
+
+Eclectic Properties E., LLC v. Marcus & Millichap Co., 751 F.3d 990 (9th Cir. 2014) ..................... 8
+
+11
+
+In re Century Aluminum Co. Sec. Litig., 729 F.3d 1104 (9th Cir. 2013) ..................................... 6, 7, 8
+
+12
+
+In re McKesson HBOC, Inc. Sec. Litig., 126 F. Supp. 2d 1248 (N.D. Cal. 2000) ........................... 8, 9
+
+13
+
+In re NJOY, Inc. Consumer Class Action Litig., 2014 WL 12586074 (C.D. Cal. Oct. 20, 2014) ..... 13
+
+14
+
+In re Zoom Video Commc’ns Inc. Privacy Litig., 525 F. Supp. 3d 1017 (N.D. Cal. 2021) ............... 14
+
+15
+
+Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988 (9th Cir. 2018) .................................................. 5
+
+16
+
+Low v. LinkedIn Corp., 900 F. Supp. 2d 1010 (N.D. Cal. 2012) ....................................................... 11
+
+17
+
+Rodriguez v. Google LLC, 2021 WL 2026726 (N.D. Cal. May 21, 2021) ........................................ 12
+
+18
+
+Ross v. Abbott Vascular Inc., 2022 WL 20275185 (N.D. Cal. Mar. 3, 2022) ..................................... 7
+
+19
+
+Shah v. MyFitnessPal, Inc., 824 F. Supp. 3d 906 (N.D. Cal. 2026) .................................................. 14
+
+20
+
+Tsering v. Meta Platforms, Inc., 2026 WL 89320 (N.D. Cal. Jan. 12, 2026) .................................... 11
+
+21
+
+UMG Recordings, Inc. v. Glob. Eagle Ent., Inc., 117 F. Supp. 3d 1092 (C.D. Cal. 2015) ............... 13
+
+22
+
+United States ex rel. Lee v. SmithKline Beecham, Inc., 245 F.3d 1048 (9th Cir. 2001) .................... 13
+
+23
+
+Vess v. Ciba-Geigy Corp. USA, 317 F.3d 1097 (9th Cir. 2003) .............................................. 5, 12, 14
+
+24
+
+Williams v. Facebook, Inc., 384 F. Supp. 3d 1043 (N.D. Cal. 2018) ................................................ 15
+
+25
+
+Yastrab v. Apple Inc., 173 F. Supp. 3d 972 (N.D. Cal. 2016)............................................................ 13
+
+26
+
+STATUTES
+
+27
+
+18 U.S.C. § 2510 et seq. ................................................................................................................... 3, 9
+
+28
+
+Cal. Bus. & Prof. Code § 17200 et seq. ................................................................................... 3, 10, 14
+ii
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 4 of 20
+
+1
+
+Cal. Penal Code § 502 ........................................................................................................ 3, 10, 11, 12
+
+2
+
+Cal. Penal Code § 630 et seq............................................................................................................ 3, 9
+
+3
+
+Cal. Penal Code §§ 484, 496 .............................................................................................. 3, 10, 12, 14
+
+4
+
+OTHER AUTHORITIES
+
+5
+
+Federal Rule of Civil Procedure 8............................................................................................... passim
+
+6
+
+Federal Rule of Civil Procedure 9............................................................................................... passim
+
+7
+
+Federal Rule of Civil Procedure 12.................................................................................................. 1, 5
+
+8
+
+CONSTITUTIONAL PROVISIONS
+
+9
+
+Cal. Const. art. I, § 1 ............................................................................................................ 3, 9, 12, 14
+
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+iii
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 5 of 20
+
+NOTICE OF MOTION AND MOTION TO DISMISS
+
+1
+2
+
+TO THE COURT, ALL PARTIES, AND COUNSEL OF RECORD: PLEASE TAKE
+
+3
+
+NOTICE that on October 20, 2026, at 10:00 A.M. Pacific Time, or at such time that the Court sets a
+
+4
+
+hearing, in the courtroom of the Honorable Rita F. Lin at 450 Golden Gate Avenue, San Francisco,
+
+5
+
+California 94102, Courtroom 4 – 17th Floor, or by videoconference or teleconference as the Court
+
+6
+
+may direct, Defendants Meta Platforms, Inc. (“Meta”) and WhatsApp, LLC (“WhatsApp”)
+
+7
+
+(collectively, “Defendants”) will and hereby do move this Court for an order dismissing this case with
+
+8
+
+prejudice pursuant to Federal Rules of Civil Procedure 12(b)(6), 8(a), and 9(b).
+
+9
+
+This motion is based on this Notice, the Memorandum of Points and Authorities, the pleadings
+
+10
+
+and record in this action, and such evidence and arguments that the Court may consider. Defendants
+
+11
+
+understand that the Court’s Standing Order for Civil Cases provides that the Court will only set a
+
+12
+
+hearing if necessary.
+
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+1
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 6 of 20
+
+1
+
+MEMORANDUM OF POINTS AND AUTHORITIES
+
+2
+
+STATEMENT OF ISSUES TO BE DECIDED
+
+3
+4
+5
+6
+7
+8
+9
+10
+
+1. Whether Plaintiffs plausibly allege that Defendants access or use WhatsApp users’ encrypted
+messages;
+2. Whether Plaintiffs plausibly allege that Defendants access or use WhatsApp user messages
+beyond what Defendants publicly disclose to users to operate WhatsApp;
+3. Whether Plaintiffs plausibly allege that Defendants benefited and Plaintiffs suffered loss from
+the alleged misconduct; and
+4. Whether Plaintiffs’ fraudulent averments are sufficiently pled under Rule 9(b).
+INTRODUCTION
+
+11
+
+The Court dismissed Plaintiffs’ complaint in its entirety due to multiple defects and gave
+
+12
+
+Plaintiffs a limited opportunity to replead. Plaintiffs suggested they could easily do so and assured
+
+13
+
+the Court that their claims were “supported by carefully vetted, firsthand whistleblower accounts of
+
+14
+
+Meta workers’ ability to access WhatsApp messages far beyond the limited amount of messages
+
+15
+
+Defendants say they can see.” Dkt. No. 40 (“Opp. Mot. Sanctions”) at 1. But what Plaintiffs’ First
+
+16
+
+Amended Complaint contains instead is allegations from just one witness, a contractor with no insight
+
+17
+
+into WhatsApp’s encryption technology. Taking all allegations as true, that sole witness allegedly
+
+18
+
+received access to a “widget” capable of viewing WhatsApp messages, but had no knowledge of the
+
+19
+
+source of messages allegedly available in the widget, let alone how Defendants supposedly accessed
+
+20
+
+WhatsApp users’ messages. Plaintiffs even concede as much, alleging their claims have nothing to
+
+21
+
+do with “how” Defendants access the messages. FAC ¶ 49. But without that information, the
+
+22
+
+witness’s allegations are fully consistent with receiving access only to messages that Defendants
+
+23
+
+disclose are not end-to-end encrypted because, for example, users choose to report messages or
+
+24
+
+exchange messages with certain businesses. FAC ¶¶ 29–31. Thus, despite their allegations that
+
+25
+
+Defendants access and use virtually all of WhatsApp users’ messages, Plaintiffs cannot even plausibly
+
+26
+
+allege that Defendants access any private or encrypted messages.
+
+27
+
+This failure alone is sufficient to dismiss Plaintiffs’ complaint in its entirety with prejudice.
+
+28
+
+The FAC, though, still suffers from multiple other defects the Court previously identified. As
+2
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 7 of 20
+
+1
+
+Plaintiffs have failed to remedy their defective complaint after the Court’s clear instructions, the Court
+
+2
+
+should dismiss all of Plaintiffs’ claims with prejudice.
+
+3
+
+BACKGROUND
+
+4
+
+Plaintiffs filed their original complaint on January 23, 2026, alleging “[o]n information and
+
+5
+
+belief” that Defendants “store, analyze, and can access virtually all of WhatsApp users’ purportedly
+
+6
+
+‘private’ communications.” Dkt. No. 1 (“Compl.”) ¶ 2. Defendants immediately sent Plaintiffs a
+
+7
+
+series of letters and an evidentiary proffer demonstrating the falsity of the complaint’s allegations.
+
+8
+
+After Plaintiffs refused to withdraw their allegations, Defendants moved to dismiss on March 27,
+
+9
+
+2026. Dkt. No. 29 (“Mot.”), and for sanctions on May 4, 2026, Dkt. No. 38. On July 23, 2026, the
+
+10
+
+Court dismissed all of Plaintiffs’ claims. Dkt. No. 58 (“Order”).
+
+11
+
+The Court dismissed the claims for four reasons. First, it dismissed all ten causes of action
+
+12
+
+for failure to plausibly allege that Defendants accessed users’ WhatsApp communications because
+
+13
+
+Plaintiffs’ “only factual allegation on that front” was their “assertion that ‘whistleblowers here have
+
+14
+
+explained’ as much.” Order at 10. Second, the Court dismissed four causes of action—the Wiretap
+
+15
+
+Act (Count 1), the California Invasion of Privacy Act (the “CIPA”) (Count 3), invasion of privacy
+
+16
+
+(Count 4), and intrusion upon seclusion (Count 5)—because Plaintiffs failed to allege information “to
+
+17
+
+support an inference that Defendants were accessing users’ messages for purposes beyond those
+
+18
+
+necessarily incident to operating WhatsApp or the protection of Meta’s rights or property.” Id. at 10–
+
+19
+
+11, 14. Third, the Court dismissed four causes of action—the California Comprehensive Computer
+
+20
+
+Data Access and Fraud Act (the “CDAFA”) (Count 2), unjust enrichment (Count 8), statutory larceny
+
+21
+
+(Count 9), and California Unfair Competition Law (the “UCL”) (Count 10)—because Plaintiffs failed
+
+22
+
+to plausibly allege the harms they suffered or the benefits Defendants gained as a result of the alleged
+
+23
+
+conduct. Id. at 12–13, 15–18. Fourth, the Court dismissed four causes of action—the CDAFA
+
+24
+
+(§ 502(c)(1) only) (Count 2), California constitutional invasion of privacy (Count 4), California
+
+25
+
+common-law intrusion upon seclusion (Count 5), and California statutory larceny (Count 9)—because
+
+26
+
+Plaintiffs failed to plead their fraudulent averments with particularity. Id. at 11–12, 13–14, 16.
+
+27
+
+In its Order, the Court granted leave to amend solely to correct the deficiencies identified and
+
+28
+
+provided guidance on how Plaintiffs might attempt to do so. Order at 18-19. On August 4, Plaintiffs
+3
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 8 of 20
+
+1
+
+filed their FAC. In that pleading, Plaintiffs distanced themselves from prior allegations, replacing
+
+2
+
+allegations of fraud-based conduct with an allegation that the “implication” of Defendants’
+
+3
+
+“contractual privacy promises” “is that Defendants cannot and were never able to see users’
+
+4
+
+WhatsApp messages,” which they say is false. FAC ¶¶ 2–3. Plaintiffs also jettisoned their prior
+
+5
+
+allegations referring to “encrypted” WhatsApp communications. Instead, Plaintiffs allege that their
+
+6
+
+“claims are not based on ‘how’ Meta has access to their messages” nor whether encryption was
+
+7
+
+circumvented; “they are based on [the] fact that Meta does have access to their messages
+
+8
+
+notwithstanding their contractual agreements”—but with no explanation as to how or why Defendants
+
+9
+
+allegedly access WhatsApp users’ messages. FAC ¶ 49.
+
+10
+
+Plaintiffs’ core claim, however, remains, and it suffers from the same deficiencies that it
+
+11
+
+always did. “On information and belief,” Plaintiffs allege that Defendants “maintain access to and
+
+12
+
+[have] the ability to store and use WhatsApp’ three billion users’ messages.” FAC ¶ 3. Plaintiffs also
+
+13
+
+still allege that such access is granted when a “worker” sends a “task” to a Meta engineer requesting
+
+14
+
+access, which if approved will lead to “a new window or widget available that can pull up any
+
+15
+
+WhatsApp user’s messages based on a user’s User ID number.” FAC ¶ 38.
+
+16
+
+Plaintiffs attempt to bolster these allegations with supposed “witness evidence.” FAC ¶ 41.
+
+17
+
+Yet despite promising multiple whistleblowers, e.g., June 23, 2026 Tr. at 12:10, 29:9, Plaintiffs
+
+18
+
+identify only one: an anonymous former contractor who allegedly worked on Facebook
+
+19
+
+Marketplace—not WhatsApp. FAC ¶¶ 41–43. Plaintiffs further allege that the witness had a “friend,”
+
+20
+
+who “mentioned the WhatsApp team’s ability to access all of a users’ WhatsApp messages.” FAC
+
+21
+
+¶ 42. That purported conversation gave the witness an idea to use “such access to help better monitor
+
+22
+
+the Marketplace frauds . . . .” FAC ¶ 42. The witness then allegedly requested access to WhatsApp
+
+23
+
+messages and received a “WhatsApp message widget.” FAC ¶ 42. The FAC fails to allege the
+
+24
+
+witness knew what was provided, as he or she had no role in providing it. Plaintiffs also never explain,
+
+25
+
+through this alleged game of telephone or anywhere else in the FAC, the source of the messages, i.e.,
+
+26
+
+how the messages were provided, whether they were encrypted, whether users chose to share them
+
+27
+
+with WhatsApp, whether the messages were exchanged with businesses, or whether the “widget”
+
+28
+
+contained every single message, as Plaintiffs claim. Plaintiffs merely repeat a prior allegation that
+4
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 9 of 20
+
+1
+
+“there was no limit to how far back in time the witness could review WhatsApp messages on this
+
+2
+
+widget.” FAC ¶ 43.
+
+3
+
+Plaintiffs also allege that news articles report that an Accenture contractor allegedly told a
+
+4
+
+federal investigator “the Facebook team was able to ‘pull whatever they wanted and then send it.’”
+
+5
+
+FAC ¶ 45. Yet Plaintiffs plead no facts establishing that the contractor had personal knowledge of
+
+6
+
+such access, whether it involved encrypted messages, or whether Defendants can access every
+
+7
+
+WhatsApp message. FAC ¶ 45. Plaintiffs further rely on two related Bloomberg articles, which
+
+8
+
+report that a federal agent’s email to other agencies asserted the Defendants have access to WhatsApp
+
+9
+
+messages and “current and former high-level executives” knew of this access. FAC ¶ 46. The FAC
+
+10
+
+does not name those executives, allege what they knew, when they learned it, or what actions they
+
+11
+
+took. In any event, the investigation was closed by the federal agent’s agency, and the agency’s own
+
+12
+
+spokesperson stated that the agent’s claims were “unsubstantiated and outside the scope of his
+
+13
+
+authority as an export enforcement agent.” Dkt. No. 40-3 at 3; see also Dkt. No. 40-2 at 2.
+
+14
+
+PLEADING STANDARDS
+
+15
+
+Under Rule 12(b)(6), “a plaintiff must allege ‘enough facts to state a claim to relief that is
+
+16
+
+plausible on its face.’” Order at 5 (quoting Bell Atl. Corp. v. Twombly, 550 U.S. 544, 570 (2007)).
+
+17
+
+“Allegations that are merely conclusory, unwarranted deductions of fact, or unreasonable inferences”
+
+18
+
+need not be accepted as true. See id. (quoting Khoja v. Orexigen Therapeutics, Inc., 899 F.3d 988,
+
+19
+
+1008 (9th Cir. 2018)). Under Rule 9(b), allegations of fraud must be sufficiently specific to “‘give
+
+20
+
+defendants notice of the particular misconduct which is alleged to constitute the fraud charged so that
+
+21
+
+they can defend against the charge[.]’” Id. at 5 (quoting Bly-Magee v. California, 236 F.3d 1014,
+
+22
+
+1019 (9th Cir. 2001) (cleaned up)). “[A]verments of fraud must be accompanied by the who, what,
+
+23
+
+when, where, and how of the misconduct charged.” Id. at 5–6 (quoting Vess v. Ciba-Geigy Corp.
+
+24
+
+USA, 317 F.3d 1097, 1106 (9th Cir. 2003) (cleaned up)).
+
+25
+
+ARGUMENT
+
+26
+
+Plaintiffs failed to remedy the defects identified by the Court. Plaintiffs still fail to (1)
+
+27
+
+plausibly allege “access [to]” or use of “users’ encrypted WhatsApp communications,” Order at 10;
+
+28
+
+(2) plausibly allege access or use beyond what Defendants publicly disclose to operate WhatsApp,
+5
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 10 of 20
+
+1
+
+see id. at 14; (3) allege “what loss Plaintiffs experienced and what benefit Defendants allegedly
+
+2
+
+received,” id. at 12; and (4) allege with particularity the who, what, when, where, and how of their
+
+3
+
+fraudulent averments, id. at 8–9.
+
+4
+
+I.
+
+Plaintiffs’ Allegations Do Not Plausibly Establish Access or Use.
+
+5
+
+Plaintiffs’ allegations that Defendants have unlimited (real-time) access to every message that
+
+6
+
+any of WhatsApp’s 3 billion users have ever sent, including deleted messages, remains implausible.
+
+7
+
+For that theory to be true, Plaintiffs must allege facts showing (and ultimately prove) a vast, decade-
+
+8
+
+long conspiracy involving hundreds or more of Defendants’ employees secretly spying on users as
+
+9
+
+well as some reason why WhatsApp has lied all the while about its privacy and encryption technology.
+
+10
+
+The sole witness Plaintiffs proffer comes nowhere close. The Court should dismiss Plaintiffs’
+
+11
+
+audacious claims with prejudice.
+
+12
+
+Plaintiffs’ FAC hinges on the allegation that Defendants “store, analyze, and can access
+
+13
+
+virtually all of WhatsApp users’ purportedly ‘private’ communications,” FAC ¶ 3, and “have
+
+14
+
+unlimited access to WhatsApp communications,” FAC ¶ 38 (emphasis added). Plaintiffs also repeat
+
+15
+
+their allegations as to how Defendants purportedly access WhatsApp users’ communications, alleging
+
+16
+
+“employees can access users’ messages by sending a ‘task’ and receiving a ‘widget.’” See Order at
+
+17
+
+10. Plaintiffs attempt to add more detail from a single alleged witness to shore up these sweeping
+
+18
+
+claims, but Plaintiffs’ allegations still lack “facts supporting an inference that the whistleblower[]
+
+19
+
+ha[s] firsthand knowledge or some other reliable basis for [his or her] accusations.” Id. at 1.
+
+20
+
+Even accepting the FAC’s factual statements as true, Plaintiffs and the witness’s allegations
+
+21
+
+are merely consistent with alternative explanations. See In re Century Aluminum Co. Sec. Litig., 729
+
+22
+
+F.3d 1104, 1108 (9th Cir. 2013) (“[P]laintiff must do more than allege facts that are merely consistent
+
+23
+
+with both their explanation and [the] defendants’ competing explanation.”). Because Defendants
+
+24
+
+publicly disclose limited circumstances in which users can choose to share with Defendants
+
+25
+
+(unencrypted) messages, such as user reporting or exchanges with certain businesses, FAC ¶¶ 29–32,
+
+26
+
+Plaintiffs’ factual allegations must plausibly show access to messages beyond those disclosed
+
+27
+
+situations, see In re Century Aluminum Co., 729 F.3d at 1108 (“When faced with two possible
+
+28
+
+explanations . . . [s]omething more is needed, such as facts tending to exclude the possibility that the
+6
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 11 of 20
+
+1
+
+alternative explanation is true[.]”). But while the witness purportedly received a WhatsApp message
+
+2
+
+widget, he or she lacks knowledge of the source for the messages allegedly available in the widget.
+
+3
+
+See Ross v. Abbott Vascular Inc., 2022 WL 20275185, at *9 (N.D. Cal. Mar. 3, 2022) (granting a
+
+4
+
+motion to dismiss when the allegations failed to establish the source knew whether the materials seen
+
+5
+
+gave rise to liability). No alleged facts reveal whether the witness knew or could tell that the messages
+
+6
+
+were encrypted communications, as opposed to user reported or exchanged with businesses.1 See
+
+7
+
+FAC ¶¶ 29–31. Plaintiffs merely allege, “[T]here was no limit to how far back in time the witness
+
+8
+
+could review WhatsApp messages on this widget,” FAC ¶ 43, but this was already alleged—without
+
+9
+
+support—in the original complaint, Compl. ¶ 37 (“[A]ccess is unlimited in temporal scope . . . .”),
+
+10
+
+and lends no more credence now than it did then. Temporal duration does not distinguish between
+
+11
+
+the type of message or whether the messages fit within a disclosure. Indeed, given that the witness
+
+12
+
+was investigating fraud on Facebook Marketplace, it is entirely possible that users reported multiple
+
+13
+
+communications throughout time.
+
+14
+
+Plaintiffs’ claims also fail because the FAC reveals that the sole whistleblower does not, and
+
+15
+
+would not, have knowledge to support Plaintiffs’ allegations that Defendants have unlimited access
+
+16
+
+to users’ communications “in the manner described.” Order at 6. The FAC still alleges a worker may
+
+17
+
+send a “‘task’ . . . to a Meta engineer with an explanation that they need access to WhatsApp messages
+
+18
+
+for their job.” Compare Compl. ¶ 36, with FAC ¶ 38. Plaintiffs’ additional allegations simply attempt
+
+19
+
+to provide more detail about the mechanics of that process from one person’s point of view. But more
+
+20
+
+detail about the same mechanics does not make Plaintiffs’ allegations any more plausible. The
+
+21
+
+purported witness was not an engineer, a Meta or WhatsApp employee, or in any position to have
+
+22
+
+firsthand knowledge of how the alleged widget works or whether the widget contained encrypted or
+
+23
+
+unencrypted messages. Indeed, Plaintiffs fail to allege the witness had access to, or knowledge of,
+
+24
+
+how the messages allegedly seen were provided, the development, architecture, or mechanics of the
+
+25
+
+alleged widget, the technical inner-workings of WhatsApp messages, or how Plaintiffs know the
+
+26
+
+widget provided access to encrypted messages, much less every message for every user. In fact,
+
+27
+28
+
+1
+
+Plaintiffs also give no reason why the witness would know the disclosed circumstances when
+Defendants have the ability to access certain user messages.
+7
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 12 of 20
+
+1
+
+Plaintiffs expressly concede their sole witness’s “claims are not based on ‘how’ Meta has access to
+
+2
+
+[WhatsApp] messages.” FAC ¶ 49. Absent allegations of how or why Defendants accessed
+
+3
+
+WhatsApp users’ messages, the witness’s allegation that Defendants can access any—let alone all—
+
+4
+
+WhatsApp users’ messages through a widget remains based on nothing more than the witness’s
+
+5
+
+baseless say-so.
+
+6
+
+The remainder of Plaintiffs’ allegations fail to cure the defects. The single allegation that
+
+7
+
+Defendants can access all WhatsApp messages comes not from this alleged witness, but the witness’s
+
+8
+
+supposed “friend.” FAC ¶ 42. No facts are pleaded in support of that friend’s speculation. And what
+
+9
+
+is pleaded is nothing more than hearsay, gossip, or speculation, which cannot show plausibility. Order
+
+10
+
+at 1 (“Plaintiffs . . . need to provide some facts supporting an inference that the whistleblowers have
+
+11
+
+firsthand knowledge or some other reliable basis for their accusations.”).
+
+12
+
+Plaintiffs also claim they have a supposed expert who theorized two ways Defendants “could”
+
+13
+
+access users’ encrypted WhatsApp messages. FAC ¶ 49. But Plaintiffs expressly disclaim that their
+
+14
+
+claims are based on “how” messages are accessed. And their retained expert is in no position to say
+
+15
+
+whether Plaintiffs’ lone witness viewed anything more than messages falling within Defendants’
+
+16
+
+disclosures. See, e.g., Eclectic Properties E., LLC v. Marcus & Millichap Co., 751 F.3d 990, 999
+
+17
+
+(9th Cir. 2014) (“declin[ing] to accept the conclusory assertions . . . as facts” where the complaint did
+
+18
+
+not “explain the methodology by which [they were] derived”). This speculation cannot supply the
+
+19
+
+missing facts of whether Defendants allegedly accessed users’ encrypted WhatsApp messages, not
+
+20
+
+least because the FAC identifies no mechanism by which the alleged access occurred. See In re
+
+21
+
+Century Aluminum Co., 729 F.3d at 1108.
+
+22
+
+The FAC also relies on two related Bloomberg articles published after Plaintiffs filed this
+
+23
+
+case. The articles must meet the same standards of reliability as standard allegations. See In re
+
+24
+
+McKesson HBOC, Inc. Sec. Litig., 126 F. Supp. 2d 1248, 1272 (N.D. Cal. 2000). But those articles
+
+25
+
+do no more than vaguely describe an “unsubstantiated” and closed investigation, conducted by an
+
+26
+
+unspecified “special agent,” who claimed in an email that he had spent “10 months gathering
+
+27
+
+documents” (also unspecified) and “conducting interviews” of (unspecified) individuals. FAC ¶¶ 45–
+
+28
+
+47, 45–46 nn.35–36 (citing Dkt. Nos. 40-2 & 40-3). Plaintiffs do not supply any of the missing
+8
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 13 of 20
+
+1
+
+details, and thus the allegations about the articles fail “to describe some basic facts about how each
+
+2
+
+[source] knows about what they have described.” Order at 10. It is not alleged whether the supposed
+
+3
+
+source(s) are the same as Plaintiffs’ purported whistleblower or whether they ever worked on
+
+4
+
+WhatsApp or for Meta, saw WhatsApp messages, had insight into the systems allegedly displaying
+
+5
+
+messages, or had the technical background to understand the limited, disclosed circumstances in
+
+6
+
+which Defendants have the ability to view certain messages. Plaintiffs’ threadbare allegations reveal
+
+7
+
+their failure to investigate the reporting, McKesson, 126 F. Supp. 2d at 1272, and thus the articles do
+
+8
+
+not meet the plausibility standard. Order at 10.
+
+9
+
+II.
+
+10
+
+Plaintiffs Still Do Not Allege That Defendants Accessed WhatsApp Messages for Any
+Purpose Beyond What Defendants Publicly Disclose.
+
+11
+
+As mentioned, Defendants disclose the circumstances in which they have the ability to access
+
+12
+
+users’ messages. FAC ¶¶ 29–32; see also Compl. ¶¶ 28–31. After previously considering those
+
+13
+
+disclosures, see Order at 2–3, the Court concluded that Plaintiffs’ allegations suggested access
+
+14
+
+“incident to [the] operation of WhatsApp” and “routine behavior”—not the type of use, access, or
+
+15
+
+“secret or deceptive data collection” that could show Plaintiffs are entitled to relief, id. at 10–11, 14.
+
+16
+
+To avoid the Court reaching the same conclusion again, Plaintiffs now repeat a paragraph in each
+
+17
+
+claim the Court dismissed on this basis. FAC ¶¶ 102, 131, 149, 162. But the FAC fails to remedy
+
+18
+
+the deficiency, providing an additional basis to dismiss claims under the Wiretap Act (Count 1), the
+
+19
+
+CIPA (Count 3), invasion of privacy (Count 4), and intrusion upon seclusion (Count 5) again, this
+
+20
+
+time with prejudice. See Order at 10–11, 13–14.
+
+21
+
+Primarily, Plaintiffs allege Defendants “had no legitimate business purpose for accessing all
+
+22
+
+of users’ purportedly private communications (including deleted) communications.” E.g., FAC
+
+23
+
+¶ 102. Plaintiffs’ conclusory argument does not supply the missing facts, and the FAC remains
+
+24
+
+completely devoid of any facts showing WhatsApp’s motives for allegedly lying about privacy and
+
+25
+
+encryption (because it didn’t). See supra at 4, 6–8. Plaintiffs also allege—without any facts or even
+
+26
+
+support from their own purported witness—that investigators only “needed access to messages
+
+27
+
+occurring contemporaneously” with investigated events or investigating complaints “should not
+
+28
+
+require access to that user’s deleted messages.” E.g., FAC ¶ 102. These are not factual allegations;
+9
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 14 of 20
+
+1
+
+they are Plaintiffs’ conjecture, “threadbare recitals,” and “naked assertions devoid of further factual
+
+2
+
+enhancement.” Ashcroft v. Iqbal, 556 U.S. 662, 678 (2009) (cleaned up). As Plaintiffs have failed to
+
+3
+
+allege any facts addressing the defect identified by the Court, the Court should dismiss these claims
+
+4
+
+with prejudice.
+
+5
+
+III.
+
+Plaintiffs’ Benefit-and-Loss Allegations Are Inadequate.
+
+6
+
+The FAC fails to identify an economic loss or a benefit retained by Defendants. Thus, the
+
+7
+
+Court should dismiss Plaintiffs’ claims under the CDAFA (Count 2), unjust enrichment (Count 8),
+
+8
+
+statutory larceny (Count 9), and the UCL (Count 10) with prejudice. Order at 12–17.
+
+9
+
+The original pleading failed to provide “any explanation of what loss Plaintiffs experienced
+
+10
+
+and what benefit Defendants allegedly received.” Id. (emphasis added). The Court further held that
+
+11
+
+the alleged “misappropriation of users’ messages” was “insufficient to support a plausible inference
+
+12
+
+of actual damages.” Id. at 16. Finally, vague references of “harm” and loss of the “benefit of the[]
+
+13
+
+bargain” did not plausibly allege (1) the existence of a market for Plaintiffs’ WhatsApp messages; (2)
+
+14
+
+Plaintiffs’ intention to participate in such a market; or (3) that Plaintiffs provided something of value
+
+15
+
+to Defendants in exchange for using WhatsApp. Id. at 16–17.
+
+16
+
+In an effort to fix these issues, Plaintiffs repeat one identical paragraph, combining the alleged
+
+17
+
+benefits to Defendants and harms they have suffered. FAC ¶¶ 117, 184, 196, 204. But as explained
+
+18
+
+below, these new allegations are vague, conclusory, and remain insufficient to support the four causes
+
+19
+
+of action.
+
+20
+
+Counts 9 and 10. As to the statutory larceny and UCL claims, Plaintiffs again fail to allege
+
+21
+
+harm or damages. See FAC ¶¶ 196, 204. A claim for statutory larceny requires “actual damages.”
+
+22
+
+Cal. Penal Code § 496(c); see Cline v. Reetz-Laiolo, 329 F. Supp. 3d 1000, 1042 (N.D. Cal 2018)
+
+23
+
+(citation omitted). Similarly, a UCL claim requires Plaintiffs to “demonstrate some form of economic
+
+24
+
+injury.” Doe v. Meta Platforms, Inc., 690 F. Supp. 3d 1064, 1089 (N.D. Cal. 2023) (citation omitted).
+
+25
+
+The claims fail for multiple reasons. First, Plaintiffs again fail to allege any hypothetical market for
+
+26
+
+their messages, or their intent to participate in such a market.
+
+27
+
+misappropriation of users’ messages is insufficient to support a plausible inference of actual
+
+28
+
+damages.”); Bass v. Facebook, Inc., 394 F. Supp. 3d 1024, 1040 (N.D. Cal. 2019) (dismissing a UCL
+
+See Order at 16 (“[M]ere
+
+10
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 15 of 20
+
+1
+
+claim where the plaintiff failed to show “how this information has economic value to him” (emphasis
+
+2
+
+in original)). Second, Plaintiffs appear to rely on a benefit-of-the-bargain theory, alleging that
+
+3
+
+Defendants’ conduct “forced Plaintiffs to surrender in a transaction more, or acquire in a transaction
+
+4
+
+less, than they otherwise would have.” FAC ¶¶ 196, 204. That conclusory recitation does not identify
+
+5
+
+any economic injury because Plaintiffs did not pay money to Defendants. See Doe, 690 F. Supp. 3d
+
+6
+
+at 1089 (“Courts in this district have dismissed cases where, like here, . . . it was undisputed that
+
+7
+
+plaintiffs paid no money to the defendant.”). Third, Plaintiffs’ allege a property interest, e.g., FAC
+
+8
+
+¶ 196, but that allegation cannot support alleged harm. See Low v. LinkedIn Corp., 900 F. Supp. 2d
+
+9
+
+1010, 1030 (N.D. Cal. 2012) (“[T]he weight of authority holds that a plaintiff’s ‘personal information’
+
+10
+
+does not constitute property.” (citation omitted)).
+
+11
+
+Counts 2 and 8. The CDAFA and unjust enrichment claims fail because Plaintiffs have again
+
+12
+
+failed to allege any plausible benefit to Defendants. CDAFA requires pleading standing by alleging
+
+13
+
+the individuals have “suffer[ed] damage or loss by reason of a violation.”
+
+14
+
+§ 502(e)(1). A claim for unjust enrichment requires “that the defendant received and unjustly retained
+
+15
+
+a benefit at the plaintiff’s expense.” Tsering v. Meta Platforms, Inc., 2026 WL 89320, at *7 (N.D.
+
+16
+
+Cal. Jan. 12, 2026) (citation omitted).
+
+Cal. Penal Code
+
+17
+
+Plaintiffs allege that the Defendants benefited by (1) using WhatsApp messages as part of its
+
+18
+
+efforts to combat fraud on Facebook Marketplace and (2) because WhatsApp messages “provide the
+
+19
+
+same type” of information as other data that Meta uses in its advertising system or to train AI models.
+
+20
+
+FAC ¶¶ 117, 184. But these allegations are not supported by facts. See Arcell v. Google LLC, 744
+
+21
+
+F. Supp. 3d 924, 933–34 (N.D. Cal. 2024) (granting a motion to dismiss where “the allegations . . .
+
+22
+
+are too conclusory, and [the complaint’s] proffered inferences too speculative, to plausibly support
+
+23
+
+the asserted theories of . . . injury”). The Facebook Marketplace allegation is based “on information
+
+24
+
+and belief” that is devoid of any factual allegations. FAC ¶¶ 117, 184. As to the “same type” of data
+
+25
+
+allegations, those fail to allege any facts showing Defendants benefit from WhatsApp messages.
+
+26
+
+Plaintiffs do not even allege any metrics, data, or numbers as to how Defendants used messages in
+
+27
+
+their advertising system or to train AI models, much less that such use generates revenue or another
+
+28
+
+concrete benefit. That is because Defendants did no such thing. As in the original complaint, “any
+11
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 16 of 20
+
+1
+
+explanation” of “what benefit Defendants allegedly received” is “absent.” Order at 12.
+
+2
+
+IV.
+
+Plaintiffs’ Fraud-Based Allegations Fail Under Rule 9(b).
+
+3
+
+The Court should again dismiss all of Plaintiffs’ fraud-based claims—§ 502(c)(1) of the
+
+4
+
+CDAFA (Count 2), invasion of privacy (Count 4), intrusion upon seclusion (Count 5), and statutory
+
+5
+
+larceny (Count 9)—because Plaintiffs fail to allege facts with the specificity required under Rule 9(b).
+
+6
+
+Order at 8–9 (quoting Vess, 317 F.3d at 1106–07); id. at 11–14, 16.
+
+7
+
+In the FAC, Plaintiffs attempt to remove many of their original fraud allegations. Compare,
+
+8
+
+e.g., Compl. ¶¶ 122–48, with FAC ¶¶ 134–63. Plaintiffs also add paragraphs labeled “Who,” “What,”
+
+9
+
+“When,” “Where,” and “How.” FAC ¶¶ 108, 193. Despite these surface-level efforts, Plaintiffs’
+
+10
+
+averments of fraud are substantively identical across both complaints: Plaintiffs claim that
+
+11
+
+unidentified individuals at Meta and WhatsApp committed a massive, decade-long scheme to defraud
+
+12
+
+all of WhatsApp’s users through “[e]very single statement” regarding WhatsApp privacy. See FAC
+
+13
+
+¶¶ 108, 193; Mot. at 6–7 (citing Rodriguez v. Google LLC, 2021 WL 2026726, at *2–4, *6 (N.D. Cal.
+
+14
+
+May 21, 2021)). This does not “give [D]efendants notice” “so that [Defendants] can defend against
+
+15
+
+the charge and not just deny that they have done anything wrong.” Order at 5 (quoting Bly-Magee,
+
+16
+
+236 F.3d at 1019 (citation omitted)). Because Plaintiffs fail to cure the deficiencies that this Court
+
+17
+
+identified, and because their amended averments are conclusory, generic, and lack any of the
+
+18
+
+particularity required by Rule 9(b), Plaintiffs’ amended averments are still insufficient, and their
+
+19
+
+fraud-based claims still fail.
+
+20
+
+Who. The Court held that Plaintiffs’ original fraudulent averments insufficiently pled “who”
+
+21
+
+at Meta or WhatsApp committed the alleged fraud, such as “which ‘senior leadership’ engaged in this
+
+22
+
+fraud” and “details such as who made those statements [telling workers to ‘stay in their lane.’]” Order
+
+23
+
+at 8. In response, Plaintiffs reiterate that “Meta” “tried to prevent the truth from coming out,”
+
+24
+
+compare Compl. ¶ 39, with FAC ¶ 45, and delete altogether their allegation that “[s]enior leadership
+
+25
+
+at Meta” tried to conceal fraud by “siloing different teams” and “directing them to ‘stay in their own
+
+26
+
+lanes,’” compare Compl. ¶ 2, with FAC ¶ 3. Plaintiffs now make the even more general allegation
+
+27
+
+that “Meta and WhatsApp are the perpetrators of this scheme to deceive or defraud.” FAC ¶¶ 108,
+
+28
+
+193 (emphases in original). But “where fraud has allegedly been perpetrated by a corporation, . . .
+12
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 17 of 20
+
+1
+
+plaintiffs must allege the names of the employees or agents who purportedly made the fraudulent
+
+2
+
+representations or omissions, or at a minimum identify them by their titles and/or job responsibilities.”
+
+3
+
+UMG Recordings, Inc. v. Glob. Eagle Ent., Inc., 117 F. Supp. 3d 1092, 1108 (C.D. Cal. 2015) (citing
+
+4
+
+United States ex rel. Lee v. SmithKline Beecham, Inc., 245 F.3d 1048, 1051 (9th Cir. 2001))
+
+5
+
+(collecting cases). Just pointing to “Meta and WhatsApp” is insufficient. See FAC ¶¶ 108, 193.
+
+6
+
+What. Plaintiffs also fail to specify what statements or omissions are allegedly fraudulent.
+
+7
+
+Plaintiffs instead allege that “[e]very single statement promising or implying that WhatsApp
+
+8
+
+messages are ‘private’” is fraudulent and point to “examples of these statements.” FAC ¶¶ 108, 193;
+
+9
+
+see also FAC ¶¶ 21–28. But merely alleging that a defendant “conducted an advertising campaign
+
+10
+
+that had a ‘common message’”—here, privacy and encryption—“and identif[ying] representative
+
+11
+
+advertisements and statements” is not enough. In re NJOY, Inc. Consumer Class Action Litig., 2014
+
+12
+
+WL 12586074, at *10 (C.D. Cal. Oct. 20, 2014); see also Yastrab v. Apple Inc., 173 F. Supp. 3d 972,
+
+13
+
+978 (N.D. Cal. 2016) (collecting cases). Plaintiffs also fail to specify “which material, deceptive
+
+14
+
+marketing claims they saw,” which means that they have not provided “notice of ‘what’
+
+15
+
+misrepresentation” they are challenging. See id. (cleaned up).
+
+16
+
+Where. As to where, Plaintiffs allege that misrepresentations or omissions were made “[o]n
+
+17
+
+the WhatsApp platform itself, in its marketing materials, in the operative contracts between
+
+18
+
+WhatsApp and its users, and in public statements[.]” FAC ¶¶ 108, 193 (paragraphs labeled “Where”).
+
+19
+
+That is insufficient. It captures virtually every avenue through which Meta or WhatsApp may
+
+20
+
+disseminate information and “is not sufficiently particular to put [Defendants] on notice of ‘where’
+
+21
+
+[P]laintiffs saw the alleged misrepresentations.” In re NJOY, 2014 WL 12586074, at *11 (citation
+
+22
+
+omitted) (rejecting argument that allegations satisfied Rule 9(b) by “includ[ing] representative images
+
+23
+
+of the misrepresentations in the complaint” and describing where “the misleading statements
+
+24
+
+appear”).
+
+25
+
+When. The Court held that Plaintiffs’ original averments insufficiently pled “facts show[ing]
+
+26
+
+when the decisions to engage in this fraud occurred” or “when” fraudulent actions were taken. Order
+
+27
+
+at 8. In response, Plaintiffs claim that fraud occurred “[f]rom April 5, 2016 through the present.”
+
+28
+
+FAC ¶¶ 108, 193. This timeframe was already alleged in the original complaint, e.g., Compl. ¶¶ 4,
+13
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 18 of 20
+
+1
+
+71, and fails to remedy the deficiencies identified by the Court. Further, gesturing at the last decade
+
+2
+
+“fails to provide [Defendants] with notice of the misconduct alleged.” Shah v. MyFitnessPal, Inc.,
+
+3
+
+824 F. Supp. 3d 906, 921 (N.D. Cal. 2026) (granting motion to dismiss because plaintiffs
+
+4
+
+“inadequately pleaded the ‘when’” because they “allege[d] only that they visited [the defendant’s]
+
+5
+
+website at some unspecific point in the last four years”) (citation omitted); cf. In re Zoom Video
+
+6
+
+Commc’ns Inc. Privacy Litig., 525 F. Supp. 3d 1017, 1045–46 (N.D. Cal. 2021) (dismissing fraud-
+
+7
+
+based claims for “fail[ing] to allege ‘who actually saw what misrepresentations/omissions and when
+
+8
+
+and where they saw’ the misrepresentations or omissions” (citing Vess, 317 F.3d at 1106)).
+
+9
+
+How. The Court held that Plaintiffs’ original averments insufficiently pled how the alleged
+
+10
+
+fraud was perpetrated, including “how senior leadership knew the messages could in fact be
+
+11
+
+accessed.” Order at 8–9. Given Plaintiffs’ failure to plausibly allege the Defendants used or accessed
+
+12
+
+WhatsApp users’ messages under Rule 8, they certainly fail to satisfy Rule 9(b)’s heightened
+
+13
+
+standard. Further, Plaintiffs attempt to add allegations that an external investigation “concluded” that
+
+14
+
+unnamed “‘current and former high-level executives’ did in fact know of and condone this fraud.”
+
+15
+
+FAC ¶¶ 108, 193 (quoting Dkt. No. 40-3). But these allegations are based solely on two conclusory,
+
+16
+
+vague, and uninvestigated Bloomberg articles that, as explained above, cannot support the allegations.
+
+17
+
+See supra at 5, 8–9. Plaintiffs also still say nothing about how executives managed to carry out a
+
+18
+
+decade-long fraudulent scheme on billions of people, nor why anyone at Meta or WhatsApp would
+
+19
+
+do so.2
+***
+
+20
+21
+
+Plaintiffs try to save their invasion of privacy (Count 4) and intrusion upon seclusion (Count
+
+22
+
+5) claims by reframing fraud as contractual misrepresentation and by alleging that these claims do
+
+23
+
+not depend on fraud. FAC ¶¶ 141, 143–46, 154, 156–59. These efforts fail. Plaintiffs already argued
+
+24
+
+that these privacy-based claims did not depend entirely on fraud. Dkt. No. 37 (“Opp. Mot.”) at 4–5.
+
+25
+
+The Court rejected that argument, and Plaintiffs give no reason to revisit that decision. See Order at
+
+26
+2
+
+27
+28
+
+Because Plaintiffs still fail to “plausibly allege that Defendants improperly accessed users’
+messages” “in any manner constituting theft,” Plaintiffs’ claims under the UCL’s unfair prong should
+be dismissed again, now with prejudice. Order at 16–17 (dismissing “unfair prong claim” “after
+disregarding the allegations described above as to the statutory larceny claim”).
+14
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+Document 73
+
+Filed 08/25/26
+
+Page 19 of 20
+
+1
+
+13–14; see also Williams v. Facebook, Inc., 384 F. Supp. 3d 1043, 1046–47, 1052 (N.D. Cal. 2018)
+
+2
+
+(dismissing invasion of privacy and intrusion upon seclusion claims under Rule 9(b)). In fact,
+
+3
+
+Plaintiffs’ core allegations are no different post-amendment, as explained above. See supra at 12;
+
+4
+
+compare, e.g., FAC ¶ 146 (“Defendants’ intentional intrusion into . . . private messages and cellular
+
+5
+
+telephones was highly offensive[.]”), with, e.g., Compl. ¶ 133 (same). Thus, these claims still must
+
+6
+
+meet the particularity requirements of Rule 9(b), and fail to do so.
+CONCLUSION
+
+7
+8
+9
+
+For the foregoing reasons, the Court should dismiss the First Amended Complaint with
+prejudice.
+
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+15
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+Case 3:26-cv-00751-RFL
+
+1
+
+Dated: August 25, 2026
+
+2
+3
+4
+5
+6
+7
+8
+9
+
+Document 73
+
+Filed 08/25/26
+
+Page 20 of 20
+
+/s/ C. Bryan Wilson ______________________
+Dane H. Butswinkas (pro hac vice)
+C. Bryan Wilson (pro hac vice)
+David M. Krinsky (pro hac vice)
+William B. Snyderwine (pro hac vice)
+dbutswinkas@wc.com
+cwilson@wc.com
+dkrinsky@wc.com
+wsnyderwine@wc.com
+Williams & Connolly LLP
+680 Maine Avenue, S.W.
+Washington, D.C. 20024
+Telephone: (202) 434-5000
+
+13
+
+Rebecca Furman (SBN 294082)
+rfurman@lewisllewellyn.com
+Marjon Y. Momand (SBN 327877)
+mmomand@lewisllewellyn.com
+Lewis & Llewellyn LLP
+601 Montgomery Street, Suite 2000
+San Francisco, CA 94111
+Telephone: (415) 800-0590
+
+14
+
+Counsel for Defendants
+
+10
+11
+12
+
+15
+16
+17
+18
+19
+20
+21
+
+CERTIFICATIONS
+On August 25, 2026, I electronically filed the foregoing with the Clerk of the Court by using
+the CM/ECF system which will send a notice of electronic filing to all persons registered for ECF.
+All copies of documents required to be served by Federal Rule of Civil Procedure 5(a) and Civil Local
+Rule 5-1 have been so served.
+/s/ C. Bryan Wilson
+C. Bryan Wilson
+
+22
+23
+24
+25
+26
+27
+28
+16
+DEFENDANTS’ NOTICE OF MOTION AND MOTION TO DISMISS
+Case No. 3:26-cv-00751-RFL
+
+

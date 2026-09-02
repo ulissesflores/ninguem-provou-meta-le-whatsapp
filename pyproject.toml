@@ -1,0 +1,21 @@
+[project]
+name = "ninguem-provou-meta-le-whatsapp"
+version = "0.1.0"
+description = "Dossie de verificacao da reportagem sobre criptografia de ponta a ponta no WhatsApp e no Instagram"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.interrogate]
+fail-under = 100

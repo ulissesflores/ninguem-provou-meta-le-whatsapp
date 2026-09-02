@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao",
+  "version": "0.1.0",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
+      "familyName": "Flores",
+      "givenName": "Carlos Ulisses"
+    }
+  ],
+  "relatedLink": "https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp"
+}

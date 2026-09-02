@@ -1,0 +1,2 @@
+Apache License 2.0 — texto integral: https://www.apache.org/licenses/LICENSE-2.0.txt
+Aplica-se ao codigo deste repositorio (code/, tests/, run_all.py).
