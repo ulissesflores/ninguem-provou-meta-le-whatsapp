@@ -1,13 +1,13 @@
 # Hash chain
 
-`chain_hash` = `362a150275b3f5701ba82d37cce67ac2d9a7f0efff7b9eb203a8aec0d9dff753`
+`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992`
 (55 arquivos selados)
 
 | Arquivo | sha256 | bytes |
 |---|---|---|
-| `code/ancoras.py` | `b2d7ea6bf3adcfc1183f271457a2b886cbd9332fe487533027cb4c5c5e31ce0f` | 1556 |
-| `code/make_provenance.py` | `85d3896ca83b69c636ffcf3a4a5cbb4c840ba47e64613e9567893eacaa50706b` | 3130 |
-| `code/verificar.py` | `e625b373a1d6d537263099e928fcc8a2ca8491e2eba647fe332553c40453e28f` | 3778 |
+| `code/ancoras.py` | `2ea6cdd2a3c21efa292b279ebf059592a93cab3748585c1da2a268b7b52e4086` | 1664 |
+| `code/make_provenance.py` | `a8e5f7964c1d01de0f6a6cb95625ec3c2f245d643a7422ec1919f31431178292` | 3193 |
+| `code/verificar.py` | `e381a111e0fc3ee8f037bbede7848a8b9cc1e164c6e427c15c0a11b909fc7d2a` | 3802 |
 | `data/citacoes.json` | `a72bb2d4aed26e8110cd83767a807984a83d9ad677d3a438e5f22975b9197e03` | 18588 |
 | `data/custodia.jsonl` | `67cfb096bd08f3f8e2696d18b32bf914a44a83fa5e61bed996c51114c28d6fcb` | 92665 |
 | `data/manifest.jsonl` | `2b06505bb46ed9be533c0c0e0c9affbb58a92a7cb17ddb60825572bfbc9b5224` | 228242 |
@@ -59,7 +59,7 @@
 | `tests/test_citacoes.py` | `679efcff599b00e87f110849a95619aed3a32a1c3fc61d676932d93ac1761896` | 1644 |
 | `tests/test_custodia.py` | `fdad18351f97d2cf09ce9aa7f583b48e3a35935be8a0b25953e64f1b9ab094a3` | 957 |
 | `tests/test_determinismo.py` | `ffc9ad6eea2409da9cf542cf63b7d136e65c3dd84fa794bf90c44a30df3a1eb8` | 563 |
-| `tests/test_manifest.py` | `5d372ae7afcea91b708b6b9fb9bfaeb89b878fac086ea8bfc0fa449f59c28537` | 1154 |
+| `tests/test_manifest.py` | `6966e45f43ec827fc725de7a3424ca01ab5c25c950f977914b43ffc3a0747233` | 1159 |
 
 ## Informational (NOT hashed)
 

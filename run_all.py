@@ -22,8 +22,7 @@ def passo(titulo, cmd):
 
 def main():
     """Roda a corrente inteira."""
-    passo("1/3 verificacao (hashes + ancoras verbatim)",
-          [sys.executable, "code/verificar.py"])
+    passo("1/3 verificacao (hashes + ancoras verbatim)", [sys.executable, "code/verificar.py"])
     passo("2/3 testes", [sys.executable, "-m", "pytest", "-q"])
     passo("3/3 proveniencia", [sys.executable, "code/make_provenance.py"])
     passo("selo", [sys.executable, "code/make_provenance.py", "--verify"])

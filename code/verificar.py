@@ -30,13 +30,13 @@ def carregar_citacoes():
 def carregar_custodia():
     """Le ``data/custodia.jsonl`` em lista de dicts."""
     p = DADOS / "custodia.jsonl"
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    return [json.loads(linha) for linha in p.read_text().splitlines() if linha.strip()]
 
 
 def carregar_manifest():
     """Le ``data/manifest.jsonl`` em lista de dicts."""
     p = DADOS / "manifest.jsonl"
-    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    return [json.loads(linha) for linha in p.read_text().splitlines() if linha.strip()]
 
 
 def embarcado(rel: str):

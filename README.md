@@ -81,7 +81,7 @@ descreve: a captura antiga não pode ser refeita hoje.
 
 ## Integridade
 
-`chain_hash` = `362a150275b3f5701ba82d37cce67ac2d9a7f0efff7b9eb203a8aec0d9dff753` (55 arquivos selados)
+`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992` (55 arquivos selados)
 
 ```bash
 python code/make_provenance.py --verify

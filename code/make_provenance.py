@@ -49,8 +49,10 @@ def main():
             return 1
         antigo = json.loads(SAIDA.read_text())
         if antigo["chain_hash"] != novo["chain_hash"]:
-            print(f"FALHA: chain_hash divergente\n  commitado: {antigo['chain_hash']}"
-                  f"\n  recomputado: {novo['chain_hash']}")
+            print(
+                f"FALHA: chain_hash divergente\n  commitado: {antigo['chain_hash']}"
+                f"\n  recomputado: {novo['chain_hash']}"
+            )
             antes = {a["arquivo"]: a["sha256"] for a in antigo["arquivos"]}
             agora = {a["arquivo"]: a["sha256"] for a in novo["arquivos"]}
             for k in sorted(set(antes) | set(agora)):
@@ -61,9 +63,15 @@ def main():
         return 0
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(novo, ensure_ascii=False, indent=2) + "\n")
-    linhas = ["# Hash chain", "", f"`chain_hash` = `{novo['chain_hash']}`",
-              f"({novo['n_arquivos']} arquivos selados)", "",
-              "| Arquivo | sha256 | bytes |", "|---|---|---|"]
+    linhas = [
+        "# Hash chain",
+        "",
+        f"`chain_hash` = `{novo['chain_hash']}`",
+        f"({novo['n_arquivos']} arquivos selados)",
+        "",
+        "| Arquivo | sha256 | bytes |",
+        "|---|---|---|",
+    ]
     linhas += [f"| `{a['arquivo']}` | `{a['sha256']}` | {a['bytes']} |" for a in novo["arquivos"]]
     linhas += ["", "## Informational (NOT hashed)", ""]
     linhas += [f"- `{p}`" for p in INFORMATIVO]
