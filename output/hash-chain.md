@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash` = `449f0bd7da812d3b928b91798a04fb057913a2468ecc2e6737f652926cbd6c03`
+`chain_hash` = `362a150275b3f5701ba82d37cce67ac2d9a7f0efff7b9eb203a8aec0d9dff753`
 (55 arquivos selados)
 
 | Arquivo | sha256 | bytes |
@@ -8,7 +8,7 @@
 | `code/ancoras.py` | `b2d7ea6bf3adcfc1183f271457a2b886cbd9332fe487533027cb4c5c5e31ce0f` | 1556 |
 | `code/make_provenance.py` | `85d3896ca83b69c636ffcf3a4a5cbb4c840ba47e64613e9567893eacaa50706b` | 3130 |
 | `code/verificar.py` | `e625b373a1d6d537263099e928fcc8a2ca8491e2eba647fe332553c40453e28f` | 3778 |
-| `data/citacoes.json` | `9a256b44063da6f273560cddbed34cfc69a1d4dd57a220d38667307376ee1caa` | 18242 |
+| `data/citacoes.json` | `a72bb2d4aed26e8110cd83767a807984a83d9ad677d3a438e5f22975b9197e03` | 18588 |
 | `data/custodia.jsonl` | `67cfb096bd08f3f8e2696d18b32bf914a44a83fa5e61bed996c51114c28d6fcb` | 92665 |
 | `data/manifest.jsonl` | `2b06505bb46ed9be533c0c0e0c9affbb58a92a7cb17ddb60825572bfbc9b5224` | 228242 |
 | `data/sources.jsonl` | `4da8fe022ff91f27835dedf3358d4a4adf63e6d0d9cf75d4ad23de06544dbac6` | 279415 |

@@ -1,5 +1,5 @@
 {
-  "chain_hash": "449f0bd7da812d3b928b91798a04fb057913a2468ecc2e6737f652926cbd6c03",
+  "chain_hash": "362a150275b3f5701ba82d37cce67ac2d9a7f0efff7b9eb203a8aec0d9dff753",
   "n_arquivos": 55,
   "arquivos": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "arquivo": "data/citacoes.json",
-      "sha256": "9a256b44063da6f273560cddbed34cfc69a1d4dd57a220d38667307376ee1caa",
-      "bytes": 18242
+      "sha256": "a72bb2d4aed26e8110cd83767a807984a83d9ad677d3a438e5f22975b9197e03",
+      "bytes": 18588
     },
     {
       "arquivo": "data/custodia.jsonl",
