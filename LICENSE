@@ -1,7 +1,7 @@
 Este repositorio e licenciado em regime duplo:
 
-- Codigo (code/, tests/, run_all.py): Apache License 2.0 — LICENSES/Apache-2.0.txt
-- Dados e documentacao produzidos aqui (data/, output/, docs/*.md, README.md):
+- Codigo (code/, tests/, tests_readme/, assets/brand/make_brand.py, run_all.py): Apache License 2.0 — LICENSES/Apache-2.0.txt
+- Dados e documentacao produzidos aqui (data/, output/, docs/*.md, docs/adr/, README*.md, assets/brand/*.svg e facts.json):
   Creative Commons Attribution 4.0 International — LICENSES/CC-BY-4.0.txt
 
 O conteudo de docs/fontes-oficiais/ NAO esta coberto por estas licencas. Leia o NOTICE.
