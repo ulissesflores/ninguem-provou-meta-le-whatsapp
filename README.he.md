@@ -17,6 +17,7 @@
 ![python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![בדיקות: 13 עוברות](https://img.shields.io/badge/tests-13_passing-brightgreen)
 ![ניתן לשחזור: שרשרת SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18557/badge)](https://www.bestpractices.dev/projects/18557)
 
 </div>
 

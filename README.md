@@ -13,6 +13,7 @@
 ![python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![tests: 13 passing](https://img.shields.io/badge/tests-13_passing-brightgreen)
 ![reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-brightgreen)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18557/badge)](https://www.bestpractices.dev/projects/18557)
 
 </div>
 
