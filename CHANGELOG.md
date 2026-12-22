@@ -16,4 +16,4 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
   e suite de testes.
 
 ### Nota
-Versao pre-DOI. Sem release no GitHub e sem deposito no Zenodo.
+Versao pre-DOI. A v0.1.0 e um pre-lancamento no GitHub, sem DOI e sem deposito no Zenodo.
