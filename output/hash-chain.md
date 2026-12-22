@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992`
+`chain_hash` = `661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836`
 (55 arquivos selados)
 
 | Arquivo | sha256 | bytes |
@@ -9,8 +9,8 @@
 | `code/make_provenance.py` | `a8e5f7964c1d01de0f6a6cb95625ec3c2f245d643a7422ec1919f31431178292` | 3193 |
 | `code/verificar.py` | `e381a111e0fc3ee8f037bbede7848a8b9cc1e164c6e427c15c0a11b909fc7d2a` | 3802 |
 | `data/citacoes.json` | `a72bb2d4aed26e8110cd83767a807984a83d9ad677d3a438e5f22975b9197e03` | 18588 |
-| `data/custodia.jsonl` | `67cfb096bd08f3f8e2696d18b32bf914a44a83fa5e61bed996c51114c28d6fcb` | 92665 |
-| `data/manifest.jsonl` | `2b06505bb46ed9be533c0c0e0c9affbb58a92a7cb17ddb60825572bfbc9b5224` | 228242 |
+| `data/custodia.jsonl` | `6880181c67b2015443b4ae2c50e4e16d62ce6158381388285bf7836305cf8ae3` | 92898 |
+| `data/manifest.jsonl` | `6862f0731b0ccbadfdba9aa0ddb09238ccc31ca299d1641cbb6cccfab937252f` | 228226 |
 | `data/sources.jsonl` | `4da8fe022ff91f27835dedf3358d4a4adf63e6d0d9cf75d4ad23de06544dbac6` | 279415 |
 | `docs/fontes-oficiais/br2026/anpd-processo-00261-005031-2026-23.pdf` | `7a284c3938981bb8099d877d97f2a290d39afec2f288df986f03443efb8dde65` | 412778 |
 | `docs/fontes-oficiais/br2026/anpd-processo-005031.txt` | `3707a50493b56e07d632728ea61f97125cf798f1f10bd58c69aadfda3b456cde` | 83815 |
@@ -54,7 +54,7 @@
 | `docs/fontes-oficiais/wp-20171222194520.pdf` | `0d9cde42880b0778b55b99bd7300149a7fe5a5fa2e06e50d8043da811034f12f` | 64022 |
 | `docs/fontes-oficiais/wp-current.pdf` | `4cc7bf38d91abf7fefd1957fc9259f63fcc8aaa2d79c97d2bed3d11948e3a386` | 1879555 |
 | `docs/fontes-oficiais/wp-current.txt` | `599d516204ab8b2fc82978c78f858c4dce5db39d833cf6af38f606705c66e80e` | 113335 |
-| `docs/fontes-oficiais/wp-live.pdf` | `4d2dffe193168d247efac92f88ae92cf71c49566e6b207ac245803390714d07c` | 6278 |
+| `docs/fontes-oficiais/wp-live-resposta-de-erro.html` | `4d2dffe193168d247efac92f88ae92cf71c49566e6b207ac245803390714d07c` | 6278 |
 | `tests/conftest.py` | `df612e0905afa5df8bd66b71398f48bed3436b7cbe377283bf68fe82093dfd47` | 188 |
 | `tests/test_citacoes.py` | `679efcff599b00e87f110849a95619aed3a32a1c3fc61d676932d93ac1761896` | 1644 |
 | `tests/test_custodia.py` | `fdad18351f97d2cf09ce9aa7f583b48e3a35935be8a0b25953e64f1b9ab094a3` | 957 |

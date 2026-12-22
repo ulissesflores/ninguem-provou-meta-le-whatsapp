@@ -55,7 +55,7 @@ no idioma da fonte.
 | | |
 |---|---|
 | Citações | 25: 14 cuja âncora o código encontra no texto embarcado (tier `local`), 11 só pelo sha256 declarado (tier `dossie`) |
-| Arquivos com sha256 | 549 em `data/custodia.jsonl`, 43 embarcados em `docs/fontes-oficiais/` (24 arquivos de texto, 19 PDF) |
+| Arquivos com sha256 | 549 em `data/custodia.jsonl`, 43 embarcados em `docs/fontes-oficiais/` (24 arquivos de texto, 18 PDF, 1 página HTML de erro) |
 | Manifest | 361 linhas, 342 ids distintos, 338 URLs distintas; todas coletadas em 2026-08-25 |
 | Internet Archive | 246 linhas registram uma captura, 16 linhas estão classificadas como já arquivadas (14 delas são URLs de web.archive.org), 99 não registram nenhuma (64 delas também sem registro de custódia no manifest) |
 | Divergências declaradas | 4 (C01, C02, C10, C16) |
@@ -143,7 +143,7 @@ de 2026-05-13. Essas páginas não estão embarcadas, então este repositório n
 
 ## Integridade
 
-`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992` (55 arquivos selados)
+`chain_hash` = `661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836` (55 arquivos selados)
 
 ```bash
 python code/make_provenance.py --verify
@@ -171,7 +171,7 @@ output/        provenance.json · hash-chain.md
 [CONTRIBUTING](docs/community/CONTRIBUTING.pt-BR.md) · [CODE_OF_CONDUCT](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [SECURITY.md](SECURITY.md)
 (relate vulnerabilidades em privado). Código sob [Apache-2.0](LICENSES/Apache-2.0.txt); dados e documentação sob
 [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). O conteúdo de `docs/fontes-oficiais/` **não** está coberto por essas licenças, nem a
-marca do laboratório: leia o [`NOTICE`](NOTICE).
+marca do laboratório: leia o [`NOTICE`](NOTICE). O arquivo de citação e os metadados do depósito descrevem o dossiê (dados e documentação) e indicam CC-BY-4.0; o `codemeta.json` lista as duas licenças; as respostas do OpenSSF descrevem o código, Apache-2.0.
 
 ## Autor
 

@@ -25,6 +25,15 @@ Internet Archive.
 Titular que entenda haver excesso na reproducao de um arquivo especifico pode pedir a
 remocao: o manifest continua verificavel pelo hash e pela captura, sem o arquivo.
 
+Enderecos de e-mail e telefones que aparecem nos arquivos de docs/fontes-oficiais/, texto e PDF (de
+advogados, orgaos publicos, empresas e organizacoes, impressos nas proprias pecas judiciais, atos
+oficiais e comunicacoes reproduzidas), fazem parte do documento reproduzido e foram mantidos como
+estao.
+
+docs/fontes-oficiais/wp-live-resposta-de-erro.html e a pagina de erro que o servidor devolveu na
+coleta (guardada antes com o nome wp-live.pdf, que nao era um PDF). Fica so para provar a custodia:
+o conteudo e o sha256 nao mudaram, so o nome (data/custodia.jsonl, campo nome_anterior).
+
 A marca do Codex Hash Research Laboratory (assets/brand/lab-lockup-light.png, arquivo original do
 laboratorio, e assets/brand/lab-lockup-dark.png, o mesmo desenho recolorido para fundo escuro): todos
 os direitos reservados; fora das duas licencas do repositorio.

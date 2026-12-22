@@ -4,7 +4,10 @@
   "name": "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao",
   "version": "0.1.0",
   "programmingLanguage": "Python",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
   "author": [
     {
       "@type": "Person",

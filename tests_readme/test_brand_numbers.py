@@ -147,7 +147,7 @@ class TestFatosDaArte(unittest.TestCase):
                 sum(p.suffix == ".pdf" for p in embarcados),
             ),
         )
-        self.assertEqual((f["embedded_text"], f["embedded_pdf"]), (24, 19))
+        self.assertEqual((f["embedded_text"], f["embedded_pdf"]), (24, 18))
         contagem = Counter(r["wayback_status"] for r in manifest)
         self.assertEqual(
             (

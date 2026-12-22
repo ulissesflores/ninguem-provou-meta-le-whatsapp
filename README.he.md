@@ -61,7 +61,7 @@
 | | |
 |---|---|
 | ציטוטים | 25: 14 שהקוד מוצא את העוגן שלהם בטקסט המצורף (שכבה `local`), 11 לפי ה-sha256 המוצהר בלבד (שכבה `dossie`) |
-| קבצים עם sha256 | 549 ב-`data/custodia.jsonl`, 43 מצורפים ב-`docs/fontes-oficiais/` (24 קובצי טקסט, 19 קובצי PDF) |
+| קבצים עם sha256 | 549 ב-`data/custodia.jsonl`, 43 מצורפים ב-`docs/fontes-oficiais/` (24 קובצי טקסט, 18 קובצי PDF, דף שגיאה 1 ב-HTML) |
 | מניפסט | 361 שורות, 342 מזהים שונים, 338 כתובות URL שונות; כולן נאספו ב-2026-08-25 |
 | Internet Archive | 246 שורות רושמות לכידה, 16 שורות מסווגות כבר-בארכיון (14 מהן כתובות web.archive.org), 99 אינן רושמות אף אחת (ל-64 מהן גם אין רשומת משמורת במניפסט) |
 | סטיות מוצהרות | 4 (C01, C02, C10, C16) |
@@ -162,7 +162,7 @@ OK — dossie verificado e selado.
 
 ## שלמות
 
-`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992` (55 קבצים בחותם)
+`chain_hash` = `661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836` (55 קבצים בחותם)
 
 </div>
 
@@ -197,7 +197,7 @@ output/        provenance.json · hash-chain.md
 [CONTRIBUTING](docs/community/CONTRIBUTING.he.md) · [CODE_OF_CONDUCT](docs/community/CODE_OF_CONDUCT.he.md) · [SECURITY.md](SECURITY.md)
 (דווחו על פגיעויות באופן פרטי). הקוד תחת [Apache-2.0](LICENSES/Apache-2.0.txt); הנתונים והתיעוד תחת
 [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). התוכן של `docs/fontes-oficiais/` **אינו** מכוסה ברישיונות האלה, וגם לא סמל המעבדה:
-קראו את [`NOTICE`](NOTICE).
+קראו את [`NOTICE`](NOTICE). קובץ הציטוט והמטא־נתונים של ההפקדה מתארים את התיק (נתונים ותיעוד) וקובעים CC-BY-4.0; `codemeta.json` מפרט את שני הרישיונות; תשובות OpenSSF מתארות את הקוד, Apache-2.0.
 
 ## המחבר
 
