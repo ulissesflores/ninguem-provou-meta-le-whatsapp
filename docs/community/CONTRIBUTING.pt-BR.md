@@ -31,7 +31,7 @@ interrogate -f 100 code tests
 
 1. **Todo número publicado é verificado por um teste.** Se um número mudar, mude o teste e explique o motivo no pull request.
 2. **Nunca edite um arquivo congelado.** Congelados: `docs/fontes-oficiais/`, `data/`, `code/`, `tests/`, `output/provenance.json`, `output/hash-chain.md`. Publique qualquer correção em uma errata datada ou em uma nova versão, sem alterar o original.
-3. **Confira o selo antes e depois da sua mudança** com `python code/make_provenance.py --verify`. Os arquivos listados como congelados estão sob o selo; `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
+3. **Confira o selo antes e depois da sua mudança** com `python code/make_provenance.py --verify`. Arquivos sob o selo: 55, registrados em `output/provenance.json`. Sob o selo: `docs/fontes-oficiais/`, `data/`, `code/`, `tests/`. Congelados só por esta regra, então uma alteração ali não faria a verificação falhar: `output/provenance.json` (arquivos selados: 0 de 1), `output/hash-chain.md` (arquivos selados: 0 de 1); `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
 4. **Nenhum dado privado.** Nenhum caminho pessoal, token ou e-mail privado; a exceção são só os metadados públicos do autor.
 
 ## Contribuições bem-vindas
