@@ -1,5 +1,5 @@
 {
-  "chain_hash": "7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992",
+  "chain_hash": "661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836",
   "n_arquivos": 55,
   "arquivos": [
     {
@@ -24,13 +24,13 @@
     },
     {
       "arquivo": "data/custodia.jsonl",
-      "sha256": "67cfb096bd08f3f8e2696d18b32bf914a44a83fa5e61bed996c51114c28d6fcb",
-      "bytes": 92665
+      "sha256": "6880181c67b2015443b4ae2c50e4e16d62ce6158381388285bf7836305cf8ae3",
+      "bytes": 92898
     },
     {
       "arquivo": "data/manifest.jsonl",
-      "sha256": "2b06505bb46ed9be533c0c0e0c9affbb58a92a7cb17ddb60825572bfbc9b5224",
-      "bytes": 228242
+      "sha256": "6862f0731b0ccbadfdba9aa0ddb09238ccc31ca299d1641cbb6cccfab937252f",
+      "bytes": 228226
     },
     {
       "arquivo": "data/sources.jsonl",
@@ -248,7 +248,7 @@
       "bytes": 113335
     },
     {
-      "arquivo": "docs/fontes-oficiais/wp-live.pdf",
+      "arquivo": "docs/fontes-oficiais/wp-live-resposta-de-erro.html",
       "sha256": "4d2dffe193168d247efac92f88ae92cf71c49566e6b207ac245803390714d07c",
       "bytes": 6278
     },

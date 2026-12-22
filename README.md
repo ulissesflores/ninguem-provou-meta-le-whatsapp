@@ -56,7 +56,7 @@ language of the source.
 | | |
 |---|---|
 | Quotations | 25: 14 whose anchor the code finds in the embedded text (tier `local`), 11 by declared sha256 only (tier `dossie`) |
-| Files with a sha256 | 549 in `data/custodia.jsonl`, 43 embedded in `docs/fontes-oficiais/` (24 text files, 19 PDF) |
+| Files with a sha256 | 549 in `data/custodia.jsonl`, 43 embedded in `docs/fontes-oficiais/` (24 text files, 18 PDF, 1 HTML error page) |
 | Manifest | 361 rows, 342 distinct ids, 338 distinct URLs; every row collected on 2026-08-25 |
 | Internet Archive | 246 rows record a capture, 16 rows are classified as already archived (14 of them are web.archive.org URLs), 99 record none (64 of them have no custody record in the manifest either) |
 | Declared divergences | 4 (C01, C02, C10, C16) |
@@ -144,7 +144,7 @@ the hashes of both; anchor C08 is declared against the capture of 2025-11-11 and
 
 ## Integrity
 
-`chain_hash` = `7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992` (55 sealed files)
+`chain_hash` = `661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836` (55 sealed files)
 
 ```bash
 python code/make_provenance.py --verify
@@ -172,7 +172,7 @@ output/        provenance.json · hash-chain.md
 [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) (report
 vulnerabilities privately). Code under [Apache-2.0](LICENSES/Apache-2.0.txt); data and documentation under
 [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). The content of `docs/fontes-oficiais/` is **not** covered by these licenses, and neither is
-the laboratory mark: read the [`NOTICE`](NOTICE).
+the laboratory mark: read the [`NOTICE`](NOTICE). The citation file and the deposit metadata describe the dossier (data and documentation) and name CC-BY-4.0; `codemeta.json` lists both licenses; the OpenSSF answers describe the code, Apache-2.0.
 
 ## Author
 

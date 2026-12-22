@@ -8,7 +8,7 @@
   "inventory": 549,
   "embedded": 43,
   "embedded_text": 24,
-  "embedded_pdf": 19,
+  "embedded_pdf": 18,
   "rows": 361,
   "row_ids": 342,
   "row_urls": 338,
@@ -21,5 +21,5 @@
   "divergences": 4,
   "tests": 13,
   "sealed_files": 55,
-  "chain_hash": "7d72d1a5885b0d2bc9ddc0e548c2e4a6fe36f3487bf85ba1452a7c5e43c2f992"
+  "chain_hash": "661e1ca803addff3e8b765e6de47d4f4e17564a602fe5ec23a72ced0c15e8836"
 }

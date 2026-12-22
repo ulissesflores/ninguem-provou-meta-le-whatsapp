@@ -546,4 +546,4 @@
 {"arquivo": "wp-cdx.json", "sha256": "f663957ca9e9a46a100745ea2659d776e5376c6d6dcbe9c24c7cff6c4d5f2505", "bytes": 349, "classe": "oficial"}
 {"arquivo": "wp-current.pdf", "sha256": "4cc7bf38d91abf7fefd1957fc9259f63fcc8aaa2d79c97d2bed3d11948e3a386", "bytes": 1879555, "classe": "oficial"}
 {"arquivo": "wp-current.txt", "sha256": "599d516204ab8b2fc82978c78f858c4dce5db39d833cf6af38f606705c66e80e", "bytes": 113335, "classe": "oficial"}
-{"arquivo": "wp-live.pdf", "sha256": "4d2dffe193168d247efac92f88ae92cf71c49566e6b207ac245803390714d07c", "bytes": 6278, "classe": "oficial"}
+{"arquivo": "wp-live-resposta-de-erro.html", "sha256": "4d2dffe193168d247efac92f88ae92cf71c49566e6b207ac245803390714d07c", "bytes": 6278, "classe": "oficial", "nome_anterior": "wp-live.pdf", "nota": "Resposta de erro HTTP (pagina HTML de erro do servidor), nao o PDF do whitepaper: o arquivo foi guardado com o nome errado. Conteudo e sha256 inalterados; so o nome mudou."}

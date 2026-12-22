@@ -3,7 +3,7 @@ SPDX-License-Identifier: CC-BY-4.0
 SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 -->
 
-# 1. README art and five-language README drawn from the data; numbers locked by tests
+# 2. README art and five-language README drawn from the data; numbers locked by tests
 
 - Status: accepted
 - Date: 2026-12-22
