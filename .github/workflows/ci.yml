@@ -26,6 +26,8 @@ jobs:
       - run: python code/make_provenance.py --verify
       # 2) replicacao completa
       - run: python run_all.py
+      # 3) numeros e arte do README (fora do selo)
+      - run: python -m unittest discover -s tests_readme
 
   lint:
     runs-on: ubuntu-latest
