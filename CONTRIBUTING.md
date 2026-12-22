@@ -28,7 +28,6 @@ interrogate -f 100 code tests
 2. **Never edit a frozen file.** Frozen: `docs/fontes-oficiais/`, `data/`, `code/`, `tests/`, `output/provenance.json`, `output/hash-chain.md`. A correction goes in a dated erratum or a new version, never in place.
 3. **Check the seal before and after your change** with `python code/make_provenance.py --verify`. The files listed as frozen are under the seal; `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
-5. **Decisions go in an ADR** (`docs/adr/`), numbered and dated, never rewritten.
 
 ## Welcome
 

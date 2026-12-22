@@ -33,7 +33,6 @@ interrogate -f 100 code tests
 2. **Nunca edite um arquivo congelado.** Congelados: `docs/fontes-oficiais/`, `data/`, `code/`, `tests/`, `output/provenance.json`, `output/hash-chain.md`. Publique qualquer correção em uma errata datada ou em uma nova versão, sem alterar o original.
 3. **Confira o selo antes e depois da sua mudança** com `python code/make_provenance.py --verify`. Os arquivos listados como congelados estão sob o selo; `.github/` e os arquivos da comunidade ficam fora dele; se um arquivo selado precisar mudar, diga isso no pull request, pois isso exige um selo novo e uma versão nova.
 4. **Nenhum dado privado.** Nenhum caminho pessoal, token ou e-mail privado; a exceção são só os metadados públicos do autor.
-5. **Decisões vão em um ADR** (`docs/adr/`), numerado e datado, nunca reescrito.
 
 ## Contribuições bem-vindas
 

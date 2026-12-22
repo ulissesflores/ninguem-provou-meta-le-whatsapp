@@ -33,7 +33,6 @@ interrogate -f 100 code tests
 2. **Non modificare mai un file congelato.** Congelati: `docs/fontes-oficiais/`, `data/`, `code/`, `tests/`, `output/provenance.json`, `output/hash-chain.md`. Pubblica ogni correzione in un'errata corrige datata o in una nuova versione, senza modificare l'originale.
 3. **Controlla il sigillo prima e dopo la tua modifica** con `python code/make_provenance.py --verify`. I file elencati come congelati sono sotto il sigillo; `.github/` e i file della comunità ne restano fuori; se un file sigillato deve cambiare, dillo nella pull request, perché richiede un nuovo sigillo e una nuova versione.
 4. **Nessun dato privato.** Nessun percorso personale, token o indirizzo e-mail privato; l'unica eccezione sono i metadati pubblici dell'autore.
-5. **Le decisioni vanno in un ADR** (`docs/adr/`), numerato e datato, mai riscritto.
 
 ## Contributi graditi
 
