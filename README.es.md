@@ -40,7 +40,7 @@ conservan en el idioma de la fuente.
 
 ## Qué aporta este repositorio
 
-1. **Cada ancla registrada es una aserción de prueba.** Cada frase de `data/citacoes.json` tiene su fuente, el `sha256` del archivo
+1. **En 14 de las 25 citas, el ancla es una aserción de prueba.** Cada frase de `data/citacoes.json` tiene su fuente, el `sha256` del archivo
    y el **ancla literal en el idioma original**, una vez, no una por traducción. Para las 14 citas cuyo archivo de fuente está
    incluido, la prueba falla si el ancla no está en el archivo o si el hash difiere. La redacción publicada y su traducción
    quedan junto al ancla y el código no las compara.
@@ -136,6 +136,7 @@ De las 246 filas del manifest con captura registrada, 24 están fechadas despué
 | El sello se recalcula: un `chain_hash` sobre 55 archivos | Que exista una captura de Internet Archive en la fecha que registra el manifest, o que sea la más próxima: ambas están registradas, y este repositorio ni consulta el archivo ni repite la selección |
 | El manifest tiene los campos de su contrato, ninguna fila queda pendiente, y las 64 filas sin captura y sin registro de custodia están marcadas con `orfa` | Que el dosier sea exhaustivo, o que todo pasaje citado del reportaje esté en `data/citacoes.json`: la comprobación de completitud se ejecuta fuera de este repositorio, contra el texto del reportaje, y no se repite aquí (última pasada registrada en `REPRODUCIBILITY.md`: 61 de 61 pasajes clasificados) |
 | | Que la lectura que el reportaje hace de un documento sea correcta: la custodia certifica el archivo, no la interpretación. El ancla hace comprobable la cita; no juzga la conclusión que se extrae de ella |
+| | Que el texto dentro de los archivos sellados sea tan exacto como esta tabla: `tests/test_citacoes.py`, `code/verificar.py` y el campo `principio` de `data/citacoes.json` dicen más de lo que el código prueba. Vale lo que dice esta tabla |
 
 **Congelado.** Las páginas web son fotografías y no pueden capturarse de nuevo. La página del centro de ayuda de Instagram es un
 caso que el dosier destaca: `REPRODUCIBILITY.md` registra que cambió entre las capturas del 2026-05-05 y del 2026-05-13. El

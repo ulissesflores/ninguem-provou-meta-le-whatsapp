@@ -40,7 +40,7 @@ language of the source.
 
 ## What this contributes
 
-1. **Each recorded anchor is a test assertion.** Every phrase in `data/citacoes.json` has its source, the `sha256` of the file
+1. **For 14 of the 25 quotations, the anchor is a test assertion.** Every phrase in `data/citacoes.json` has its source, the `sha256` of the file
    and the **verbatim anchor in the original language**, once, not once per translation. For the 14 quotations whose source
    file is embedded, the test fails if the anchor is not in the file or the hash differs. The published wording and its
    translation sit beside the anchor and are not compared by code.
@@ -136,6 +136,7 @@ rows with a recorded capture, 24 are dated after the collection day, 2026-08-25.
 | The seal recomputes: one `chain_hash` over 55 files | That an Internet Archive capture exists on the date the manifest records, or that it is the nearest one: both are recorded, and this repository neither queries the archive nor re-runs the selection |
 | The manifest has the fields of its contract, no row is left pending, and the 64 rows with neither a capture nor a custody record are flagged `orfa` | That the dossier is exhaustive, or that every quoted passage of the report is in `data/citacoes.json`: the completeness gate runs outside this repository, against the text of the report, and is not re-run here (last pass recorded in `REPRODUCIBILITY.md`: 61 of 61 passages classified) |
 | | That the reading the report makes of a document is correct: custody certifies the file, not the interpretation. The anchor makes the quotation checkable; it does not judge the conclusion drawn from it |
+| | That the wording inside sealed files is as exact as this table: `tests/test_citacoes.py`, `code/verificar.py` and the `principio` field of `data/citacoes.json` say more than the code tests. This table is the correct statement |
 
 **Frozen.** Web pages are snapshots and cannot be captured again. The Instagram help-centre page is a case the dossier
 singles out: `REPRODUCIBILITY.md` records that it changed between the captures of 2026-05-05 and 2026-05-13. The inventory holds

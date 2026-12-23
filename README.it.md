@@ -40,7 +40,7 @@ ancore restano nella lingua della fonte.
 
 ## Cosa apporta questo repository
 
-1. **Ogni ancora registrata è un'asserzione di test.** Ogni frase di `data/citacoes.json` ha la sua fonte, lo `sha256` del file
+1. **Per 14 delle 25 citazioni, l'ancora è un'asserzione di test.** Ogni frase di `data/citacoes.json` ha la sua fonte, lo `sha256` del file
    e l'**ancora letterale nella lingua originale**, una volta, non una per traduzione. Per le 14 citazioni il cui file di fonte
    è incluso, il test fallisce se l'ancora non è nel file o se l'hash differisce. La formulazione pubblicata e la sua
    traduzione stanno accanto all'ancora e il codice non le confronta.
@@ -136,6 +136,7 @@ righe del manifest con cattura registrata, 24 sono datate dopo il giorno della r
 | Il sigillo si ricalcola: un `chain_hash` su 55 file | Che esista una cattura di Internet Archive nella data che il manifest registra, o che sia la più vicina: entrambe sono registrate, e questo repository né interroga l'archivio né rifà la selezione |
 | Il manifest ha i campi del suo contratto, nessuna riga resta in sospeso, e le 64 righe senza cattura e senza record di custodia sono segnate con `orfa` | Che il dossier sia esaustivo, o che ogni passo citato dell'inchiesta sia in `data/citacoes.json`: il controllo di completezza gira fuori da questo repository, contro il testo dell'inchiesta, e non viene rifatto qui (ultimo passaggio registrato in `REPRODUCIBILITY.md`: 61 passi su 61 classificati) |
 | | Che la lettura che l'inchiesta fa di un documento sia corretta: la custodia certifica il file, non l'interpretazione. L'ancora rende verificabile la citazione; non giudica la conclusione che se ne trae |
+| | Che il testo dentro i file sigillati sia esatto quanto questa tabella: `tests/test_citacoes.py`, `code/verificar.py` e il campo `principio` di `data/citacoes.json` dicono più di quanto il codice verifichi. Vale ciò che dice questa tabella |
 
 **Congelato.** Le pagine web sono fotografie e non si possono catturare di nuovo. La pagina del centro assistenza di Instagram
 è un caso che il dossier mette in evidenza: `REPRODUCIBILITY.md` registra che è cambiata tra le catture del 2026-05-05 e del

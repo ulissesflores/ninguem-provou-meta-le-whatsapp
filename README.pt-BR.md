@@ -40,7 +40,7 @@ no idioma da fonte.
 
 ## O que este repositório contribui
 
-1. **Cada âncora registrada é uma asserção de teste.** Toda frase de `data/citacoes.json` tem a fonte, o `sha256` do arquivo e a
+1. **Em 14 das 25 citações, a âncora é uma asserção de teste.** Toda frase de `data/citacoes.json` tem a fonte, o `sha256` do arquivo e a
    **âncora verbatim no idioma original**, uma vez, não uma por tradução. Para as 14 citações cujo arquivo de fonte está
    embarcado, o teste falha se a âncora não estiver no arquivo ou se o hash divergir. A redação publicada e a tradução ficam
    ao lado da âncora e não são comparadas pelo código.
@@ -136,6 +136,7 @@ manifest com captura registrada, 24 são datadas depois do dia da coleta, 2026-0
 | O selo recomputa: um `chain_hash` sobre 55 arquivos | Que exista uma captura do Internet Archive na data que o manifest registra, ou que ela seja a mais próxima: ambas estão registradas, e este repositório nem consulta o arquivo nem refaz a seleção |
 | O manifest tem os campos do seu contrato, nenhuma linha fica pendente, e as 64 linhas sem captura e sem registro de custódia estão marcadas com `orfa` | Que o dossiê seja exaustivo, ou que todo trecho citado da reportagem esteja em `data/citacoes.json`: o gate de completude roda fora deste repositório, contra o texto da reportagem, e não é refeito aqui (última passagem registrada em `REPRODUCIBILITY.md`: 61 de 61 trechos classificados) |
 | | Que a leitura que a reportagem faz de um documento esteja correta: a custódia certifica o arquivo, não a interpretação. A âncora torna a citação conferível; ela não julga a conclusão tirada dela |
+| | Que o texto dentro dos arquivos selados seja tão exato quanto esta tabela: `tests/test_citacoes.py`, `code/verificar.py` e o campo `principio` de `data/citacoes.json` dizem mais do que o código testa. Vale o que está nesta tabela |
 
 **Congelado.** Páginas web são fotografias e não podem ser capturadas de novo. A página da central de ajuda do Instagram é um
 caso que o dossiê destaca: o `REPRODUCIBILITY.md` registra que ela mudou entre as capturas de 2026-05-05 e 2026-05-13. O
