@@ -23,9 +23,11 @@ A captura de uma página web é uma fotografia. Ela **não** pode ser refeita:
 
 - A central de ajuda do Instagram mudou entre 05/05/2026 e 13/05/2026 — a mudança é o objeto da
   reportagem. Quem rodar isto hoje vê a página de hoje.
-- As revisões 3 a 8 do *WhatsApp Encryption Overview* saíram do ar e **não estão no Internet
-  Archive**. A única fonte primária da revisão de 22/10/2020 é a petição juntada aos autos do
-  processo indiano, reproduzida em `docs/fontes-oficiais/sinais-custosos/`.
+- Até 2026-12-23 este arquivo dizia que as edições 3 a 8 do manual técnico (*WhatsApp Encryption
+  Overview*) não estavam no Internet Archive. Estava errado: há cópia arquivada das edições 3, 7, 8
+  e 10, com endereço e `sha256` em `docs/community/CORRECTIONS.pt-BR.md`; não li as edições 4, 5
+  e 6. A edição de 22/10/2020 também está na petição juntada aos autos do processo indiano,
+  reproduzida em `docs/fontes-oficiais/sinais-custosos/`.
 - Posts de rede social podem ser apagados pelo autor a qualquer momento.
 
 Para essas, a prova é o `sha256` do arquivo capturado mais, quando existe, a captura no Internet

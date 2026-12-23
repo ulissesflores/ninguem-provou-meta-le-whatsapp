@@ -29,12 +29,14 @@
 
 <div dir="rtl">
 
-התחקיר: [לא, אף אחד לא הוכיח ש-Meta קוראת לכם את ה-WhatsApp. מה שמצאתי גרוע יותר](https://ulissesflores.com/he/artigos/ninguem-provou-meta-le-whatsapp)
-(המהדורה העברית, 2026-08-26) · גם ב-[English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
+התחקיר: [לא מצאתי הוכחה ש-Meta קוראת את ההודעות שלכם ב-WhatsApp. מה שמצאתי נראה לי גרוע יותר](https://ulissesflores.com/he/artigos/ninguem-provou-meta-le-whatsapp)
+(המהדורה העברית, 2026-08-26, נכתבה מחדש ב-2026-12-23) · גם ב-[English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Español](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Italiano](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp). התיק אינו חוזר על הטיעון של התחקיר: הוא מאפשר לכל אחד
 לבדוק את הציטוטים שלו. שפת הייחוס של הנתונים: פורטוגזית (ברזיל); העוגנים נשמרים בשפת המקור.
+
+**תיקונים.** מה היה שגוי בתחקיר, והמסמך הטכני בארכיון עד מהדורה 10: [CORRECTIONS.he.md](docs/community/CORRECTIONS.he.md). הציטוטים ב-`data/citacoes.json` הם אלה של הטקסט מ-2026-09-02; הטקסט מ-2026-12-23 קצר יותר ומקשר למקורות שלו.
 
 </div>
 
@@ -183,7 +185,7 @@ python code/make_provenance.py --verify
 ```text
 data/          citacoes.json · manifest.jsonl · custodia.jsonl · sources.jsonl
 code/          ancoras.py (normalization) · verificar.py (two tiers) · make_provenance.py
-docs/          fontes-oficiais/ (43 embedded files) · metodo.md · adr/ · community/ (translated guides)
+docs/          fontes-oficiais/ (43 embedded files) · metodo.md · adr/ · community/ (translated guides and corrections)
 tests/         citacoes · custodia · manifest · determinismo
 tests_readme/  README numbers and the five-language parity
 assets/        brand/ (banner, cards, chart; drawn by code) · demo/ (terminal recording)

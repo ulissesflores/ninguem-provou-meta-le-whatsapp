@@ -24,13 +24,15 @@
 > declarado; para **7** de esas 11 el manifest registra una captura en Internet Archive, para **4** no registra ninguna. **4**
 > citas diferían de su fuente en la primera redacción publicada; cada diferencia está declarada en `data/citacoes.json`.
 
-Reportaje: [No, nadie probó que Meta lee tu WhatsApp. Lo que encontré es peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp)
-(edición en español, 2026-08-26) · también en [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
+Reportaje: [No encontré pruebas de que Meta lea tu WhatsApp. Lo que encontré me parece peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp)
+(edición en español, 2026-08-26, reescrita el 2026-12-23) · también en [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Italiano](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp) ·
 [עברית](https://ulissesflores.com/he/artigos/ninguem-provou-meta-le-whatsapp). El dosier no repite el argumento del
 reportaje: permite que cualquiera compruebe sus citas. Idioma de referencia de los datos: portugués (Brasil); las anclas se
 conservan en el idioma de la fuente.
+
+**Correcciones.** Lo que estaba mal en el reportaje, y el manual técnico archivado hasta la edición 10: [CORRECTIONS.es.md](docs/community/CORRECTIONS.es.md). Las citas de `data/citacoes.json` son las del texto del 2026-09-02; el texto del 2026-12-23 es más corto y enlaza sus propias fuentes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
@@ -159,7 +161,7 @@ fuera del sello (las grabaciones lo imprimen).
 ```text
 data/          citacoes.json · manifest.jsonl · custodia.jsonl · sources.jsonl
 code/          ancoras.py (normalización) · verificar.py (dos niveles) · make_provenance.py
-docs/          fontes-oficiais/ (43 archivos incluidos) · metodo.md · adr/ · community/ (guías traducidas)
+docs/          fontes-oficiais/ (43 archivos incluidos) · metodo.md · adr/ · community/ (guías y correcciones traducidas)
 tests/         citacoes · custodia · manifest · determinismo
 tests_readme/  números del README y paridad de los cinco idiomas
 assets/        brand/ (banner, tarjetas, gráfico; dibujados por código) · demo/ (grabación de terminal)
