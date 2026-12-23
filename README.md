@@ -25,13 +25,15 @@
 > **4** quotations differed from their source in the first published wording; each difference is declared in
 > `data/citacoes.json`.
 
-Report: [No, nobody proved that Meta reads your WhatsApp. What I found is worse](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp)
-(English edition, 2026-08-26) · also in [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
+Report: [I found no proof that Meta reads your WhatsApp. What I found seems worse to me](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp)
+(English edition, 2026-08-26, rewritten 2026-12-23) · also in [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Español](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Italiano](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp) ·
 [עברית](https://ulissesflores.com/he/artigos/ninguem-provou-meta-le-whatsapp). The dossier does not repeat the argument of
 the report: it lets anyone check its quotations. Reference language of the data: Portuguese (Brazil); anchors are kept in the
 language of the source.
+
+**Corrections.** What was wrong in the report, and the archived whitepaper up to edition 10: [CORRECTIONS.md](CORRECTIONS.md). The quotations in `data/citacoes.json` are those of the text of 2026-09-02; the text of 2026-12-23 is shorter and links its own sources.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
@@ -160,7 +162,7 @@ recordings print it).
 ```text
 data/          citacoes.json · manifest.jsonl · custodia.jsonl · sources.jsonl
 code/          ancoras.py (normalization) · verificar.py (two tiers) · make_provenance.py
-docs/          fontes-oficiais/ (43 embedded files) · metodo.md · adr/ · community/ (translated guides)
+docs/          fontes-oficiais/ (43 embedded files) · metodo.md · adr/ · community/ (translated guides and corrections)
 tests/         citacoes · custodia · manifest · determinismo
 tests_readme/  README numbers and the five-language parity
 assets/        brand/ (banner, cards, chart; drawn by code) · demo/ (terminal recording)

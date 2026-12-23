@@ -25,13 +25,15 @@
 > **4** citazioni differivano dalla fonte nella prima formulazione pubblicata; ogni differenza è dichiarata in
 > `data/citacoes.json`.
 
-Inchiesta: [No, nessuno ha provato che Meta legge il tuo WhatsApp. Quello che ho trovato è peggio](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp)
-(edizione italiana, 2026-08-26) · anche in [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
+Inchiesta: [Non ho trovato prove che Meta legga il tuo WhatsApp. Quello che ho trovato mi sembra peggio](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp)
+(edizione italiana, 2026-08-26, riscritta il 2026-12-23) · anche in [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
 [Español](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp) ·
 [עברית](https://ulissesflores.com/he/artigos/ninguem-provou-meta-le-whatsapp). Il dossier non ripete l'argomentazione
 dell'inchiesta: permette a chiunque di verificarne le citazioni. Lingua di riferimento dei dati: portoghese (Brasile); le
 ancore restano nella lingua della fonte.
+
+**Correzioni.** Ciò che era sbagliato nell'inchiesta, e il documento tecnico archiviato fino all'edizione 10: [CORRECTIONS.it.md](docs/community/CORRECTIONS.it.md). Le citazioni di `data/citacoes.json` sono quelle del testo del 2026-09-02; il testo del 2026-12-23 è più breve e rimanda alle proprie fonti con link.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
@@ -160,7 +162,7 @@ registrazioni lo stampano).
 ```text
 data/          citacoes.json · manifest.jsonl · custodia.jsonl · sources.jsonl
 code/          ancoras.py (normalizzazione) · verificar.py (due livelli) · make_provenance.py
-docs/          fontes-oficiais/ (43 file inclusi) · metodo.md · adr/ · community/ (guide tradotte)
+docs/          fontes-oficiais/ (43 file inclusi) · metodo.md · adr/ · community/ (guide e correzioni tradotte)
 tests/         citacoes · custodia · manifest · determinismo
 tests_readme/  numeri del README e parità delle cinque lingue
 assets/        brand/ (banner, schede, grafico; disegnati da codice) · demo/ (registrazione del terminale)

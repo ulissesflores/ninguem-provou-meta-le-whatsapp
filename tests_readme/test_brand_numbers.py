@@ -89,7 +89,9 @@ def _alvo_canonico(alvo: str) -> str:
     guides have one translation per language, at ``docs/community/<name>.<lang>.md``.
     """
     alvo = re.sub(r"(ulissesflores\.com)/(?:en|es|it|he)/", r"\1/", alvo)
-    return re.sub(r"docs/community/(CONTRIBUTING|CODE_OF_CONDUCT)\.[\w-]+\.md", r"\1.md", alvo)
+    return re.sub(
+        r"docs/community/(CONTRIBUTING|CODE_OF_CONDUCT|CORRECTIONS)\.[\w-]+\.md", r"\1.md", alvo
+    )
 
 
 def _perfil(texto: str) -> tuple[Counter, Counter, Counter]:
