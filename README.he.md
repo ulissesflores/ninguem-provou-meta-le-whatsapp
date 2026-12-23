@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-he-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: תיק שאפשר לבדוק, ציטוט אחר ציטוט. 25 ציטוטים, לכל אחד sha256 של המקור; 14 מאותרים בידי הקוד בטקסט המצורף בכל הרצה, 11 בגיבוב בלבד." src="assets/brand/banner-he-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: ‎25 ציטוטים, לכל אחד sha256 של המקור: ‎14 מאותרים בידי הקוד בטקסט המצורף בכל הרצה, ‎11 בגיבוב בלבד." src="assets/brand/banner-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">
@@ -22,9 +22,8 @@
 </div>
 
 > [!IMPORTANT]
-> **ממצא.** התיק רושם **25** ציטוטים מילוליים. ב-**14** מהם הקוד מוצא את העוגן מילה במילה בקובץ מקור המצורף למאגר הזה (אחרי נרמול
-> מוצהר אחד של מרכאות, מקפים ורווחים), ומחשב מחדש את ה-sha256 של כל **43** הקבצים המצורפים מול רשימה של **549**. **11** האחרים
-> נשענים על ה-sha256 המוצהר בלבד; ל-**7** מתוך ה-11 המניפסט רושם לכידה ב-Internet Archive, ול-**4** הוא אינו רושם אף אחת. **4**
+> **ממצא.** התיק רושם **25** ציטוטים מילוליים. ב-**14** מהם הקוד מוצא את העוגן מילה במילה בקובץ מקור המצורף למאגר הזה, אחרי
+> נרמול מוצהר אחד של מרכאות, מקפים ורווחים. 11 האחרים נשענים על ה-sha256 המוצהר בלבד, ולכן הטקסט שלהם אינו נבדק כאן. **4**
 > ציטוטים סטו מהמקור בנוסח שפורסם בראשונה; כל הבדל מוצהר ב-`data/citacoes.json`.
 
 <div dir="rtl">
@@ -42,7 +41,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-he-dark.svg">
-  <img alt="14/25 ציטוטים שהקוד מוצא את העוגן שלהם במקור מצורף; 43/549 קבצים מצורפים שערכי הגיבוב שלהם מחושבים מחדש בכל הרצה; 246/361 שורות במניפסט רושמות לכידה ב-Internet Archive; 4 ציטוטים שהנוסח שפורסם בראשונה שלהם סטה מהמקור" src="assets/brand/cards-he-light.svg" width="100%">
+  <img alt="‎14/‎25 ציטוטים שהקוד מאתר את העוגן שלהם במקור מצורף; ‎43/‎549 קבצים מצורפים שערכי הגיבוב שלהם מחושבים מחדש בכל הרצה, מתוך ‎549 שנרשמו; ‎246/‎361 שורות במניפסט רושמות לכידה ב-Internet Archive; ב-‎99 אין לכידה; ‎4 ציטוטים שהנוסח שפורסם בראשונה שלהם סטה מהמקור" src="assets/brand/cards-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">
@@ -124,7 +123,7 @@ OK — dossie verificado e selado.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-he-dark.svg">
-  <img alt="מה התיק שומר ומה הקוד בודק מחדש: 549 קבצים שנרשמו עם sha256, 361 שורות במניפסט, 246 שורות במניפסט עם לכידה רשומה, 43 קבצים מצורפים שערכי הגיבוב שלהם מחושבים מחדש, 14 ציטוטים שהקוד מוצא את העוגן שלהם, 11 ציטוטים בגיבוב sha256 בלבד" src="assets/brand/chart-he-light.svg" width="100%">
+  <img alt="מה התיק שומר ומה הקוד בודק מחדש (ספירות, יחידות שונות): קבצים שנרשמו עם sha256 ‎549; שורות במניפסט (מקורות) ‎361; שורות במניפסט עם לכידה רשומה ‎246; קבצים מצורפים, גיבוב מחושב מחדש ‎43; ציטוטים שהקוד מאתר את העוגן שלהם ‎14; ציטוטים בגיבוב sha256 בלבד ‎11" src="assets/brand/chart-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">
@@ -215,6 +214,8 @@ output/        provenance.json · hash-chain.md
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[דף הפרויקט](https://ulissesflores.com/he/repositorios/ninguem-provou-meta-le-whatsapp)
 
 <div dir="rtl">
 

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: um dossiê que se confere, citação por citação. 25 citações, cada uma com o sha256 da fonte; 14 localizadas pelo código no texto embarcado a cada execução, 11 só por hash." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 citações, cada uma com o sha256 da fonte: 14 localizadas pelo código no texto embarcado a cada execução, 11 só por hash." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **O dossiê de verificação de uma reportagem sobre criptografia de ponta a ponta no WhatsApp e no Instagram: cada citação literal que ele registra traz a fonte, o sha256 do arquivo e uma âncora verbatim, e o código reconfere o que o repositório consegue reconferir.**
@@ -18,11 +18,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** O dossiê registra **25** citações literais. Para **14** delas o código encontra a âncora verbatim em um arquivo
-> de fonte embarcado neste repositório (depois de uma normalização declarada de aspas, travessões e espaços) e recalcula o
-> sha256 dos **43** arquivos embarcados contra um inventário de **549**. As outras **11** ficam só pelo sha256 declarado; para
-> **7** dessas 11 o manifest registra uma captura no Internet Archive, para **4** não registra nenhuma. **4** citações
-> diferiam da fonte na primeira redação publicada; cada diferença está declarada em `data/citacoes.json`.
+> **Achado.** O dossiê registra **25** citações literais. Para **14** delas o código encontra a âncora verbatim em um arquivo de
+> fonte embarcado neste repositório, depois de uma normalização declarada de aspas, travessões e espaços. As outras 11 se apoiam
+> só no sha256 declarado, então o texto delas não é conferido aqui. **4** citações diferiam da fonte na primeira redação
+> publicada; cada diferença está declarada em `data/citacoes.json`.
 
 Reportagem: [Não achei prova de que a Meta lê o seu WhatsApp. O que achei me parece pior](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp)
 (edição em português, 2026-08-26, reescrita em 2026-12-23) · também em [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -36,7 +35,7 @@ no idioma da fonte.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="14/25 citações cuja âncora o código encontra em uma fonte embarcada; 43/549 arquivos embarcados e re-hasheados a cada execução; 246/361 linhas do manifest registram uma captura no Internet Archive; 4 citações cuja redação publicada pela primeira vez diferia da fonte" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="14/25 citações cuja âncora o código encontra em uma fonte embarcada; 43/549 arquivos embarcados e re-hasheados a cada execução, dos 549 inventariados; 246/361 linhas do manifest registram uma captura no Internet Archive; 99 não registram; 4 citações cuja redação publicada pela primeira vez diferia da fonte" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 ## O que este repositório contribui
@@ -106,7 +105,7 @@ citações) e cada uma diz qual.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-pt-BR-dark.svg">
-  <img alt="O que o dossiê guarda e o que o código reconfere: 549 arquivos inventariados com sha256, 361 linhas do manifest, 246 linhas do manifest com captura registrada, 43 arquivos embarcados e re-hasheados, 14 citações cuja âncora o código encontra, 11 citações só por sha256" src="assets/brand/chart-pt-BR-light.svg" width="100%">
+  <img alt="O que o dossiê guarda e o que o código reconfere (contagens, unidades diferentes): Arquivos inventariados com sha256 549; Linhas do manifest (fontes) 361; Linhas do manifest com captura registrada 246; Arquivos embarcados e re-hasheados 43; Citações cuja âncora o código encontra 14; Citações só por sha256 11" src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
 | Tier | Citações | O que o repositório confere |
@@ -187,6 +186,8 @@ marca do laboratório: leia o [`NOTICE`](NOTICE). O arquivo de citação e os me
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/ninguem-provou-meta-le-whatsapp)
 
 ## Como citar
 

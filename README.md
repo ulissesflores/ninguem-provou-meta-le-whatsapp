@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: a dossier you can check, quote by quote. 25 quotations, each with the sha256 of its source; 14 located by the code in the embedded text on every run, 11 by hash alone." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 quotations, each with the sha256 of its source: 14 located by the code in the embedded text on every run, 11 by hash alone." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **The verification dossier of a report on end-to-end encryption in WhatsApp and Instagram: each literal quotation it records carries its source, the sha256 of the file and a verbatim anchor, and the code re-checks what the repository can re-check.**
@@ -18,12 +18,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The dossier records **25** literal quotations. For **14** of them the code finds the anchor verbatim in a
-> source file embedded in this repository (after one declared normalization of quotation marks, dashes and spaces), and it
-> recomputes the sha256 of all **43** embedded files against an inventory of **549**. The other **11** are held by their
-> declared sha256 alone; for **7** of those 11 the manifest records an Internet Archive capture, for **4** it records none.
-> **4** quotations differed from their source in the first published wording; each difference is declared in
-> `data/citacoes.json`.
+> **Finding.** The dossier records **25** literal quotations. For **14** of them the code finds the anchor verbatim in a source
+> file embedded in this repository, after one declared normalization of quotation marks, dashes and spaces. The other 11 rest on
+> their declared sha256 alone, so their text is not checked here. **4** quotations differed from their source in the first
+> published wording; each difference is declared in `data/citacoes.json`.
 
 Report: [I found no proof that Meta reads your WhatsApp. What I found seems worse to me](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp)
 (English edition, 2026-08-26, rewritten 2026-12-23) · also in [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -37,7 +35,7 @@ language of the source.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="14/25 quotations whose anchor the code finds in an embedded source; 43/549 files embedded and re-hashed on every run; 246/361 manifest rows record an Internet Archive capture; 4 quotations whose first published wording differed from the source" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="14/25 quotations whose anchor the code finds in an embedded source; 43/549 files embedded and re-hashed on every run, of 549 inventoried; 246/361 manifest rows record an Internet Archive capture; 99 record none; 4 quotations whose first published wording differed from the source" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## What this contributes
@@ -107,7 +105,7 @@ each one says which.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="What the dossier holds and what the code re-checks: 549 files inventoried with a sha256, 361 manifest rows, 246 manifest rows with a capture recorded, 43 files embedded and re-hashed, 14 quotations whose anchor the code finds, 11 quotations held by sha256 only" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="What the dossier holds and what the code re-checks (counts, different units): Files inventoried with a sha256 549; Manifest rows (sources) 361; Manifest rows with a capture recorded 246; Files embedded and re-hashed 43; Quotations whose anchor the code finds 14; Quotations held by sha256 only 11" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 | Tier | Quotations | What the repository checks |
@@ -188,6 +186,8 @@ the laboratory mark: read the [`NOTICE`](NOTICE). The citation file and the depo
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/ninguem-provou-meta-le-whatsapp)
 
 ## Citation
 

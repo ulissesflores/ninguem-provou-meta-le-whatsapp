@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: un dossier che si verifica, citazione per citazione. 25 citazioni, ciascuna con lo sha256 della fonte; 14 individuate dal codice nel testo incluso a ogni esecuzione, 11 solo per hash." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 citazioni, ciascuna con lo sha256 della fonte: 14 individuate dal codice nel testo incluso a ogni esecuzione, 11 solo per hash." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **Il dossier di verifica di un'inchiesta sulla crittografia end-to-end in WhatsApp e Instagram: ogni citazione letterale che registra reca la fonte, lo sha256 del file e un'ancora letterale, e il codice ricontrolla ciò che il repository può ricontrollare.**
@@ -18,12 +18,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il dossier registra **25** citazioni letterali. Per **14** di esse il codice trova l'ancora alla lettera in un
-> file di fonte incluso in questo repository (dopo una normalizzazione dichiarata di virgolette, trattini e spazi) e ricalcola
-> lo sha256 dei **43** file inclusi rispetto a un inventario di **549**. Le altre **11** restano solo per lo sha256
-> dichiarato; per **7** di queste 11 il manifest registra una cattura su Internet Archive, per **4** non ne registra nessuna.
-> **4** citazioni differivano dalla fonte nella prima formulazione pubblicata; ogni differenza è dichiarata in
-> `data/citacoes.json`.
+> **Risultato.** Il dossier registra **25** citazioni letterali. Per **14** di esse il codice trova l'ancora alla lettera in un file
+> di fonte incluso in questo repository, dopo una normalizzazione dichiarata di virgolette, trattini e spazi. Le altre 11 si
+> reggono solo sullo sha256 dichiarato, quindi il loro testo non è verificato qui. **4** citazioni differivano dalla fonte nella
+> prima formulazione pubblicata; ogni differenza è dichiarata in `data/citacoes.json`.
 
 Inchiesta: [Non ho trovato prove che Meta legga il tuo WhatsApp. Quello che ho trovato mi sembra peggio](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp)
 (edizione italiana, 2026-08-26, riscritta il 2026-12-23) · anche in [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -37,7 +35,7 @@ ancore restano nella lingua della fonte.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="14/25 citazioni la cui ancora il codice trova in una fonte inclusa; 43/549 file inclusi, con hash ricalcolato a ogni esecuzione; 246/361 righe del manifest registrano una cattura su Internet Archive; 4 citazioni la cui prima formulazione pubblicata differiva dalla fonte" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="14/25 citazioni la cui ancora il codice trova in una fonte inclusa; 43/549 file inclusi, con hash ricalcolato a ogni esecuzione, su 549 inventariati; 246/361 righe del manifest registrano una cattura su Internet Archive; 99 non ne registrano; 4 citazioni la cui prima formulazione pubblicata differiva dalla fonte" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## Cosa apporta questo repository
@@ -107,7 +105,7 @@ citazioni) e ciascuna dice quale.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
-  <img alt="Cosa conserva il dossier e cosa il codice ricontrolla: 549 file inventariati con sha256, 361 righe del manifest, 246 righe del manifest con cattura registrata, 43 file inclusi con hash ricalcolato, 14 citazioni la cui ancora il codice trova, 11 citazioni solo per sha256" src="assets/brand/chart-it-light.svg" width="100%">
+  <img alt="Cosa conserva il dossier e cosa il codice ricontrolla (conteggi, unità diverse): File inventariati con sha256 549; Righe del manifest (fonti) 361; Righe del manifest con cattura registrata 246; File inclusi, hash ricalcolato 43; Citazioni la cui ancora il codice trova 14; Citazioni solo per sha256 11" src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
 | Livello | Citazioni | Cosa controlla il repository |
@@ -188,6 +186,8 @@ marchio del laboratorio: leggi il [`NOTICE`](NOTICE). Il file di citazione e i m
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/ninguem-provou-meta-le-whatsapp)
 
 ## Come citare
 

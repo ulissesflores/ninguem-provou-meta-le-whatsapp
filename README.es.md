@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: un dosier que se verifica, cita por cita. 25 citas, cada una con el sha256 de su fuente; 14 localizadas por el código en el texto incluido en cada ejecución, 11 solo por hash." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 citas, cada una con el sha256 de su fuente: 14 localizadas por el código en el texto incluido en cada ejecución, 11 solo por hash." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **El dosier de verificación de un reportaje sobre el cifrado de extremo a extremo en WhatsApp e Instagram: cada cita literal que registra lleva su fuente, el sha256 del archivo y un ancla literal, y el código vuelve a comprobar lo que el repositorio puede comprobar.**
@@ -19,10 +19,9 @@
 
 > [!IMPORTANT]
 > **Hallazgo.** El dosier registra **25** citas literales. Para **14** de ellas el código encuentra el ancla literalmente en un
-> archivo de fuente incluido en este repositorio (tras una normalización declarada de comillas, rayas y espacios) y recalcula el
-> sha256 de los **43** archivos incluidos contra un inventario de **549**. Las otras **11** quedan solo por su sha256
-> declarado; para **7** de esas 11 el manifest registra una captura en Internet Archive, para **4** no registra ninguna. **4**
-> citas diferían de su fuente en la primera redacción publicada; cada diferencia está declarada en `data/citacoes.json`.
+> archivo de fuente incluido en este repositorio, tras una normalización declarada de comillas, rayas y espacios. Las otras 11 se
+> apoyan solo en su sha256 declarado, así que su texto no se comprueba aquí. **4** citas diferían de su fuente en la primera
+> redacción publicada; cada diferencia está declarada en `data/citacoes.json`.
 
 Reportaje: [No encontré pruebas de que Meta lea tu WhatsApp. Lo que encontré me parece peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp)
 (edición en español, 2026-08-26, reescrita el 2026-12-23) · también en [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -36,7 +35,7 @@ conservan en el idioma de la fuente.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="14/25 citas cuya ancla el código encuentra en una fuente incluida; 43/549 archivos incluidos y re-hasheados en cada ejecución; 246/361 filas del manifest registran una captura en Internet Archive; 4 citas cuya redacción publicada por primera vez difería de la fuente" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="14/25 citas cuya ancla el código encuentra en una fuente incluida; 43/549 archivos incluidos y re-hasheados cada vez, de 549 inventariados; 246/361 filas del manifest registran una captura en Internet Archive; 99 no la registran; 4 citas cuya redacción publicada por primera vez difería de la fuente" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## Qué aporta este repositorio
@@ -106,7 +105,7 @@ Lo que el dosier guarda y lo que el código vuelve a comprobar en cada ejecució
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Lo que el dosier guarda y lo que el código recomprueba: 549 archivos inventariados con sha256, 361 filas del manifest, 246 filas del manifest con captura registrada, 43 archivos incluidos y re-hasheados, 14 citas cuya ancla el código encuentra, 11 citas solo por sha256" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Lo que el dosier guarda y lo que el código recomprueba (recuentos, unidades distintas): Archivos inventariados con sha256 549; Filas del manifest (fuentes) 361; Filas del manifest con captura registrada 246; Archivos incluidos y re-hasheados 43; Citas cuya ancla el código encuentra 14; Citas solo por sha256 11" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 | Nivel | Citas | Qué comprueba el repositorio |
@@ -187,6 +186,8 @@ marca del laboratorio: lea el [`NOTICE`](NOTICE). El archivo de citación y los 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Página del proyecto](https://ulissesflores.com/es/repositorios/ninguem-provou-meta-le-whatsapp)
 
 ## Cómo citar
 

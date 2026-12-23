@@ -396,6 +396,10 @@ class TestReadmes(unittest.TestCase):
             n, a, e = _perfil((RAIZ / nome).read_text(encoding="utf-8"))
             self.assertEqual(dict(n_en - n), {}, f"{nome}: numbers missing")
             self.assertEqual(dict(n - n_en), {}, f"{nome}: numbers added")
+            # The project page is the same page in another language.
+            for alvos in (a_en, a):
+                for alvo in [x for x in alvos if "/repositorios/" in x]:
+                    alvos["project page"] += alvos.pop(alvo)
             self.assertEqual(dict(a_en - a), {}, f"{nome}: link targets missing")
             self.assertEqual(dict(a - a_en), {}, f"{nome}: link targets added")
             self.assertEqual(dict(e_en), dict(e), f"{nome}: structure differs")
