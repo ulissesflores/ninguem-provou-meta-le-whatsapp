@@ -1,5 +1,5 @@
 {
-  "title": "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao",
+  "title": "Não achei prova de que a Meta lê o seu WhatsApp - dossiê de verificação",
   "version": "0.1.0",
   "access_right": "closed",
   "upload_type": "dataset",
@@ -10,6 +10,5 @@
     }
   ],
   "imprint_publisher": "Codex Hash Research Laboratory",
-  "license": "CC-BY-4.0",
-  "notes": "No DOI without the operator's explicit authorization."
+  "license": "CC-BY-4.0"
 }

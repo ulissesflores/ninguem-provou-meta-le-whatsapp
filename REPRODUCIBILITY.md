@@ -38,7 +38,7 @@ Archive — que é uma testemunha independente do autor deste repositório.
 | Tier | Quando | O que o CI verifica |
 |---|---|---|
 | `local` | o arquivo está em `docs/fontes-oficiais/` | recomputa o `sha256` **e** procura a âncora verbatim no texto |
-| `dossie` | o arquivo não pode ser redistribuído (página corporativa, imprensa, artigo acadêmico, post) | exige `sha256` declarado; a conferência de conteúdo é feita contra a captura no Internet Archive |
+| `dossie` | o arquivo não pode ser redistribuído (página corporativa, imprensa, artigo acadêmico, post) | exige `sha256` declarado; o conteúdo não é conferido neste repositório |
 
 Hoje: **14 no tier `local`, 11 no tier `dossie`**. `tests/test_citacoes.py` reprova se o tier
 `local` ficar vazio — um verificador que não verifica nada não pode imprimir "passou".

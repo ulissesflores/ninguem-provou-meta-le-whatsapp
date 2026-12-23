@@ -10,7 +10,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versiona
 - `data/manifest.jsonl` - juncao das 361 fontes do ledger de pesquisa com a custodia local e
   a captura no Internet Archive.
 - `data/custodia.jsonl` - sha256 dos 549 arquivos do dossie.
-- `docs/fontes-oficiais/` - 43 documentos de tribunal, regulador e manuais da propria empresa,
+- `docs/fontes-oficiais/` - 43 arquivos de tribunal, regulador e manuais da propria empresa,
   reproduzidos integralmente para conferencia.
 - Verificacao em dois tiers (`code/verificar.py`), selo `chain_hash` (`code/make_provenance.py`)
   e suite de testes.

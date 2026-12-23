@@ -7,7 +7,7 @@
    texto normalizado — nunca por memória de quem apurou.
 3. A **âncora** é gravada no idioma original da fonte. Se a reportagem traduziu, a tradução vai
    no campo `publicado` e a âncora continua sendo o original.
-4. `gerar-citacoes.py` confere a âncora contra o arquivo e **falha ruidosamente** se não achar.
+4. `gerar-citacoes.py` (fora deste repositório) confere a âncora contra o arquivo e **falha ruidosamente** se não achar.
 5. Se o arquivo não existe no dossiê, a citação não entra: ou se captura a fonte, ou se corrige
    o texto.
 
@@ -18,7 +18,7 @@ público citado no direito de resposta. As três foram capturadas em 02/09/2026 
 
 ## Como uma fonte entra integral
 
-Regra, não julgamento caso a caso (`selecionar-integrais.py`):
+Regra, não julgamento caso a caso (`selecionar-integrais.py`, fora deste repositório):
 
 **Entra integral** — autos e decisões de tribunal; atos normativos e documentos de reguladores;
 manuais técnicos publicados pela própria empresa objeto da reportagem.

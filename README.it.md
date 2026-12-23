@@ -132,7 +132,7 @@ righe del manifest con cattura registrata, 24 sono datate dopo il giorno della r
 | Affermato (e testato) | Non affermato |
 |---|---|
 | Ciascuna delle 14 ancore `local` è presente alla lettera, dopo l'unica normalizzazione dichiarata in `code/ancoras.py` (virgolette, trattini, spazi), nel file incluso il cui sha256 è uguale a quello dichiarato | Che le 11 citazioni `dossie` coincidano con le fonti: il codice controlla solo che sia dichiarato uno sha256 di 64 caratteri, e i file non sono inclusi |
-| Lo sha256 di ciascuno dei 43 file inclusi è uguale al valore di `data/custodia.jsonl`, e ogni file che una citazione cita è nell'inventario di 549 | Che una cattura mostri ciò che una pagina diceva quando fu letta: 24 delle righe del manifest con cattura sono datate dopo il giorno della raccolta |
+| Lo sha256 di ciascuno dei 43 file inclusi è uguale al valore di `data/custodia.jsonl`, e ogni file che una citazione cita è nell'inventario di 549 | Che una cattura mostri ciò che una pagina diceva quando fu letta: 24 delle righe del manifest con cattura sono datate dopo il giorno della raccolta. Né che la cattura abbia lo stesso contenuto del file |
 | Il sigillo si ricalcola: un `chain_hash` su 55 file | Che esista una cattura di Internet Archive nella data che il manifest registra, o che sia la più vicina: entrambe sono registrate, e questo repository né interroga l'archivio né rifà la selezione |
 | Il manifest ha i campi del suo contratto, nessuna riga resta in sospeso, e le 64 righe senza cattura e senza record di custodia sono segnate con `orfa` | Che il dossier sia esaustivo, o che ogni passo citato dell'inchiesta sia in `data/citacoes.json`: il controllo di completezza gira fuori da questo repository, contro il testo dell'inchiesta, e non viene rifatto qui (ultimo passaggio registrato in `REPRODUCIBILITY.md`: 61 passi su 61 classificati) |
 | | Che la lettura che l'inchiesta fa di un documento sia corretta: la custodia certifica il file, non l'interpretazione. L'ancora rende verificabile la citazione; non giudica la conclusione che se ne trae |
@@ -151,7 +151,7 @@ python code/make_provenance.py --verify
 ```
 
 Il sigillo si ricalcola su codice, test, dati e fonti incluse, e confronta il risultato con il file `output/provenance.json`
-registrato; la CI lo esegue prima che qualcosa rifaccia `output/`. Figure, lockfile, README e piattaforma restano fuori, perché il sigillo sopravviva al cambio di macchina. La grafica
+registrato; la CI lo esegue prima che qualcosa rifaccia `output/`. Figure, lockfile, `run_all.py`, README e piattaforma restano fuori, perché il sigillo sopravviva al cambio di macchina. La grafica
 in `assets/`, i test del README in `tests_readme/` e le registrazioni in `assets/demo/` restano anch'esse fuori dal sigillo (le
 registrazioni lo stampano).
 
@@ -194,7 +194,7 @@ marchio del laboratorio: leggi il [`NOTICE`](NOTICE). Il file di citazione e i m
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 [English](../../CORRECTIONS.md) · [Português (Brasil)](CORRECTIONS.pt-BR.md) · **Español** · [Italiano](CORRECTIONS.it.md) · [עברית](CORRECTIONS.he.md)
 
-Esta página enumera lo que estaba mal en el reportaje [No encontré pruebas de que Meta lea tu WhatsApp. Lo que encontré me parece peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp). La nota al final del reportaje es breve; las correcciones, una a una, están aquí. Los puntos describen el texto publicado antes del 2026-12-22. El 2026-12-23 el reportaje se reescribió y se acortó, y algunos pasajes citados aquí ya no figuran en él.
+Esta página enumera lo que estaba mal en el reportaje [No encontré pruebas de que Meta lea tu WhatsApp. Lo que encontré me parece peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp). La nota al final del reportaje es breve; las correcciones, una a una, están aquí. El 2026-12-23 el reportaje se reescribió y se acortó, y algunos pasajes citados aquí ya no figuran en él.
 
 ## Corregido el 2026-12-23
 
@@ -54,7 +54,7 @@ Los errores del 2026-12-22 fueron señalados por modelos de IA que releyeron el 
 | 31 | El estudio de Eurocrypt registra lo contrario de lo que dijo un fundador de WhatsApp en 2017 sobre la detección de un acceso oculto. | El estudio trata de otro cliente, otro año y otro objeto. Queda una tensión entre la declaración y los documentos, que no logro resolver. |
 | 32 | El Decreto 12.975/2026 excluye la mensajería privada de los deberes que crea. | La excluye de los deberes de los artículos 16-B a 16-J. |
 | 33 | La ANPD notificó a 22 plataformas, y el texto citaba como fuente sus oficios. | La ANPD abrió procesos para 22 servicios de plataformas. Lo que leí fue el borrador de oficio, no los oficios enviados. |
-| 34 | Al resumir la defensa de Meta en el caso Dawson, el texto omitía que eran ejemplos y que hablaba de ciertas empresas. | La defensa dice que el acceso relatado por el testigo es compatible con ver solo mensajes fuera de la protección de extremo a extremo, por ejemplo los denunciados por usuarios o intercambiados con ciertas empresas. |
+| 34 | En todos los idiomas menos el inglés, el resumen de la defensa de Meta en el caso Dawson omitía que eran ejemplos y que hablaba de ciertas empresas. | La defensa dice que el acceso relatado por el testigo es compatible con ver solo mensajes fuera de la protección de extremo a extremo, por ejemplo los denunciados por usuarios o intercambiados con ciertas empresas. |
 | 35 | WhatsApp Web publica un manifiesto de hashes. | Quien compara el código es la extensión Code Verify, con hashes publicados por Cloudflare. |
 | 36 | Ninguna observación disponible para el público alcanza la lista de dispositivos vinculados. | Ninguna observación automática y continua. El código de 60 dígitos, comparado a mano, cubre los dispositivos vinculados. |
 | 37 | Nadie compara los 60 dígitos. | No logré establecer cuántas personas los comparan. |
@@ -105,3 +105,4 @@ En el reportaje corregido el 2026-12-22, las citas de la definición y de las ex
 - No localicé el texto original de la nota de Meta del 2026-08-03.
 - No pude volver a ver el video entero.
 - `data/citacoes.json` forma parte del sello y no se modificó: todavía dice "texto ate 2023" ("texto hasta 2023") sobre la página de Instagram (C08) y llama "versao viva" ("versión vigente") a la edición 9 del manual.
+- En `data/citacoes.json`, C12a y C12b figuran como decisión de la Comisión Europea. El archivo citado es el comunicado de prensa.

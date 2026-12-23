@@ -33,9 +33,11 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 BRAND = RAIZ / "assets" / "brand"
@@ -58,6 +60,8 @@ def _load(name: str, path: Path):
 
 mb = _load("make_brand", BRAND / "make_brand.py")
 prov = _load("make_provenance", RAIZ / "code" / "make_provenance.py")
+sys.path.insert(0, str(RAIZ / "code"))
+verificar = _load("verificar", RAIZ / "code" / "verificar.py")
 
 NUM = re.compile(r"(?:(?<!\w)[−+-])?\d+(?:[.,]\d+)*")
 ALVO = re.compile(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)')
@@ -429,6 +433,34 @@ class TestReadmes(unittest.TestCase):
                 self.assertTrue(
                     (RAIZ / alvo).exists(), f"{nome} names {alvo}, which does not exist"
                 )
+
+
+class TestAConferenciaReprova(unittest.TestCase):
+    """The check of a ``local`` quotation fails when the anchor or the hash is wrong."""
+
+    def _falhas(self, **troca: str) -> list[str]:
+        """Run the check with one ``local`` quotation changed in memory."""
+        doc = json.loads((RAIZ / "data" / "citacoes.json").read_text(encoding="utf-8"))
+        alvo = next(c for c in doc["citacoes"] if verificar.embarcado(c["arquivo"]))
+        alvo.update(troca)
+        with mock.patch.object(verificar, "carregar_citacoes", return_value=doc):
+            return verificar.verificar_citacoes()["falhas"]
+
+    def test_sem_mudanca_nao_ha_falha(self) -> None:
+        """The control: the data as committed passes."""
+        self.assertEqual(self._falhas(), [])
+
+    def test_ancora_ausente_da_fonte_reprova(self) -> None:
+        """A sentence that is not in the source is reported."""
+        falhas = self._falhas(ancora="this sentence is not in the source")
+        self.assertEqual(len(falhas), 1)
+        self.assertIn("ancora nao encontrada", falhas[0])
+
+    def test_hash_diferente_reprova(self) -> None:
+        """A declared sha256 that is not the one of the file is reported."""
+        falhas = self._falhas(sha256="0" * 64)
+        self.assertEqual(len(falhas), 1)
+        self.assertIn("sha256 nao bate", falhas[0])
 
 
 if __name__ == "__main__":

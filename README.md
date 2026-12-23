@@ -132,7 +132,7 @@ rows with a recorded capture, 24 are dated after the collection day, 2026-08-25.
 | Claimed (and tested) | Not claimed |
 |---|---|
 | Each of the 14 `local` anchors is present verbatim, after the one normalization declared in `code/ancoras.py` (quotation marks, dashes, spaces), in the embedded file whose sha256 equals the declared one | That the 11 `dossie` quotations match their sources: the code checks only that a 64-character sha256 is declared, and the files are not embedded |
-| The sha256 of each of the 43 embedded files equals the value in `data/custodia.jsonl`, and every file a quotation cites is in the inventory of 549 | That a capture shows what a page said when it was read: 24 of the manifest rows with a capture are dated after the collection day |
+| The sha256 of each of the 43 embedded files equals the value in `data/custodia.jsonl`, and every file a quotation cites is in the inventory of 549 | That a capture shows what a page said when it was read: 24 of the manifest rows with a capture are dated after the collection day. Nor that a capture holds the same content as the file |
 | The seal recomputes: one `chain_hash` over 55 files | That an Internet Archive capture exists on the date the manifest records, or that it is the nearest one: both are recorded, and this repository neither queries the archive nor re-runs the selection |
 | The manifest has the fields of its contract, no row is left pending, and the 64 rows with neither a capture nor a custody record are flagged `orfa` | That the dossier is exhaustive, or that every quoted passage of the report is in `data/citacoes.json`: the completeness gate runs outside this repository, against the text of the report, and is not re-run here (last pass recorded in `REPRODUCIBILITY.md`: 61 of 61 passages classified) |
 | | That the reading the report makes of a document is correct: custody certifies the file, not the interpretation. The anchor makes the quotation checkable; it does not judge the conclusion drawn from it |
@@ -151,7 +151,7 @@ python code/make_provenance.py --verify
 ```
 
 The seal recomputes over the code, the tests, the data and the embedded sources, and compares the result with the committed
-`output/provenance.json`; the CI runs it before anything rebuilds `output/`. Figures, lockfile, README and platform stay outside it, so the seal survives a change of machine. The
+`output/provenance.json`; the CI runs it before anything rebuilds `output/`. Figures, lockfile, `run_all.py`, README and platform stay outside it, so the seal survives a change of machine. The
 art in `assets/`, the README tests in `tests_readme/` and the recordings in `assets/demo/` are outside the seal as well (the
 recordings print it).
 
@@ -194,7 +194,7 @@ the laboratory mark: read the [`NOTICE`](NOTICE). The citation file and the depo
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

@@ -1,6 +1,6 @@
 # Security policy
 
-This repository is a verification dossier whose quotations are test assertions against hashed official sources. It runs no service, holds no secrets and accepts no user data.
+This repository is a verification dossier of 25 quotations: 14 are tested against embedded source files, and 11 carry a declared sha256 only. It runs no service, holds no secrets and accepts no user data.
 
 ## What counts as a security issue here
 

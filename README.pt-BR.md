@@ -132,7 +132,7 @@ manifest com captura registrada, 24 são datadas depois do dia da coleta, 2026-0
 | Afirmado (e testado) | Não afirmado |
 |---|---|
 | Cada uma das 14 âncoras `local` está presente verbatim, depois da única normalização declarada em `code/ancoras.py` (aspas, travessões, espaços), no arquivo embarcado cujo sha256 é igual ao declarado | Que as 11 citações `dossie` coincidam com as fontes: o código só confere que há um sha256 declarado de 64 caracteres, e os arquivos não estão embarcados |
-| O sha256 de cada um dos 43 arquivos embarcados é igual ao valor de `data/custodia.jsonl`, e todo arquivo que uma citação cita está no inventário de 549 | Que uma captura mostre o que a página dizia quando foi lida: 24 das linhas do manifest com captura são datadas depois do dia da coleta |
+| O sha256 de cada um dos 43 arquivos embarcados é igual ao valor de `data/custodia.jsonl`, e todo arquivo que uma citação cita está no inventário de 549 | Que uma captura mostre o que a página dizia quando foi lida: 24 das linhas do manifest com captura são datadas depois do dia da coleta. Nem que a captura tenha o mesmo conteúdo do arquivo |
 | O selo recomputa: um `chain_hash` sobre 55 arquivos | Que exista uma captura do Internet Archive na data que o manifest registra, ou que ela seja a mais próxima: ambas estão registradas, e este repositório nem consulta o arquivo nem refaz a seleção |
 | O manifest tem os campos do seu contrato, nenhuma linha fica pendente, e as 64 linhas sem captura e sem registro de custódia estão marcadas com `orfa` | Que o dossiê seja exaustivo, ou que todo trecho citado da reportagem esteja em `data/citacoes.json`: o gate de completude roda fora deste repositório, contra o texto da reportagem, e não é refeito aqui (última passagem registrada em `REPRODUCIBILITY.md`: 61 de 61 trechos classificados) |
 | | Que a leitura que a reportagem faz de um documento esteja correta: a custódia certifica o arquivo, não a interpretação. A âncora torna a citação conferível; ela não julga a conclusão tirada dela |
@@ -151,7 +151,7 @@ python code/make_provenance.py --verify
 ```
 
 O selo recomputa sobre o código, os testes, os dados e as fontes embarcadas, e compara o resultado com o
-`output/provenance.json` commitado; o CI roda isso antes de qualquer coisa refazer `output/`. Figuras, lockfile, README e plataforma ficam de fora, para o selo sobreviver à troca de
+`output/provenance.json` commitado; o CI roda isso antes de qualquer coisa refazer `output/`. Figuras, lockfile, `run_all.py`, README e plataforma ficam de fora, para o selo sobreviver à troca de
 máquina. A arte em `assets/`, os testes do README em `tests_readme/` e as gravações em `assets/demo/` também ficam fora do selo
 (as gravações imprimem o selo).
 
@@ -194,7 +194,7 @@ marca do laboratório: leia o [`NOTICE`](NOTICE). O arquivo de citação e os me
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

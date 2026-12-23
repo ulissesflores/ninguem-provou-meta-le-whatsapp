@@ -23,6 +23,7 @@ pip install ruff interrogate   # only for the lint step of the gate
 ```bash
 python code/make_provenance.py --verify && \
 python run_all.py && \
+python -m unittest discover -s tests_readme && \
 ruff format --check . && ruff check . && \
 interrogate -f 100 code tests
 ```
