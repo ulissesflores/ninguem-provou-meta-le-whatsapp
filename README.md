@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: a dossier you can check, quote by quote. 25 quotations, each with the sha256 of its source; 14 located by the code in the embedded text on every run, 11 by hash alone." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 quotations, each with the sha256 of its source: 14 located by the code in the embedded text on every run, 11 by hash alone." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **The verification dossier of a report on end-to-end encryption in WhatsApp and Instagram: each literal quotation it records carries its source, the sha256 of the file and a verbatim anchor, and the code re-checks what the repository can re-check.**
@@ -18,12 +18,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** The dossier records **25** literal quotations. For **14** of them the code finds the anchor verbatim in a
-> source file embedded in this repository (after one declared normalization of quotation marks, dashes and spaces), and it
-> recomputes the sha256 of all **43** embedded files against an inventory of **549**. The other **11** are held by their
-> declared sha256 alone; for **7** of those 11 the manifest records an Internet Archive capture, for **4** it records none.
-> **4** quotations differed from their source in the first published wording; each difference is declared in
-> `data/citacoes.json`.
+> **Finding.** The dossier records **25** literal quotations. For **14** of them the code finds the anchor verbatim in a source
+> file embedded in this repository, after one declared normalization of quotation marks, dashes and spaces. The other 11 rest on
+> their declared sha256 alone, so their text is not checked here. **4** quotations differed from their source in the first
+> published wording; each difference is declared in `data/citacoes.json`.
 
 Report: [I found no proof that Meta reads your WhatsApp. What I found seems worse to me](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp)
 (English edition, 2026-08-26, rewritten 2026-12-23) · also in [Português (Brasil)](https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -37,12 +35,12 @@ language of the source.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="14/25 quotations whose anchor the code finds in an embedded source; 43/549 files embedded and re-hashed on every run; 246/361 manifest rows record an Internet Archive capture; 4 quotations whose first published wording differed from the source" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="14/25 quotations whose anchor the code finds in an embedded source; 43/549 files embedded and re-hashed on every run, of 549 inventoried; 246/361 manifest rows record an Internet Archive capture; 99 record none; 4 quotations whose first published wording differed from the source" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## What this contributes
 
-1. **Each recorded anchor is a test assertion.** Every phrase in `data/citacoes.json` has its source, the `sha256` of the file
+1. **For 14 of the 25 quotations, the anchor is a test assertion.** Every phrase in `data/citacoes.json` has its source, the `sha256` of the file
    and the **verbatim anchor in the original language**, once, not once per translation. For the 14 quotations whose source
    file is embedded, the test fails if the anchor is not in the file or the hash differs. The published wording and its
    translation sit beside the anchor and are not compared by code.
@@ -107,7 +105,7 @@ each one says which.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="What the dossier holds and what the code re-checks: 549 files inventoried with a sha256, 361 manifest rows, 246 manifest rows with a capture recorded, 43 files embedded and re-hashed, 14 quotations whose anchor the code finds, 11 quotations held by sha256 only" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="What the dossier holds and what the code re-checks (counts, different units): Files inventoried with a sha256 549; Manifest rows (sources) 361; Manifest rows with a capture recorded 246; Files embedded and re-hashed 43; Quotations whose anchor the code finds 14; Quotations held by sha256 only 11" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 | Tier | Quotations | What the repository checks |
@@ -134,10 +132,11 @@ rows with a recorded capture, 24 are dated after the collection day, 2026-08-25.
 | Claimed (and tested) | Not claimed |
 |---|---|
 | Each of the 14 `local` anchors is present verbatim, after the one normalization declared in `code/ancoras.py` (quotation marks, dashes, spaces), in the embedded file whose sha256 equals the declared one | That the 11 `dossie` quotations match their sources: the code checks only that a 64-character sha256 is declared, and the files are not embedded |
-| The sha256 of each of the 43 embedded files equals the value in `data/custodia.jsonl`, and every file a quotation cites is in the inventory of 549 | That a capture shows what a page said when it was read: 24 of the manifest rows with a capture are dated after the collection day |
+| The sha256 of each of the 43 embedded files equals the value in `data/custodia.jsonl`, and every file a quotation cites is in the inventory of 549 | That a capture shows what a page said when it was read: 24 of the manifest rows with a capture are dated after the collection day. Nor that a capture holds the same content as the file |
 | The seal recomputes: one `chain_hash` over 55 files | That an Internet Archive capture exists on the date the manifest records, or that it is the nearest one: both are recorded, and this repository neither queries the archive nor re-runs the selection |
 | The manifest has the fields of its contract, no row is left pending, and the 64 rows with neither a capture nor a custody record are flagged `orfa` | That the dossier is exhaustive, or that every quoted passage of the report is in `data/citacoes.json`: the completeness gate runs outside this repository, against the text of the report, and is not re-run here (last pass recorded in `REPRODUCIBILITY.md`: 61 of 61 passages classified) |
 | | That the reading the report makes of a document is correct: custody certifies the file, not the interpretation. The anchor makes the quotation checkable; it does not judge the conclusion drawn from it |
+| | That the wording inside sealed files is as exact as this table: `tests/test_citacoes.py`, `code/verificar.py` and the `principio` field of `data/citacoes.json` say more than the code tests. This table is the correct statement |
 
 **Frozen.** Web pages are snapshots and cannot be captured again. The Instagram help-centre page is a case the dossier
 singles out: `REPRODUCIBILITY.md` records that it changed between the captures of 2026-05-05 and 2026-05-13. The inventory holds
@@ -153,7 +152,7 @@ python code/make_provenance.py --verify
 ```
 
 The seal recomputes over the code, the tests, the data and the embedded sources, and compares the result with the committed
-`output/provenance.json`; the CI runs it before anything rebuilds `output/`. Figures, lockfile, README and platform stay outside it, so the seal survives a change of machine. The
+`output/provenance.json`; the CI runs it before anything rebuilds `output/`. Figures, lockfile, `run_all.py`, README and platform stay outside it, so the seal survives a change of machine. The
 art in `assets/`, the README tests in `tests_readme/` and the recordings in `assets/demo/` are outside the seal as well (the
 recordings print it).
 
@@ -189,12 +188,14 @@ the laboratory mark: read the [`NOTICE`](NOTICE). The citation file and the depo
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
 
+[Project page](https://ulissesflores.com/en/repositorios/ninguem-provou-meta-le-whatsapp)
+
 ## Citation
 
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

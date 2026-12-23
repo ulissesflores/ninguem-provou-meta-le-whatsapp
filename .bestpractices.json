@@ -1,6 +1,6 @@
 {
-  "name": "Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação",
-  "description": "Dossie de verificacao da reportagem sobre criptografia de ponta a ponta no WhatsApp e no Instagram: cada citacao literal publicada e uma assercao de teste.",
+  "name": "Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação",
+  "description": "Dossiê de verificação da reportagem sobre criptografia de ponta a ponta no WhatsApp e no Instagram: 25 citações registradas, 14 conferidas por código contra a fonte embarcada e 11 só com o sha256 declarado.",
   "license": "Apache-2.0",
   "implementation_languages": "Python",
   "homepage_url": "https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp",
@@ -72,7 +72,7 @@
   "dynamic_analysis_enable_assertions_status": "Met",
   "dynamic_analysis_fixed_status": "N/A",
   "test_most_status": "Unmet",
-  "description_good_justification": "GitHub description: \"Dossie de verificacao da reportagem sobre criptografia de ponta a ponta no WhatsApp e no Instagram: cada citacao literal publicada e uma assercao de teste.\". First descriptive line of the README (line 5): \"Cada citação literal da reportagem é uma asserção de teste: o texto publicado tem de estar,\" (https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/blob/main/README.md)",
+  "description_good_justification": "The first descriptive line of the README says what the repository is and what the code re-checks: https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/blob/main/README.md",
   "interact_justification": "The contribution process is in https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/blob/main/CONTRIBUTING.md (setup, the gate, the rules, pull requests) with issue forms and a pull request template; issues are enabled at https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/issues",
   "contribution_justification": "https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/blob/main/CONTRIBUTING.md describes the process (mentions 'pull request' 6 times); issue forms: 2; PR template: .github/PULL_REQUEST_TEMPLATE.md",
   "contribution_requirements_justification": "https://github.com/ulissesflores/ninguem-provou-meta-le-whatsapp/blob/main/CONTRIBUTING.md sections: Setup, The gate, Rules, Pull requests",

@@ -21,7 +21,7 @@ body:
     id: should
     attributes:
       label: What the data or the source support
-      description: Give the file that produced the number, or the source with its date. Quotations are asserted against the hashed source files in `docs/fontes-oficiais/`; give the file and the passage.
+      description: Give the file that produced the number, or the source with its date. Quotations of tier `local` are tested against the files in `docs/fontes-oficiais/`; those of tier `dossie` are not. Give the file and the passage.
     validations:
       required: true
   - type: textarea

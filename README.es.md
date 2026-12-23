@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: un dosier que se verifica, cita por cita. 25 citas, cada una con el sha256 de su fuente; 14 localizadas por el código en el texto incluido en cada ejecución, 11 solo por hash." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 citas, cada una con el sha256 de su fuente: 14 localizadas por el código en el texto incluido en cada ejecución, 11 solo por hash." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **El dosier de verificación de un reportaje sobre el cifrado de extremo a extremo en WhatsApp e Instagram: cada cita literal que registra lleva su fuente, el sha256 del archivo y un ancla literal, y el código vuelve a comprobar lo que el repositorio puede comprobar.**
@@ -19,10 +19,9 @@
 
 > [!IMPORTANT]
 > **Hallazgo.** El dosier registra **25** citas literales. Para **14** de ellas el código encuentra el ancla literalmente en un
-> archivo de fuente incluido en este repositorio (tras una normalización declarada de comillas, rayas y espacios) y recalcula el
-> sha256 de los **43** archivos incluidos contra un inventario de **549**. Las otras **11** quedan solo por su sha256
-> declarado; para **7** de esas 11 el manifest registra una captura en Internet Archive, para **4** no registra ninguna. **4**
-> citas diferían de su fuente en la primera redacción publicada; cada diferencia está declarada en `data/citacoes.json`.
+> archivo de fuente incluido en este repositorio, tras una normalización declarada de comillas, rayas y espacios. Las otras 11 se
+> apoyan solo en su sha256 declarado, así que su texto no se comprueba aquí. **4** citas diferían de su fuente en la primera
+> redacción publicada; cada diferencia está declarada en `data/citacoes.json`.
 
 Reportaje: [No encontré pruebas de que Meta lea tu WhatsApp. Lo que encontré me parece peor](https://ulissesflores.com/es/artigos/ninguem-provou-meta-le-whatsapp)
 (edición en español, 2026-08-26, reescrita el 2026-12-23) · también en [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -36,12 +35,12 @@ conservan en el idioma de la fuente.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="14/25 citas cuya ancla el código encuentra en una fuente incluida; 43/549 archivos incluidos y re-hasheados en cada ejecución; 246/361 filas del manifest registran una captura en Internet Archive; 4 citas cuya redacción publicada por primera vez difería de la fuente" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="14/25 citas cuya ancla el código encuentra en una fuente incluida; 43/549 archivos incluidos y re-hasheados cada vez, de 549 inventariados; 246/361 filas del manifest registran una captura en Internet Archive; 99 no la registran; 4 citas cuya redacción publicada por primera vez difería de la fuente" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## Qué aporta este repositorio
 
-1. **Cada ancla registrada es una aserción de prueba.** Cada frase de `data/citacoes.json` tiene su fuente, el `sha256` del archivo
+1. **En 14 de las 25 citas, el ancla es una aserción de prueba.** Cada frase de `data/citacoes.json` tiene su fuente, el `sha256` del archivo
    y el **ancla literal en el idioma original**, una vez, no una por traducción. Para las 14 citas cuyo archivo de fuente está
    incluido, la prueba falla si el ancla no está en el archivo o si el hash difiere. La redacción publicada y su traducción
    quedan junto al ancla y el código no las compara.
@@ -106,7 +105,7 @@ Lo que el dosier guarda y lo que el código vuelve a comprobar en cada ejecució
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Lo que el dosier guarda y lo que el código recomprueba: 549 archivos inventariados con sha256, 361 filas del manifest, 246 filas del manifest con captura registrada, 43 archivos incluidos y re-hasheados, 14 citas cuya ancla el código encuentra, 11 citas solo por sha256" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Lo que el dosier guarda y lo que el código recomprueba (recuentos, unidades distintas): Archivos inventariados con sha256 549; Filas del manifest (fuentes) 361; Filas del manifest con captura registrada 246; Archivos incluidos y re-hasheados 43; Citas cuya ancla el código encuentra 14; Citas solo por sha256 11" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 | Nivel | Citas | Qué comprueba el repositorio |
@@ -133,10 +132,11 @@ De las 246 filas del manifest con captura registrada, 24 están fechadas despué
 | Afirmado (y probado) | No afirmado |
 |---|---|
 | Cada una de las 14 anclas `local` está presente literalmente, tras la única normalización declarada en `code/ancoras.py` (comillas, rayas, espacios), en el archivo incluido cuyo sha256 es igual al declarado | Que las 11 citas `dossie` coincidan con sus fuentes: el código solo comprueba que hay un sha256 declarado de 64 caracteres, y los archivos no están incluidos |
-| El sha256 de cada uno de los 43 archivos incluidos es igual al valor de `data/custodia.jsonl`, y todo archivo que cita una cita está en el inventario de 549 | Que una captura muestre lo que decía una página cuando se leyó: 24 de las filas del manifest con captura están fechadas después del día de la recolección |
+| El sha256 de cada uno de los 43 archivos incluidos es igual al valor de `data/custodia.jsonl`, y todo archivo que cita una cita está en el inventario de 549 | Que una captura muestre lo que decía una página cuando se leyó: 24 de las filas del manifest con captura están fechadas después del día de la recolección. Ni que la captura tenga el mismo contenido que el archivo |
 | El sello se recalcula: un `chain_hash` sobre 55 archivos | Que exista una captura de Internet Archive en la fecha que registra el manifest, o que sea la más próxima: ambas están registradas, y este repositorio ni consulta el archivo ni repite la selección |
 | El manifest tiene los campos de su contrato, ninguna fila queda pendiente, y las 64 filas sin captura y sin registro de custodia están marcadas con `orfa` | Que el dosier sea exhaustivo, o que todo pasaje citado del reportaje esté en `data/citacoes.json`: la comprobación de completitud se ejecuta fuera de este repositorio, contra el texto del reportaje, y no se repite aquí (última pasada registrada en `REPRODUCIBILITY.md`: 61 de 61 pasajes clasificados) |
 | | Que la lectura que el reportaje hace de un documento sea correcta: la custodia certifica el archivo, no la interpretación. El ancla hace comprobable la cita; no juzga la conclusión que se extrae de ella |
+| | Que el texto dentro de los archivos sellados sea tan exacto como esta tabla: `tests/test_citacoes.py`, `code/verificar.py` y el campo `principio` de `data/citacoes.json` dicen más de lo que el código prueba. Vale lo que dice esta tabla |
 
 **Congelado.** Las páginas web son fotografías y no pueden capturarse de nuevo. La página del centro de ayuda de Instagram es un
 caso que el dosier destaca: `REPRODUCIBILITY.md` registra que cambió entre las capturas del 2026-05-05 y del 2026-05-13. El
@@ -152,7 +152,7 @@ python code/make_provenance.py --verify
 ```
 
 El sello se recalcula sobre el código, las pruebas, los datos y las fuentes incluidas, y compara el resultado con el
-`output/provenance.json` confirmado; la CI lo ejecuta antes de que nada rehaga `output/`. Figuras, lockfile, README y plataforma quedan fuera, para que el sello sobreviva al cambio
+`output/provenance.json` confirmado; la CI lo ejecuta antes de que nada rehaga `output/`. Figuras, lockfile, `run_all.py`, README y plataforma quedan fuera, para que el sello sobreviva al cambio
 de máquina. El arte de `assets/`, las pruebas del README en `tests_readme/` y las grabaciones de `assets/demo/` también quedan
 fuera del sello (las grabaciones lo imprimen).
 
@@ -188,12 +188,14 @@ marca del laboratorio: lea el [`NOTICE`](NOTICE). El archivo de citación y los 
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
 
+[Página del proyecto](https://ulissesflores.com/es/repositorios/ninguem-provou-meta-le-whatsapp)
+
 ## Cómo citar
 
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

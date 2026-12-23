@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Se voce usar este dossie, cite-o como abaixo."
-title: "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao"
+title: "Não achei prova de que a Meta lê o seu WhatsApp - dossiê de verificação"
 version: 0.1.0
 type: dataset
 abstract: >-
-  Dossie de verificacao da reportagem "Nao, ninguem provou que a Meta le o seu WhatsApp.
-  O que eu encontrei e pior": manifest criptografico das fontes (sha256 + URL + captura no
-  Internet Archive) e o arquivo de citacoes, em que cada citacao literal publicada e uma
-  assercao de teste verificada por codigo contra a fonte, na lingua original.
+  Dossiê de verificação da reportagem "Não achei prova de que a Meta lê o seu WhatsApp.
+  O que achei me parece pior": manifest das fontes (sha256, URL e, quando existe, captura no
+  Internet Archive) e 25 citações registradas, na língua original. O código confere 14 contra
+  a fonte embarcada; as outras 11 têm só o sha256 declarado.
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses

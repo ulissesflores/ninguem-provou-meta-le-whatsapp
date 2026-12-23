@@ -6,6 +6,7 @@
 
 - [ ] `python code/make_provenance.py --verify`
 - [ ] `python run_all.py`
+- [ ] `python -m unittest discover -s tests_readme`
 - [ ] `ruff format --check . && ruff check .`
 - [ ] `interrogate -f 100 code tests`
 - [ ] I did not edit a frozen file (`docs/fontes-oficiais/`, `data/`, `code/`, `tests/`, `output/provenance.json`, `output/hash-chain.md`), or this is a new version

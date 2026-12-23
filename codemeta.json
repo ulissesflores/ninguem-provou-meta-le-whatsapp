@@ -1,7 +1,7 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "Ninguem provou que a Meta le o seu WhatsApp - dossie de verificacao",
+  "name": "Não achei prova de que a Meta lê o seu WhatsApp - dossiê de verificação",
   "version": "0.1.0",
   "programmingLanguage": "Python",
   "license": [

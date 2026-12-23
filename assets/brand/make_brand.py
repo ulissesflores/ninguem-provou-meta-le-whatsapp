@@ -107,6 +107,10 @@ def wrap(s: str, width: int) -> list[str]:
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
+    if rtl:
+        # "plaintext" takes the direction from the first letter: the mark keeps a line that starts
+        # with a Latin word running from right to left.
+        s = "\u200f" + s
     if rtl and anchor in ("start", "end"):
         anchor = "end" if anchor == "start" else "start"
     fam = MONO if mono else FONT
@@ -452,10 +456,10 @@ SPEC = {
             tag="{total} quotations, each with the sha256 of its source: {local} located by the code in the embedded text on every run, {dossie} by hash alone.",
             chips="runs offline  ·  standard library + pytest  ·  sealed SHA-256 chain",
             cards=[
-                "quotations whose anchor the code finds in an embedded source; {dossie} more are held by sha256 only",
-                "files embedded and re-hashed on every run, of {inv} inventoried with a sha256",
+                "quotations whose anchor the code finds in an embedded source",
+                "files embedded and re-hashed on every run, of {inv} inventoried",
                 "manifest rows record an Internet Archive capture; {none} record none",
-                "quotations whose first published wording differed from the source; each is recorded",
+                "quotations whose first published wording differed from the source",
             ],
             chart_title="What the dossier holds and what the code re-checks (counts, different units)",
         ),
@@ -464,10 +468,10 @@ SPEC = {
             tag="{total} citações, cada uma com o sha256 da fonte: {local} localizadas pelo código no texto embarcado a cada execução, {dossie} só por hash.",
             chips="roda offline  ·  biblioteca padrão + pytest  ·  cadeia SHA-256 selada",
             cards=[
-                "citações cuja âncora o código encontra em uma fonte embarcada; outras {dossie} só por sha256",
-                "arquivos embarcados e re-hasheados a cada execução, dos {inv} inventariados com sha256",
+                "citações cuja âncora o código encontra em uma fonte embarcada",
+                "arquivos embarcados e re-hasheados a cada execução, dos {inv} inventariados",
                 "linhas do manifest registram uma captura no Internet Archive; {none} não registram",
-                "citações cuja redação publicada pela primeira vez diferia da fonte; cada diferença está registrada",
+                "citações cuja redação publicada pela primeira vez diferia da fonte",
             ],
             chart_title="O que o dossiê guarda e o que o código reconfere (contagens, unidades diferentes)",
         ),
@@ -476,10 +480,10 @@ SPEC = {
             tag="{total} citas, cada una con el sha256 de su fuente: {local} localizadas por el código en el texto incluido en cada ejecución, {dossie} solo por hash.",
             chips="funciona sin conexión  ·  biblioteca estándar + pytest  ·  cadena SHA-256 sellada",
             cards=[
-                "citas cuya ancla el código encuentra en una fuente incluida; otras {dossie} solo por sha256",
-                "archivos incluidos y re-hasheados en cada ejecución, de {inv} inventariados con sha256",
-                "filas del manifest registran una captura en Internet Archive; {none} no registran ninguna",
-                "citas cuya redacción publicada por primera vez difería de la fuente; cada diferencia está registrada",
+                "citas cuya ancla el código encuentra en una fuente incluida",
+                "archivos incluidos y re-hasheados cada vez, de {inv} inventariados",
+                "filas del manifest registran una captura en Internet Archive; {none} no la registran",
+                "citas cuya redacción publicada por primera vez difería de la fuente",
             ],
             chart_title="Lo que el dosier guarda y lo que el código recomprueba (recuentos, unidades distintas)",
         ),
@@ -488,10 +492,10 @@ SPEC = {
             tag="{total} citazioni, ciascuna con lo sha256 della fonte: {local} individuate dal codice nel testo incluso a ogni esecuzione, {dossie} solo per hash.",
             chips="funziona offline  ·  libreria standard + pytest  ·  catena SHA-256 sigillata",
             cards=[
-                "citazioni la cui ancora il codice trova in una fonte inclusa; altre {dossie} solo per sha256",
-                "file inclusi, con hash ricalcolato a ogni esecuzione, su {inv} inventariati con sha256",
+                "citazioni la cui ancora il codice trova in una fonte inclusa",
+                "file inclusi, con hash ricalcolato a ogni esecuzione, su {inv} inventariati",
                 "righe del manifest registrano una cattura su Internet Archive; {none} non ne registrano",
-                "citazioni la cui prima formulazione pubblicata differiva dalla fonte; ogni differenza è registrata",
+                "citazioni la cui prima formulazione pubblicata differiva dalla fonte",
             ],
             chart_title="Cosa conserva il dossier e cosa il codice ricontrolla (conteggi, unità diverse)",
         ),
@@ -500,10 +504,10 @@ SPEC = {
             tag="{total} ציטוטים, לכל אחד sha256 של המקור: {local} מאותרים בידי הקוד בטקסט המצורף בכל הרצה, {dossie} בגיבוב בלבד.",
             chips="רץ ללא רשת  ·  ספרייה סטנדרטית + pytest  ·  שרשרת גיבוב SHA-256",
             cards=[
-                "ציטוטים שהקוד מאתר את העוגן שלהם במקור מצורף; ‏{dossie} נוספים רק בגיבוב sha256",
-                "קבצים מצורפים שערכי הגיבוב שלהם מחושבים מחדש בכל הרצה, מתוך {inv} שנרשמו עם sha256",
+                "ציטוטים שהקוד מאתר את העוגן שלהם במקור מצורף",
+                "קבצים מצורפים שערכי הגיבוב שלהם מחושבים מחדש בכל הרצה, מתוך {inv} שנרשמו",
                 "שורות במניפסט רושמות לכידה ב-Internet Archive; ב-{none} אין לכידה",
-                "ציטוטים שהנוסח שפורסם בראשונה שלהם סטה מהמקור; כל הפרש רשום",
+                "ציטוטים שהנוסח שפורסם בראשונה שלהם סטה מהמקור",
             ],
             chart_title="מה התיק שומר ומה הקוד בודק מחדש (ספירות, יחידות שונות)",
         ),

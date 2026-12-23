@@ -7,7 +7,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
 **English** · [Português (Brasil)](docs/community/CORRECTIONS.pt-BR.md) · [Español](docs/community/CORRECTIONS.es.md) · [Italiano](docs/community/CORRECTIONS.it.md) · [עברית](docs/community/CORRECTIONS.he.md)
 
-This page lists what was wrong in the report [I found no proof that Meta reads your WhatsApp. What I found seems worse to me](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp). The note at the end of the report is short; the corrections, one by one, are here. The items describe the text published before 2026-12-22. On 2026-12-23 the report was rewritten and shortened, and some passages named here are no longer in it.
+This page lists what was wrong in the report [I found no proof that Meta reads your WhatsApp. What I found seems worse to me](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp). The note at the end of the report is short; the corrections, one by one, are here. On 2026-12-23 the report was rewritten and shortened, and some passages named here are no longer in it.
 
 ## Corrected on 2026-12-23
 
@@ -54,7 +54,7 @@ The errors of 2026-12-22 were pointed out by AI models that reread the text agai
 | 31 | The Eurocrypt study records the opposite of what a WhatsApp founder said in 2017 about detecting hidden access. | The study deals with another client, another year and another object. A tension remains between the statement and the documents, which I cannot resolve. |
 | 32 | Decree 12.975/2026 excludes private messaging from the duties it creates. | It excludes it from the duties in articles 16-B to 16-J. |
 | 33 | The ANPD notified 22 platforms, and the text named its official letters as a source. | The ANPD opened proceedings for 22 platform services. What I read was the draft letter, not the letters sent. |
-| 34 | In the other languages, the summary of Meta's defence in the Dawson case omitted that these were examples and that it spoke of certain businesses. The English text already said so. | The defence says the access reported by the witness is consistent with seeing only messages outside end-to-end protection, for example those reported by users or exchanged with certain businesses. |
+| 34 | In every language but English, the summary of Meta's defence in the Dawson case omitted that these were examples and that it spoke of certain businesses. | The defence says the access reported by the witness is consistent with seeing only messages outside end-to-end protection, for example those reported by users or exchanged with certain businesses. |
 | 35 | WhatsApp Web publishes a manifest of hashes. | It is the Code Verify extension that compares the code, with hashes published by Cloudflare. |
 | 36 | No observation available to the public reaches the list of linked devices. | No automatic and continuous observation. The 60-digit code, compared by hand, covers linked devices. |
 | 37 | Nobody compares the 60 digits. | I could not establish how many people compare them. |
@@ -105,3 +105,4 @@ In the report as corrected on 2026-12-22, the quotations of the definition and t
 - I did not locate the original text of Meta's statement of 2026-08-03.
 - I could not watch the whole video again.
 - `data/citacoes.json` is part of the seal and was not changed: it still says "texto ate 2023" ("text until 2023") about the Instagram page (C08) and calls edition 9 of the whitepaper "versao viva" ("live version").
+- C12a and C12b in `data/citacoes.json` are labelled as the European Commission's decision. The file quoted is its press release.

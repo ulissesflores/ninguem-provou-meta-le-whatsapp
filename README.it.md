@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="ninguem-provou-meta-le-whatsapp: un dossier che si verifica, citazione per citazione. 25 citazioni, ciascuna con lo sha256 della fonte; 14 individuate dal codice nel testo incluso a ogni esecuzione, 11 solo per hash." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="ninguem-provou-meta-le-whatsapp: 25 citazioni, ciascuna con lo sha256 della fonte: 14 individuate dal codice nel testo incluso a ogni esecuzione, 11 solo per hash." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **Il dossier di verifica di un'inchiesta sulla crittografia end-to-end in WhatsApp e Instagram: ogni citazione letterale che registra reca la fonte, lo sha256 del file e un'ancora letterale, e il codice ricontrolla ciò che il repository può ricontrollare.**
@@ -18,12 +18,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il dossier registra **25** citazioni letterali. Per **14** di esse il codice trova l'ancora alla lettera in un
-> file di fonte incluso in questo repository (dopo una normalizzazione dichiarata di virgolette, trattini e spazi) e ricalcola
-> lo sha256 dei **43** file inclusi rispetto a un inventario di **549**. Le altre **11** restano solo per lo sha256
-> dichiarato; per **7** di queste 11 il manifest registra una cattura su Internet Archive, per **4** non ne registra nessuna.
-> **4** citazioni differivano dalla fonte nella prima formulazione pubblicata; ogni differenza è dichiarata in
-> `data/citacoes.json`.
+> **Risultato.** Il dossier registra **25** citazioni letterali. Per **14** di esse il codice trova l'ancora alla lettera in un file
+> di fonte incluso in questo repository, dopo una normalizzazione dichiarata di virgolette, trattini e spazi. Le altre 11 si
+> reggono solo sullo sha256 dichiarato, quindi il loro testo non è verificato qui. **4** citazioni differivano dalla fonte nella
+> prima formulazione pubblicata; ogni differenza è dichiarata in `data/citacoes.json`.
 
 Inchiesta: [Non ho trovato prove che Meta legga il tuo WhatsApp. Quello che ho trovato mi sembra peggio](https://ulissesflores.com/it/artigos/ninguem-provou-meta-le-whatsapp)
 (edizione italiana, 2026-08-26, riscritta il 2026-12-23) · anche in [English](https://ulissesflores.com/en/artigos/ninguem-provou-meta-le-whatsapp) ·
@@ -37,12 +35,12 @@ ancore restano nella lingua della fonte.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="14/25 citazioni la cui ancora il codice trova in una fonte inclusa; 43/549 file inclusi, con hash ricalcolato a ogni esecuzione; 246/361 righe del manifest registrano una cattura su Internet Archive; 4 citazioni la cui prima formulazione pubblicata differiva dalla fonte" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="14/25 citazioni la cui ancora il codice trova in una fonte inclusa; 43/549 file inclusi, con hash ricalcolato a ogni esecuzione, su 549 inventariati; 246/361 righe del manifest registrano una cattura su Internet Archive; 99 non ne registrano; 4 citazioni la cui prima formulazione pubblicata differiva dalla fonte" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## Cosa apporta questo repository
 
-1. **Ogni ancora registrata è un'asserzione di test.** Ogni frase di `data/citacoes.json` ha la sua fonte, lo `sha256` del file
+1. **Per 14 delle 25 citazioni, l'ancora è un'asserzione di test.** Ogni frase di `data/citacoes.json` ha la sua fonte, lo `sha256` del file
    e l'**ancora letterale nella lingua originale**, una volta, non una per traduzione. Per le 14 citazioni il cui file di fonte
    è incluso, il test fallisce se l'ancora non è nel file o se l'hash differisce. La formulazione pubblicata e la sua
    traduzione stanno accanto all'ancora e il codice non le confronta.
@@ -107,7 +105,7 @@ citazioni) e ciascuna dice quale.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
-  <img alt="Cosa conserva il dossier e cosa il codice ricontrolla: 549 file inventariati con sha256, 361 righe del manifest, 246 righe del manifest con cattura registrata, 43 file inclusi con hash ricalcolato, 14 citazioni la cui ancora il codice trova, 11 citazioni solo per sha256" src="assets/brand/chart-it-light.svg" width="100%">
+  <img alt="Cosa conserva il dossier e cosa il codice ricontrolla (conteggi, unità diverse): File inventariati con sha256 549; Righe del manifest (fonti) 361; Righe del manifest con cattura registrata 246; File inclusi, hash ricalcolato 43; Citazioni la cui ancora il codice trova 14; Citazioni solo per sha256 11" src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
 | Livello | Citazioni | Cosa controlla il repository |
@@ -134,10 +132,11 @@ righe del manifest con cattura registrata, 24 sono datate dopo il giorno della r
 | Affermato (e testato) | Non affermato |
 |---|---|
 | Ciascuna delle 14 ancore `local` è presente alla lettera, dopo l'unica normalizzazione dichiarata in `code/ancoras.py` (virgolette, trattini, spazi), nel file incluso il cui sha256 è uguale a quello dichiarato | Che le 11 citazioni `dossie` coincidano con le fonti: il codice controlla solo che sia dichiarato uno sha256 di 64 caratteri, e i file non sono inclusi |
-| Lo sha256 di ciascuno dei 43 file inclusi è uguale al valore di `data/custodia.jsonl`, e ogni file che una citazione cita è nell'inventario di 549 | Che una cattura mostri ciò che una pagina diceva quando fu letta: 24 delle righe del manifest con cattura sono datate dopo il giorno della raccolta |
+| Lo sha256 di ciascuno dei 43 file inclusi è uguale al valore di `data/custodia.jsonl`, e ogni file che una citazione cita è nell'inventario di 549 | Che una cattura mostri ciò che una pagina diceva quando fu letta: 24 delle righe del manifest con cattura sono datate dopo il giorno della raccolta. Né che la cattura abbia lo stesso contenuto del file |
 | Il sigillo si ricalcola: un `chain_hash` su 55 file | Che esista una cattura di Internet Archive nella data che il manifest registra, o che sia la più vicina: entrambe sono registrate, e questo repository né interroga l'archivio né rifà la selezione |
 | Il manifest ha i campi del suo contratto, nessuna riga resta in sospeso, e le 64 righe senza cattura e senza record di custodia sono segnate con `orfa` | Che il dossier sia esaustivo, o che ogni passo citato dell'inchiesta sia in `data/citacoes.json`: il controllo di completezza gira fuori da questo repository, contro il testo dell'inchiesta, e non viene rifatto qui (ultimo passaggio registrato in `REPRODUCIBILITY.md`: 61 passi su 61 classificati) |
 | | Che la lettura che l'inchiesta fa di un documento sia corretta: la custodia certifica il file, non l'interpretazione. L'ancora rende verificabile la citazione; non giudica la conclusione che se ne trae |
+| | Che il testo dentro i file sigillati sia esatto quanto questa tabella: `tests/test_citacoes.py`, `code/verificar.py` e il campo `principio` di `data/citacoes.json` dicono più di quanto il codice verifichi. Vale ciò che dice questa tabella |
 
 **Congelato.** Le pagine web sono fotografie e non si possono catturare di nuovo. La pagina del centro assistenza di Instagram
 è un caso che il dossier mette in evidenza: `REPRODUCIBILITY.md` registra che è cambiata tra le catture del 2026-05-05 e del
@@ -153,7 +152,7 @@ python code/make_provenance.py --verify
 ```
 
 Il sigillo si ricalcola su codice, test, dati e fonti incluse, e confronta il risultato con il file `output/provenance.json`
-registrato; la CI lo esegue prima che qualcosa rifaccia `output/`. Figure, lockfile, README e piattaforma restano fuori, perché il sigillo sopravviva al cambio di macchina. La grafica
+registrato; la CI lo esegue prima che qualcosa rifaccia `output/`. Figure, lockfile, `run_all.py`, README e piattaforma restano fuori, perché il sigillo sopravviva al cambio di macchina. La grafica
 in `assets/`, i test del README in `tests_readme/` e le registrazioni in `assets/demo/` restano anch'esse fuori dal sigillo (le
 registrazioni lo stampano).
 
@@ -189,12 +188,14 @@ marchio del laboratorio: leggi il [`NOTICE`](NOTICE). Il file di citazione e i m
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](https://lattes.cnpq.br/6905246706890561)
 
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/ninguem-provou-meta-le-whatsapp)
+
 ## Come citare
 
 ```bibtex
 @dataset{flores_2026_dossie_e2ee,
   author  = {Flores, Carlos Ulisses},
-  title   = {Ninguém provou que a Meta lê o seu WhatsApp — dossiê de verificação},
+  title   = {Não achei prova de que a Meta lê o seu WhatsApp — dossiê de verificação},
   year    = {2026},
   version = {0.1.0},
   url     = {https://ulissesflores.com/artigos/ninguem-provou-meta-le-whatsapp}

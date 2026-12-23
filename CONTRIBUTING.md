@@ -19,6 +19,7 @@ Every change must leave all of these green (they are what the CI runs):
 ```bash
 python code/make_provenance.py --verify && \
 python run_all.py && \
+python -m unittest discover -s tests_readme && \
 ruff format --check . && ruff check . && \
 interrogate -f 100 code tests
 ```
